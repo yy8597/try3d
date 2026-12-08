@@ -1,0 +1,136 @@
+{
+  "revision": "V23-bathroom-progressive-1",
+  "model": "bathroom-detail.glb",
+  "unit": "metres",
+  "up": "Y",
+  "source_blend": "bathroom-cycles.blend",
+  "tile_counts": {
+    "green": 234,
+    "white": 68
+  },
+  "mesh_count": 356,
+  "geometry": "same Cycles evaluated bevel geometry; original full-plan wall context retained, only bathroom floor and toilet exported",
+  "height_maps": {
+    "green": {
+      "file": "green-glaze-height.png",
+      "bump_scale_m": 9.9e-05
+    },
+    "white": {
+      "file": "white-glaze-height.png",
+      "bump_scale_m": 7.699999999999999e-06
+    }
+  },
+  "cameras": {
+    "interior": {
+      "position": [
+        0.16,
+        1.55,
+        -0.13
+      ],
+      "target": [
+        1.68,
+        1.36,
+        -1.12
+      ],
+      "vertical_fov_deg": 90.0,
+      "reference_aspect": 0.85,
+      "reference_image": "bathroom-cycles.png"
+    },
+    "closeup": {
+      "position": [
+        0.28,
+        1.65,
+        -0.12
+      ],
+      "target": [
+        1.71,
+        1.6,
+        -1.13
+      ],
+      "vertical_fov_deg": 35.3593618967505,
+      "reference_aspect": 1.1764705882352942,
+      "reference_image": "bathroom-tiles-closeup.png"
+    }
+  },
+  "environment": {
+    "linear_color": [
+      0.72,
+      0.81,
+      1
+    ],
+    "intensity": 0.28
+  },
+  "exposure_ev": -0.65,
+  "lights": [
+    {
+      "name": "Daylight through N01",
+      "position": [
+        0.699999988079071,
+        1.649999976158142,
+        -2.299999952316284
+      ],
+      "target": [
+        1.0108766555786133,
+        1.3650296926498413,
+        -1.3932764530181885
+      ],
+      "power_w": 170.0,
+      "width_m": 0.5400000214576721,
+      "height_m": 1.440000057220459,
+      "color": [
+        0.8799999952316284,
+        0.9399999976158142,
+        1.0
+      ]
+    },
+    {
+      "name": "L03 ceiling panel",
+      "position": [
+        0.6696100234985352,
+        2.559999942779541,
+        -1.4347000122070312
+      ],
+      "target": [
+        0.6696100234985352,
+        1.559999942779541,
+        -1.4347000122070312
+      ],
+      "power_w": 24.0,
+      "width_m": 0.4000000059604645,
+      "height_m": 0.20999999344348907,
+      "color": [
+        1.0,
+        0.9399999976158142,
+        0.8600000143051147
+      ]
+    },
+    {
+      "name": "L04 ceiling panel",
+      "position": [
+        0.7383999824523926,
+        2.559999942779541,
+        -0.5987300276756287
+      ],
+      "target": [
+        0.7383999824523926,
+        1.559999942779541,
+        -0.5987300276756287
+      ],
+      "power_w": 24.0,
+      "width_m": 0.4000000059604645,
+      "height_m": 0.20999999344348907,
+      "color": [
+        1.0,
+        0.9399999976158142,
+        0.8600000143051147
+      ]
+    }
+  ],
+  "notes": [
+    "glTF Principled-to-physical conversion differs from Cycles BSDF",
+    "AgX medium-high contrast is not numerically identical to Three AgX",
+    "material thickness, shower depth and light powers remain provisional",
+    "mesh modifiers and grout are real geometry; height maps preserve micro glaze variation"
+  ],
+  "geometry_signature_sha256": "3069ee0f220c3b01bc765b445a8b26da7457422429acd49bc8c1474e67c9244d"
+}

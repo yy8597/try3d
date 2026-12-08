@@ -1,0 +1,85 @@
+[
+  {
+    "id": "W11",
+    "action": "split",
+    "before": {
+      "box": [
+        1135,
+        658.0,
+        1387,
+        684.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W11",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Flatten the raised entry-side patch and extend W11 left along the same plane.",
+        "metric_dimensions_confirmed": false
+      }
+    },
+    "after_segments": [
+      {
+        "box": [
+          1135,
+          658.0,
+          1188.213929427274,
+          684.5
+        ],
+        "axis": "h",
+        "thickness_px": 26.5,
+        "status": "user_corrected_image",
+        "method": "user_confirmed_right_length_partition",
+        "id": "W11-L",
+        "provenance": {
+          "source": "K1 user reply: w11 拆成左右两端，右侧长度 2140，其余算左侧",
+          "reason": "Flatten the raised entry-side patch and extend W11 left along the same plane.",
+          "metric_dimensions_confirmed": false,
+          "split_x_px": 1188.213929427274,
+          "pixel_split_source": "confirmed length / V6 estimated scale from current W11 right endpoint",
+          "pixel_coordinate_confirmed": false
+        },
+        "parent_wall_id": "W11",
+        "segment_index": 0,
+        "sibling_wall_ids": [
+          "W11-R"
+        ],
+        "segment_role": "remaining_left",
+        "length_mm_candidate": 572.8661401992155,
+        "length_status": "remainder_estimated_from_pixel_scale"
+      },
+      {
+        "box": [
+          1188.213929427274,
+          658.0,
+          1387,
+          684.5
+        ],
+        "axis": "h",
+        "thickness_px": 26.5,
+        "status": "user_corrected_image",
+        "method": "user_confirmed_right_length_partition",
+        "id": "W11-R",
+        "provenance": {
+          "source": "K1 user reply: w11 拆成左右两端，右侧长度 2140，其余算左侧",
+          "reason": "Flatten the raised entry-side patch and extend W11 left along the same plane.",
+          "metric_dimensions_confirmed": false,
+          "split_x_px": 1188.213929427274,
+          "pixel_split_source": "confirmed length / V6 estimated scale from current W11 right endpoint",
+          "pixel_coordinate_confirmed": false
+        },
+        "parent_wall_id": "W11",
+        "segment_index": 1,
+        "sibling_wall_ids": [
+          "W11-L"
+        ],
+        "segment_role": "confirmed_right_length",
+        "length_mm_confirmed": 2140,
+        "length_confirmation_source": "K1"
+      }
+    ],
+    "reason": "K1 confirmed right 2140mm, remaining length left; keep flat material and original parent."
+  }
+]

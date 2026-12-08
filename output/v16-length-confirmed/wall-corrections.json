@@ -1,0 +1,332 @@
+[
+  {
+    "id": "W08-L",
+    "action": "length_scope_only",
+    "before": {
+      "box": [
+        244,
+        464.5,
+        329.0,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_requested_wall_split",
+      "id": "W08-L",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false,
+        "split_from": "W08",
+        "split_reference_wall_id": "W14",
+        "split_edge": "right",
+        "split_x_px": 329.0,
+        "room_assignment_confirmed": false
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ],
+      "parent_wall_id": "W08",
+      "segment_index": 0,
+      "sibling_wall_ids": [
+        "W08-R"
+      ],
+      "segment_role": "independent",
+      "shared_wall": false,
+      "room_assignment": {
+        "status": "unassigned",
+        "negative_y": {
+          "room_id": null,
+          "room_name": null
+        },
+        "positive_y": {
+          "room_id": null,
+          "room_name": null
+        }
+      }
+    },
+    "after": {
+      "box": [
+        244,
+        464.5,
+        329.0,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_requested_wall_split",
+      "id": "W08-L",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false,
+        "split_from": "W08",
+        "split_reference_wall_id": "W14",
+        "split_edge": "right",
+        "split_x_px": 329.0,
+        "room_assignment_confirmed": false
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ],
+      "parent_wall_id": "W08",
+      "segment_index": 0,
+      "sibling_wall_ids": [
+        "W08-R"
+      ],
+      "segment_role": "independent",
+      "shared_wall": false,
+      "room_assignment": {
+        "status": "unassigned",
+        "negative_y": {
+          "room_id": null,
+          "room_name": null
+        },
+        "positive_y": {
+          "room_id": null,
+          "room_name": null
+        }
+      },
+      "length_mm_candidate": 845.0793333557077,
+      "length_mm_estimate_rounded": 845,
+      "length_status": "estimated_pending_confirmation",
+      "length_scope_confirmed": true,
+      "length_span_x_px": [
+        250.5,
+        329.0
+      ],
+      "length_material_extent_mm_candidate": 915.0540552259256,
+      "length_basis": "N04_inner_face_to_W14_right_plane_semantic_split_without_deducting_W14",
+      "length_scope_source": "A1",
+      "length_scope_note": "W14 does not shorten the opposite room face; room assignment remains pending."
+    }
+  },
+  {
+    "id": "W01",
+    "action": "length_scope_only",
+    "before": {
+      "box": [
+        225,
+        155.5,
+        363,
+        182.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W01"
+    },
+    "after": {
+      "box": [
+        225,
+        155.5,
+        363,
+        182.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W01",
+      "length_mm_candidate": 1211.100955446078,
+      "length_mm_estimate_rounded": 1211,
+      "length_status": "estimated_pending_confirmation",
+      "length_scope_confirmed": true,
+      "length_span_x_px": [
+        250.5,
+        363
+      ],
+      "length_material_extent_mm_candidate": 1485.6171720138557,
+      "length_basis": "N04_inner_face_to_existing_right_endpoint",
+      "length_scope_source": "C1"
+    }
+  },
+  {
+    "id": "W08-R",
+    "action": "uniform_thickness_keep_full_length",
+    "before": {
+      "box": [
+        329,
+        461,
+        719,
+        495
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_requested_right_corner_inclusion",
+      "id": "W08-R",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false,
+        "split_from": "W08",
+        "split_reference_wall_id": "W14",
+        "split_edge": "right",
+        "split_x_px": 329.0,
+        "room_assignment_confirmed": false,
+        "latest_request": "w08r右侧还有框也要算上",
+        "corner_bounds_source": "original_image_white_edges",
+        "corner_inclusion_confirmed": true
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ],
+      "parent_wall_id": "W08",
+      "segment_index": 1,
+      "sibling_wall_ids": [
+        "W08-L"
+      ],
+      "segment_role": "shared",
+      "shared_wall": true,
+      "room_assignment": {
+        "status": "pending_confirmation",
+        "negative_y": {
+          "room_id": null,
+          "room_name": null
+        },
+        "positive_y": {
+          "room_id": null,
+          "room_name": null
+        }
+      },
+      "polygon": [
+        [
+          329,
+          464.5
+        ],
+        [
+          694,
+          464.5
+        ],
+        [
+          694,
+          461
+        ],
+        [
+          719,
+          461
+        ],
+        [
+          719,
+          495
+        ],
+        [
+          694,
+          495
+        ],
+        [
+          694,
+          491
+        ],
+        [
+          329,
+          491
+        ]
+      ],
+      "geometry_type": "polygon",
+      "body_box": [
+        329,
+        464.5,
+        695,
+        491
+      ],
+      "corner_box": [
+        694,
+        461,
+        719,
+        495
+      ]
+    },
+    "after": {
+      "box": [
+        329,
+        464.5,
+        719,
+        491
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_confirmed_uniform_W08_R_thickness",
+      "id": "W08-R",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false,
+        "split_from": "W08",
+        "split_reference_wall_id": "W14",
+        "split_edge": "right",
+        "split_x_px": 329.0,
+        "room_assignment_confirmed": false,
+        "latest_request": "A2 right thickness follows left body",
+        "corner_bounds_source": "original_image_white_edges",
+        "corner_inclusion_confirmed": true,
+        "right_corner_shape_superseded_version": 16,
+        "uniform_thickness_scope_confirmed": true,
+        "exact_pixel_coordinates_confirmed": false
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ],
+      "parent_wall_id": "W08",
+      "segment_index": 1,
+      "sibling_wall_ids": [
+        "W08-L"
+      ],
+      "segment_role": "shared",
+      "shared_wall": true,
+      "room_assignment": {
+        "status": "pending_confirmation",
+        "negative_y": {
+          "room_id": null,
+          "room_name": null
+        },
+        "positive_y": {
+          "room_id": null,
+          "room_name": null
+        }
+      },
+      "polygon": [
+        [
+          329,
+          464.5
+        ],
+        [
+          719,
+          464.5
+        ],
+        [
+          719,
+          491
+        ],
+        [
+          329,
+          491
+        ]
+      ],
+      "geometry_type": "polygon",
+      "body_box": [
+        329,
+        464.5,
+        719,
+        491
+      ],
+      "length_mm_candidate": 4198.48331221307,
+      "length_mm_estimate_rounded": 4198,
+      "length_status": "estimated_pending_confirmation",
+      "length_span_x_px": [
+        329,
+        719
+      ],
+      "length_basis": "existing_endpoints_preserved_only_thickness_normalized"
+    }
+  }
+]

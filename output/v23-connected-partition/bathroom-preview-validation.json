@@ -1,0 +1,39 @@
+{
+  "revision": "V23-bathroom-progressive-1",
+  "browser_backend": "WebGPU",
+  "completion_observed": [
+    {
+      "samples": 32,
+      "denoised": true
+    },
+    {
+      "samples": 96,
+      "denoised": true
+    }
+  ],
+  "checks": {
+    "drag_enters_moving_and_resets_samples": true,
+    "stationary_accumulates_again": true,
+    "drag_exits_fixed_reference_overlay": true,
+    "comparison_restores_reference_camera": true,
+    "closeup_and_interior_presets": true,
+    "reference_divider_35_percent": true,
+    "actual_canvas_saved_separately_from_reference_overlay": true,
+    "console_errors_observed_final": 0
+  },
+  "artifacts": {
+    "actual_render": "bathroom-progressive.png",
+    "same_camera_comparison": "bathroom-comparison.png",
+    "split_percent": 35,
+    "left": "WebGPU path tracing + OIDN",
+    "right": "Cycles reference"
+  },
+  "geometry_signature_sha256": "3069ee0f220c3b01bc765b445a8b26da7457422429acd49bc8c1474e67c9244d",
+  "automated_checks_passed": 53,
+  "performance_note": "Observed immediate raster response on current browser. No sustained FPS or universal convergence-time claim.",
+  "visual_findings": [
+    "Tile boundary and grout layout align with the reference camera.",
+    "Window reflection and glossy tile edge remain visible in the interactive render.",
+    "Residual tone, roughness and denoising differences remain; not pixel-identical to Cycles."
+  ]
+}

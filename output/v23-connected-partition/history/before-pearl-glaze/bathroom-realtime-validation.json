@@ -1,0 +1,121 @@
+{
+  "revision": "V23-bathroom-realtime-1",
+  "date": "2026-12-08",
+  "default_mode": "enhanced",
+  "configuration": {
+    "revision": "V23-bathroom-realtime-1",
+    "viewer_url": "/viewer/bathroom/",
+    "default_mode": "enhanced",
+    "backend": "Three.js 0.187.0 WebGPU raster + GTAO + SSR",
+    "scope": "bathroom finishes; opaque whole-plan structure and floor context retained",
+    "shadow_map_size": 2048,
+    "direct_power_scale": 1.6,
+    "direct_light_method": "shadow_mapped_spot_approximation_of_original_three_area_emitters",
+    "ambient_fill": 0.65,
+    "indirect_light_status": "unoccluded_hemisphere_approximation_not_dynamic_GI_or_photometric_measurement",
+    "probe_resolution": 128,
+    "probe_intensity": 0.4,
+    "reflection_capture": "one_runtime_six_view_cube_capture_of_full_opaque_room_before_camera_cutaway",
+    "reflection_projection": "bathroom_box_parallax_correction",
+    "ao_strength": 0.5,
+    "ssr_intensity": 0.18,
+    "moving_scale": 0.7,
+    "stationary_scale": 1,
+    "lightmap_bake": false,
+    "offline_bake": false,
+    "baked_asset_loading_by_default": false,
+    "path_tracer_start": "manual_after_switching_to_progressive",
+    "camera_cutaway": "main_view_only_full_room_preserved_for_shadows_and_probe",
+    "limitations": [
+      "SSR misses screen-external and occluded objects",
+      "local reflection is a single-position approximation",
+      "indirect diffuse fill is approximate",
+      "spot shadows approximate area emitters"
+    ],
+    "probe_diffuse_irradiance": false
+  },
+  "geometry_signature_sha256": "3069ee0f220c3b01bc765b445a8b26da7457422429acd49bc8c1474e67c9244d",
+  "geometry_unchanged_against": "history/before-bathroom-progressive/model.json",
+  "no_offline_bake_executed": true,
+  "no_baked_mode_loaded_in_validation": true,
+  "runtime_probe": "six raster faces before camera clipping, specular only; not saved lightmap",
+  "browser_checks": {
+    "initial_mode_enhanced": true,
+    "initial_tracer_ready": false,
+    "initial_sampling_requested": false,
+    "switch_to_progressive_waits_for_manual_start": true,
+    "arrow_pan_resets_samples_and_pauses": true,
+    "outside_cutaway_planes": 3,
+    "cutaway_off_restores_opaque_wall_and_roof": true,
+    "same_view_comparison_saved_and_returned_to_enhanced": true,
+    "comparison_camera": {
+      "position": [
+        0.28,
+        1.65,
+        -0.12
+      ],
+      "target": [
+        1.71,
+        1.6,
+        -1.13
+      ],
+      "fov": 35.3593618967505,
+      "aspect": 1.1764705882352942
+    },
+    "comparison_canvas": [
+      560,
+      476
+    ],
+    "progressive_preset_samples": 32,
+    "progressive_complete_elapsed_ms": 4834,
+    "image_pair_exactly_matches_individual_exports": true,
+    "new_application_console_errors_after_final_fix": 0,
+    "historical_development_errors": "SSR null metalness input corrected with explicit float(0); PCFSoft replaced by supported PCF; not counted as final errors"
+  },
+  "benchmark": {
+    "resolution": [
+      560,
+      658
+    ],
+    "enhanced_render_scale": 1,
+    "normal_dragging_scale": 0.7,
+    "method": "foreground RAF intervals along same small orbit; progressive means raster dragging preview, not path tracing; first 700ms excluded per phase",
+    "enhanced": {
+      "frames": 476,
+      "mean_frame_ms": 8.4,
+      "p95_frame_ms": 8.9,
+      "fps": 119
+    },
+    "progressive": {
+      "frames": 459,
+      "mean_frame_ms": 8.73,
+      "p95_frame_ms": 9.2,
+      "fps": 114.5
+    }
+  },
+  "benchmark_interpretation": "near display refresh limit; do not claim enhancement faster; RAF includes scheduling; baseline is raster, not path tracing; not comparable to larger EEVEE viewport",
+  "automated_checks": {
+    "python": {
+      "passed": 57
+    },
+    "node": "cutaway and opaque context floors passed",
+    "frontend_build": "passed"
+  },
+  "visual_findings": [
+    "glaze/window reflections and seam relief visible in actual same-camera capture",
+    "enhanced green is darker and shadows harder than progressive",
+    "remaining shadow-edge aliasing and screen-space/probe approximation"
+  ],
+  "artifacts": [
+    "bathroom-enhanced.png",
+    "bathroom-progressive.png",
+    "bathroom-realtime-comparison.png",
+    "bathroom-realtime-benchmark.json"
+  ],
+  "documents": [
+    "README.md",
+    "AGENTS.md",
+    "docs/卫生间网页实时增强.md",
+    "docs/户型图识别方案与验证记录.md"
+  ]
+}

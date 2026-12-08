@@ -1,0 +1,19 @@
+{
+  "blender_version": "4.1.0",
+  "renderer": "BLENDER_EEVEE",
+  "viewport_pixels": [
+    2973,
+    1947
+  ],
+  "viewport_samples": 16,
+  "warmup_seconds": 5,
+  "measurement_seconds": 5.28046637494117,
+  "redraw_count": 47,
+  "mean_interval_ms": 114.79274728132978,
+  "p95_interval_ms": 134.3951253220439,
+  "observed_redraws_per_second": 8.711351750727225,
+  "method": "actual POST_PIXEL redraw callbacks, 120Hz request ceiling, continuous small interior orbit",
+  "interpretation": "observed GUI redraw throughput including scheduling; not GPU time or guaranteed interactive FPS",
+  "bake_executed": false,
+  "screenshot": "bathroom-eevee-viewport.png"
+}

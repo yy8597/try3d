@@ -1,0 +1,17 @@
+{
+  "version": 10,
+  "walls": 23,
+  "repairs": 11,
+  "confirmed_numeric_regions": 22,
+  "status_counts": {
+    "clear_candidate": 27,
+    "needs_review": 29,
+    "unmatched": 3,
+    "reference_only": 15,
+    "confirmed_interpretation": 9
+  },
+  "added_wall_mask_pixels": 3538,
+  "arithmetically_consistent_reference_chains": 6,
+  "sliding_door_references": 1,
+  "door_opening_geometry_confirmed": false
+}

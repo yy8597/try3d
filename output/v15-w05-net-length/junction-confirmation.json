@@ -1,0 +1,11 @@
+{
+  "source": "user_conversation",
+  "raw_reply": "补充下 w05厚度 130，这个厚度从w19的长度中去掉",
+  "thickness_mm": 130,
+  "retained_face": "W05 lower y=348",
+  "W05_top_y_px": 335.92012655803364,
+  "W19_length_before_mm_candidate": 1775.6808548574013,
+  "W19_length_after_mm_candidate": 1645.680854857401,
+  "junction_model": "W05 extends through the full W19 width; W19 terminates at its upper face.",
+  "pixel_geometry_basis": "current estimated y scale; not an independently measured endpoint"
+}

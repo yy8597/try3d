@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-07",
+  "source": "user_conversation",
+  "evidence": [
+    "单位是毫米，总尺寸和你建议的数字都对",
+    "这些尺寸量的是墙面边缘之间，图上绿色小框基本都是墙的转角"
+  ],
+  "unit": "mm",
+  "measurement_basis": "wall_face_to_wall_face",
+  "measurement_basis_note": "Wall edges, not centerlines. Which pair of inner/outer faces each dimension uses still requires endpoint association; this does not mean every dimension is room clear size.",
+  "green_small_box_hint": {
+    "meaning": "generally_wall_corners",
+    "scope": "general_user_hint",
+    "all_boxes_individually_confirmed": false
+  },
+  "scalar_values_mm": {
+    "S12": 280,
+    "S15": 3930,
+    "S21": 12800,
+    "S25": 6930,
+    "S26": 280,
+    "S45": 6930,
+    "S47": 280,
+    "S49": 1810,
+    "S51": 280,
+    "S56": 280
+  },
+  "component_values_mm": {
+    "S09": [
+      330,
+      240
+    ],
+    "S18": [
+      330,
+      240
+    ]
+  },
+  "scope_note": "Only the values explicitly proposed in the preceding assistant confirmation table and the horizontal/vertical totals are confirmed. Other OCR readings, tick coordinates and wall-face associations are not blanket-confirmed."
+}

@@ -1,0 +1,27 @@
+{
+  "version": 8,
+  "wall_id": "W08-R",
+  "before_box": [
+    329.0,
+    464.5,
+    695,
+    491.0
+  ],
+  "after_bbox": [
+    329,
+    461,
+    719,
+    495
+  ],
+  "corner_box": [
+    694,
+    461,
+    719,
+    495
+  ],
+  "nominal_thickness_px": 26.5,
+  "added_mask_pixels": 854,
+  "active_walls": 22,
+  "repairs": 11,
+  "only_corner_geometry_changed": true
+}

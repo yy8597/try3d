@@ -1,0 +1,30 @@
+{
+  "revision": "V23-bathroom-offline-1",
+  "file": "bathroom-offline.html",
+  "bytes": 7625616,
+  "built_at": "2026-12-08T03:57:28.615Z",
+  "asset_sha256": "7149d145e360fe4811fb64fc7cfa356a59a0519d02ac7da92c9425353b6ec38d",
+  "geometry_signature_sha256": "043ddf2183db1cf8f33c564fba49b239f55debb047fa0013d3d9f1f9a0437138",
+  "mode": "enhanced",
+  "embedded_assets": [
+    "bathroom-detail.glb",
+    "green-glaze-height.png",
+    "white-glaze-height.png",
+    "model.json",
+    "preview-scene.json",
+    "JavaScript bundle",
+    "CSS"
+  ],
+  "external_network_required": false,
+  "features": [
+    "orbit",
+    "space_drag_pan",
+    "first_person_walk",
+    "navigation_hints",
+    "arrow_pan",
+    "camera_cutaway_preserving_lighting",
+    "png_download"
+  ],
+  "progressive_included": false,
+  "baking_executed": false
+}

@@ -1,0 +1,24 @@
+# Local dependencies and code index
+.venv/
+.venv*/
+node_modules/
+.codegraph/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS metadata, transient logs and editor scratch
+.DS_Store
+*.log
+*.tmp
+*.swp
+
+# Blender automatic backups; keep the authored .blend sources
+*.blend[0-9]*
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key

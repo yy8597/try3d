@@ -1,0 +1,127 @@
+[
+  {
+    "id": "W08",
+    "action": "split",
+    "group": "bedroom",
+    "before": {
+      "box": [
+        244,
+        464.5,
+        695,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W08",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ]
+    },
+    "after": null,
+    "child_wall_ids": [
+      "W08-L",
+      "W08-R"
+    ],
+    "after_segments": [
+      {
+        "box": [
+          244,
+          464.5,
+          329.0,
+          491.0
+        ],
+        "axis": "h",
+        "thickness_px": 26.5,
+        "status": "user_corrected_image",
+        "method": "user_requested_wall_split",
+        "id": "W08-L",
+        "provenance": {
+          "source": "2026-12-07 user annotated screenshots",
+          "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+          "metric_dimensions_confirmed": false,
+          "split_from": "W08",
+          "split_reference_wall_id": "W14",
+          "split_edge": "right",
+          "split_x_px": 329.0,
+          "room_assignment_confirmed": false
+        },
+        "merged_from": [
+          "W07",
+          "W08"
+        ],
+        "parent_wall_id": "W08",
+        "segment_index": 0,
+        "sibling_wall_ids": [
+          "W08-R"
+        ],
+        "segment_role": "independent",
+        "shared_wall": false,
+        "room_assignment": {
+          "status": "unassigned",
+          "negative_y": {
+            "room_id": null,
+            "room_name": null
+          },
+          "positive_y": {
+            "room_id": null,
+            "room_name": null
+          }
+        }
+      },
+      {
+        "box": [
+          329.0,
+          464.5,
+          695,
+          491.0
+        ],
+        "axis": "h",
+        "thickness_px": 26.5,
+        "status": "user_corrected_image",
+        "method": "user_requested_wall_split",
+        "id": "W08-R",
+        "provenance": {
+          "source": "2026-12-07 user annotated screenshots",
+          "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+          "metric_dimensions_confirmed": false,
+          "split_from": "W08",
+          "split_reference_wall_id": "W14",
+          "split_edge": "right",
+          "split_x_px": 329.0,
+          "room_assignment_confirmed": false
+        },
+        "merged_from": [
+          "W07",
+          "W08"
+        ],
+        "parent_wall_id": "W08",
+        "segment_index": 1,
+        "sibling_wall_ids": [
+          "W08-L"
+        ],
+        "segment_role": "shared",
+        "shared_wall": true,
+        "room_assignment": {
+          "status": "pending_confirmation",
+          "negative_y": {
+            "room_id": null,
+            "room_name": null
+          },
+          "positive_y": {
+            "room_id": null,
+            "room_name": null
+          }
+        }
+      }
+    ],
+    "reason": "Split at the right edge of W14; right segment is shared with room assignment pending."
+  }
+]

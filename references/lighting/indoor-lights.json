@@ -1,0 +1,308 @@
+{
+  "revision": "V23-indoor-lights-1",
+  "source_image": "references/lighting/indoor-light-marks.png",
+  "registration": {
+    "source_plan_anchor_px": [
+      225,
+      155.5
+    ],
+    "screenshot_anchor_px": [
+      73,
+      55
+    ],
+    "screenshot_pixels_per_source_pixel": 1.92,
+    "bathroom_y": "106..453 mapped to global280..2240; V21 wet-wall display correction"
+  },
+  "lights": [
+    {
+      "id": "L01",
+      "room_id": "ROOM-01",
+      "source_mark_center_px": [
+        244,
+        375
+      ],
+      "source_plan_point_px": [
+        314.0625,
+        322.1666666666667
+      ],
+      "position_mm": [
+        962.7,
+        1785.03
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 18,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L02",
+      "room_id": "ROOM-01",
+      "source_mark_center_px": [
+        645,
+        370
+      ],
+      "source_plan_point_px": [
+        522.9166666666667,
+        319.5625
+      ],
+      "position_mm": [
+        3258.05,
+        1756.66
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 18,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L03",
+      "room_id": "ROOM-02",
+      "source_mark_center_px": [
+        1142,
+        199
+      ],
+      "source_plan_point_px": [
+        781.7708333333334,
+        230.5
+      ],
+      "position_mm": [
+        6009.61,
+        805.3
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "rectangle",
+      "intensity_candidate": 12,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L04",
+      "room_id": "ROOM-02",
+      "source_mark_center_px": [
+        1154,
+        347
+      ],
+      "source_plan_point_px": [
+        788.0208333333334,
+        307.58333333333337
+      ],
+      "position_mm": [
+        6078.4,
+        1641.27
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "rectangle",
+      "intensity_candidate": 12,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L05",
+      "room_id": "ROOM-03",
+      "source_mark_center_px": [
+        1085,
+        517
+      ],
+      "source_plan_point_px": [
+        752.0833333333334,
+        396.125
+      ],
+      "position_mm": [
+        5684.9,
+        2590.65
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 4,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L06",
+      "room_id": "ROOM-03",
+      "source_mark_center_px": [
+        1227,
+        523
+      ],
+      "source_plan_point_px": [
+        826.0416666666667,
+        399.25
+      ],
+      "position_mm": [
+        6475.9,
+        2624.69
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 4,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": false
+    },
+    {
+      "id": "L07",
+      "room_id": "ROOM-03",
+      "source_mark_center_px": [
+        1087,
+        617
+      ],
+      "source_plan_point_px": [
+        753.125,
+        448.20833333333337
+      ],
+      "position_mm": [
+        5696.09,
+        3157.98
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 4,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": false
+    },
+    {
+      "id": "L08",
+      "room_id": "ROOM-03",
+      "source_mark_center_px": [
+        1235,
+        617
+      ],
+      "source_plan_point_px": [
+        830.2083333333334,
+        448.20833333333337
+      ],
+      "position_mm": [
+        6521.86,
+        3157.98
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 4,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L09",
+      "room_id": "ROOM-04",
+      "source_mark_center_px": [
+        647,
+        950
+      ],
+      "source_plan_point_px": [
+        523.9583333333334,
+        621.6458333333334
+      ],
+      "position_mm": [
+        3269.7,
+        5023.41
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 28,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L10",
+      "room_id": "ROOM-05",
+      "source_mark_center_px": [
+        1270,
+        932
+      ],
+      "source_plan_point_px": [
+        848.4375,
+        612.2708333333334
+      ],
+      "position_mm": [
+        6722.91,
+        4921.14
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 24,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L11",
+      "room_id": "ROOM-05",
+      "source_mark_center_px": [
+        1712,
+        864
+      ],
+      "source_plan_point_px": [
+        1078.6458333333335,
+        576.8541666666667
+      ],
+      "position_mm": [
+        9197.93,
+        4545.32
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "circle",
+      "intensity_candidate": 24,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    },
+    {
+      "id": "L12",
+      "room_id": "ROOM-06",
+      "source_mark_center_px": [
+        2132,
+        855
+      ],
+      "source_plan_point_px": [
+        1297.3958333333335,
+        572.1666666666667
+      ],
+      "position_mm": [
+        11546.62,
+        4493.66
+      ],
+      "mount_height_mm": 2500,
+      "mark_shape": "rectangle",
+      "intensity_candidate": 20,
+      "color": "#fff2df",
+      "beam_angle_deg": 120,
+      "penumbra": 0.6,
+      "status": "user_requested_light_location_metric_position_height_brightness_provisional",
+      "cast_shadow": true
+    }
+  ],
+  "notes": "Red circles and rounded rectangles only; original thin pink/red walls and furniture are not lights. Circles/rectangles identify display markers, not confirmed fixture types; spotlight approximation.",
+  "shadow_budget_note": "10 indoor shadow maps plus directional; L06/L07 remain lit without individual shadow maps to fit 16-sampler WebGL hardware with PBR materials"
+}

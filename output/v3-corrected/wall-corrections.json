@@ -1,0 +1,264 @@
+[
+  {
+    "id": "W11",
+    "box": [
+      1135,
+      658.0,
+      1387,
+      684.5
+    ],
+    "group": "kitchen",
+    "reason": "Flatten the raised entry-side patch and extend W11 left along the same plane.",
+    "before": {
+      "box": [
+        1210,
+        658.0,
+        1387,
+        684.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W11"
+    },
+    "after": {
+      "box": [
+        1135,
+        658.0,
+        1387,
+        684.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W11",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Flatten the raised entry-side patch and extend W11 left along the same plane.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  },
+  {
+    "id": "W17",
+    "box": [
+      694.0,
+      184,
+      719.0,
+      341
+    ],
+    "group": "bathroom",
+    "reason": "Extend W17 down behind D02 to the upper bathroom partition.",
+    "before": {
+      "box": [
+        694.0,
+        184,
+        719.0,
+        283
+      ],
+      "axis": "v",
+      "thickness_px": 25.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W17"
+    },
+    "after": {
+      "box": [
+        694.0,
+        184,
+        719.0,
+        341
+      ],
+      "axis": "v",
+      "thickness_px": 25.0,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W17",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Extend W17 down behind D02 to the upper bathroom partition.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  },
+  {
+    "id": "W18",
+    "remove": true,
+    "group": "bathroom",
+    "reason": "Remove the wall explicitly identified as no longer present.",
+    "before": {
+      "box": [
+        849.0,
+        183,
+        879.0,
+        267
+      ],
+      "axis": "v",
+      "thickness_px": 30.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W18"
+    },
+    "after": null
+  },
+  {
+    "id": "W19",
+    "box": [
+      879.0,
+      183,
+      905.5,
+      348
+    ],
+    "group": "bathroom",
+    "reason": "Include the lower inferred section in W19.",
+    "before": {
+      "box": [
+        879.0,
+        183,
+        905.5,
+        287
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W19"
+    },
+    "after": {
+      "box": [
+        879.0,
+        183,
+        905.5,
+        348
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W19",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Include the lower inferred section in W19.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  },
+  {
+    "id": "W05",
+    "box": [
+      802,
+      339.0,
+      880,
+      348.0
+    ],
+    "group": "bathroom",
+    "reason": "Include the light-green extension on the left in W05.",
+    "before": {
+      "box": [
+        825,
+        339.0,
+        880,
+        348.0
+      ],
+      "axis": "h",
+      "thickness_px": 9.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W05"
+    },
+    "after": {
+      "box": [
+        802,
+        339.0,
+        880,
+        348.0
+      ],
+      "axis": "h",
+      "thickness_px": 9.0,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W05",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Include the light-green extension on the left in W05.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  },
+  {
+    "id": "W20",
+    "box": [
+      879.0,
+      349,
+      905.5,
+      490.5
+    ],
+    "group": "bathroom",
+    "reason": "Include the full lower wall and corner down to the W09 junction.",
+    "before": {
+      "box": [
+        879.0,
+        349,
+        905.5,
+        436
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W20"
+    },
+    "after": {
+      "box": [
+        879.0,
+        349,
+        905.5,
+        490.5
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W20",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Include the full lower wall and corner down to the W09 junction.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  },
+  {
+    "id": "W23",
+    "box": [
+      694.0,
+      349,
+      719.0,
+      391
+    ],
+    "axis": "v",
+    "add": true,
+    "group": "bathroom",
+    "reason": "Add the short wall below D02, aligned with W17.",
+    "before": null,
+    "after": {
+      "id": "W23",
+      "box": [
+        694.0,
+        349,
+        719.0,
+        391
+      ],
+      "axis": "v",
+      "thickness_px": 25.0,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Add the short wall below D02, aligned with W17.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  }
+]

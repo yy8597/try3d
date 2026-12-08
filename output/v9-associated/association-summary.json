@@ -1,0 +1,15 @@
+{
+  "version": 9,
+  "source_dimensions": 81,
+  "measurement_records": 83,
+  "faces": 124,
+  "geometry_vertices": 147,
+  "status_counts": {
+    "clear_candidate": 21,
+    "needs_review": 44,
+    "unmatched": 18
+  },
+  "endpoints_matched": 142,
+  "endpoint_count": 166,
+  "pixel_geometry_and_numeric_evidence_unchanged": true
+}

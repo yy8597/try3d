@@ -1,0 +1,106 @@
+[
+  {
+    "id": "W05",
+    "box": [
+      802,
+      335.92012655803364,
+      905.5,
+      348.0
+    ],
+    "group": "bathroom-junction",
+    "reason": "User confirmed W05 thickness 130mm; retain lower face and let W05 own full junction band.",
+    "before": {
+      "box": [
+        802,
+        339.0,
+        880,
+        348.0
+      ],
+      "axis": "h",
+      "thickness_px": 9.0,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W05",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Include the light-green extension on the left in W05.",
+        "metric_dimensions_confirmed": false
+      }
+    },
+    "after": {
+      "box": [
+        802,
+        335.92012655803364,
+        905.5,
+        348.0
+      ],
+      "axis": "h",
+      "thickness_px": 12.08,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W05",
+      "provenance": {
+        "source": "user: w05厚度130，这个厚度从w19的长度中去掉",
+        "reason": "User confirmed W05 thickness 130mm; retain lower face and let W05 own full junction band.",
+        "metric_dimensions_confirmed": false,
+        "exact_pixel_coordinates_confirmed": false
+      },
+      "thickness_mm_confirmed": 130,
+      "thickness_confirmation_source": "user W05 thickness reply",
+      "thickness_anchor": "lower_face_y_348",
+      "junction_ownership": "W05 owns complete W19 intersection width"
+    }
+  },
+  {
+    "id": "W19",
+    "box": [
+      879.0,
+      183,
+      905.5,
+      335.92012655803364
+    ],
+    "group": "bathroom-junction",
+    "reason": "Deduct the full W05 thickness (130mm) from W19; terminate at W05 upper face.",
+    "before": {
+      "box": [
+        879.0,
+        183,
+        905.5,
+        348
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W19",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Include the lower inferred section in W19.",
+        "metric_dimensions_confirmed": false
+      }
+    },
+    "after": {
+      "box": [
+        879.0,
+        183,
+        905.5,
+        335.92012655803364
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W19",
+      "provenance": {
+        "source": "user: w05厚度130，这个厚度从w19的长度中去掉",
+        "reason": "Deduct the full W05 thickness (130mm) from W19; terminate at W05 upper face.",
+        "metric_dimensions_confirmed": false,
+        "exact_pixel_coordinates_confirmed": false
+      },
+      "length_mm_candidate": 1645.680854857401,
+      "length_status": "estimated_from_scale_after_confirmed_deduction",
+      "length_deduction_mm_confirmed": 130,
+      "length_deduction_wall_id": "W05"
+    }
+  }
+]

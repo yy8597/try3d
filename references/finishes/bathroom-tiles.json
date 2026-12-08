@@ -1,0 +1,126 @@
+{
+  "revision": "V23-bathroom-equal-panels-1",
+  "room_id": "ROOM-02",
+  "reference_image": "assets/weishengjian.jpg",
+  "reference_interpretation": "glossy pale sage green square tiles and warm white large rectangular tiles",
+  "assignment_status": "user_confirmed_shower_same_side_as_toilet_near_window_only_green_toilet_back_white",
+  "green_face": {
+    "axis": "x",
+    "coordinate_mm": 7060,
+    "wall_id": "W19",
+    "side": "bathroom_interior",
+    "along_y_mm": [
+      280,
+      1260
+    ],
+    "range_status": "derived_980mm_from_confirmed_equal_colour_sections_on_1960mm_wall",
+    "placement_status": "user_confirmed_same_side_near_window_shower_segment",
+    "colour_section_ratio": [
+      1,
+      1
+    ],
+    "ratio_status": "user_confirmed_equal_green_white_wall_widths",
+    "whole_wall_y_mm": [
+      280,
+      2240
+    ],
+    "white_along_y_mm": [
+      1260,
+      2240
+    ],
+    "ratio_interpretation": "wall_colour_sections_not_individual_tile_widths"
+  },
+  "green": {
+    "color": "#8bb9a3",
+    "tile_mm": [
+      100,
+      100
+    ],
+    "grout_mm": 2,
+    "roughness": 0.14,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.065,
+    "normal_strength": 0.18
+  },
+  "white": {
+    "color": "#eeece5",
+    "tile_mm": [
+      400,
+      800
+    ],
+    "grout_mm": 1.5,
+    "roughness": 0.13,
+    "orientation": "vertical",
+    "size_status": "user_confirmed",
+    "orientation_status": "user_confirmed",
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.065,
+    "normal_strength": 0.12
+  },
+  "tile_size_status": "white_400x800_confirmed_green_100x100_provisional",
+  "extent": "full_height_existing_bathroom_wall_faces_only_respect_windows_and_wall_gaps",
+  "floor_changed": false,
+  "included_in_structural_obj": false,
+  "method": "real_ceramic_face_diffuse_normal_roughness_recolored_reference_palette_plus_glazed_clearcoat_and_local_room_reflection",
+  "pbr_source": {
+    "name": "Poly Haven Interior Tiles",
+    "url": "https://polyhaven.com/a/interior_tiles",
+    "license": "CC0",
+    "author": "Charlotte Baglioni",
+    "local_directory": "assets/materials/interior-tiles",
+    "maps": [
+      "diffuse.jpg",
+      "normal.jpg",
+      "roughness.jpg"
+    ],
+    "face_sample_px": [
+      280,
+      110,
+      120,
+      120
+    ],
+    "usage": "sample tile face only; re-tint and rebuild confirmed tile grid; source diamond grout layout excluded"
+  },
+  "product_match_status": "appearance_reference_only_not_the_same_measured_product",
+  "surface_finish": {
+    "name_zh": "亮面珍珠釉",
+    "confirmation": "user_confirmed_finish_type_for_bathroom_tiles",
+    "scope": [
+      "green",
+      "white"
+    ],
+    "appearance": "glossy dielectric ceramic with fine pearl lustre; no glitter or strong rainbow coating",
+    "parameters_status": "preview_fit_not_measured_product",
+    "ior": 1.52,
+    "metalness": 0,
+    "iridescence": 0.035,
+    "iridescence_ior": 1.3,
+    "iridescence_thickness_nm": [
+      300,
+      360
+    ],
+    "bump_scale_multiplier": 1,
+    "relief_multiplier_by_kind": {
+      "green": 2.5,
+      "white": 10
+    },
+    "clearcoat_uses_height_normal": true,
+    "relief_status": "user_requested_more_visible_ripple_preview_amplitude_not_measured",
+    "normal_uv_basis": "verified source Blender cube islands nominal 1/4 by 1/4; nominal tile face sizes; cropped faces approximate",
+    "coat_vertical_slope_multiplier": 1.3333333333333333
+  },
+  "grout_finish": {
+    "method": "near_flush_filled_resin_joint",
+    "user_requirement": "filled joint using beauty sealant or epoxy sand appearance, not a deep empty channel",
+    "product_status": "specific_product_type_and_colour_not_selected_preview_candidate",
+    "colour": "#deddd6",
+    "roughness": 0.42,
+    "clearcoat": 0.12,
+    "clearcoat_roughness": 0.25,
+    "tile_face_offset_mm": 9,
+    "surface_recess_mm": 0.2,
+    "geometry_status": "render_only_filler_height_candidate_not_construction_specification",
+    "joint_widths": "retain green 2mm and white 1.5mm",
+    "glaze_relief_unchanged": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "asset": "interior_tiles",
+  "url": "https://polyhaven.com/a/interior_tiles",
+  "author": "Charlotte Baglioni",
+  "license": "CC0",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_diff_1k.jpg",
+      "md5": "94ba3714450bb6bbe6a57c9a26e8dac5",
+      "size": 694562
+    },
+    "normal.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_nor_gl_1k.jpg",
+      "md5": "5c3a384bef2bbe4222803e7b40641609",
+      "size": 414639
+    },
+    "roughness.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_rough_1k.jpg",
+      "md5": "87e16e8aaeb2f1c1a3d9ed2e6da194ea",
+      "size": 521038
+    }
+  }
+}

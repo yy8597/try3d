@@ -1,0 +1,56 @@
+{
+  "version": 6,
+  "scales": {
+    "x": {
+      "mm_per_pixel": 10.76534182618736,
+      "pixels_per_meter": 92.89068718351685,
+      "independent_inliers": [
+        "S04",
+        "S06",
+        "S08",
+        "S10",
+        "S17",
+        "S59",
+        "S61",
+        "S63",
+        "S73"
+      ],
+      "rejected_ids": [
+        "S57"
+      ],
+      "inlier_ratio_range": [
+        10.662358642972537,
+        10.842824601366743
+      ],
+      "rms_residual_mm": 16.80404561602063,
+      "range_note": "Observed inlier spread, not a statistical confidence interval."
+    },
+    "y": {
+      "mm_per_pixel": 10.761702150650917,
+      "pixels_per_meter": 92.92210339974103,
+      "independent_inliers": [
+        "S23",
+        "S25",
+        "S28",
+        "S30",
+        "S40",
+        "S52"
+      ],
+      "rejected_ids": [],
+      "inlier_ratio_range": [
+        10.734463276836157,
+        10.898876404494382
+      ],
+      "rms_residual_mm": 6.443118374003103,
+      "range_note": "Observed inlier spread, not a statistical confidence interval."
+    }
+  },
+  "axis_difference_percent": 0.033814912445559814,
+  "bound_dimensions": 78,
+  "multi_span_labels": 2,
+  "dimension_count": 81,
+  "review_count": 34,
+  "conflict_count": 4,
+  "failed_chains": 5,
+  "pixel_geometry_and_ocr_unchanged": true
+}

@@ -1,0 +1,64 @@
+{
+  "revision": "V23-bathroom-pearl-grout-1",
+  "configuration": {
+    "method": "near_flush_filled_resin_joint",
+    "user_requirement": "filled joint using beauty sealant or epoxy sand appearance, not a deep empty channel",
+    "product_status": "specific_product_type_and_colour_not_selected_preview_candidate",
+    "colour": "#deddd6",
+    "roughness": 0.42,
+    "clearcoat": 0.12,
+    "clearcoat_roughness": 0.25,
+    "tile_face_offset_mm": 9,
+    "surface_recess_mm": 0.2,
+    "geometry_status": "render_only_filler_height_candidate_not_construction_specification",
+    "joint_widths": "retain green 2mm and white 1.5mm",
+    "glaze_relief_unchanged": true
+  },
+  "source_problem": {
+    "tile_front_offset_mm": 9,
+    "grout_front_offset_mm": 2,
+    "old_recess_mm": 7
+  },
+  "runtime_result": {
+    "filled_boxes": 34,
+    "wall_orientations": 4,
+    "new_recess_mm": 0.2,
+    "unchanged": [
+      "tile_meshes",
+      "tile_bevels",
+      "wall_face_extents",
+      "window_and_door_openings",
+      "grout_widths",
+      "pearl_glaze_relief",
+      "structural_geometry",
+      "areas",
+      "source_GLB_binary"
+    ],
+    "idempotent": true
+  },
+  "geometry_signature_sha256": "3069ee0f220c3b01bc765b445a8b26da7457422429acd49bc8c1474e67c9244d",
+  "browser_checks": {
+    "same_camera_enhanced_progressive_export_complete": true,
+    "progressive_preset_samples": 32,
+    "pair_matches_individual_exports": true,
+    "comparison_resolution": [
+      560,
+      476
+    ],
+    "new_application_errors": 0,
+    "returned_to_enhanced": true
+  },
+  "automated_checks": {
+    "python_passed": 57,
+    "node": "cutaway, floors, glaze, real-GLB joints passed",
+    "frontend_build": "passed"
+  },
+  "offline_bake_executed": false,
+  "pending": "specific product choice, colour, gloss and 0.2mm recess are preview candidates, not construction measurements",
+  "artifacts": [
+    "bathroom-enhanced.png",
+    "bathroom-progressive.png",
+    "bathroom-realtime-comparison.png"
+  ],
+  "before": "history/before-filled-joints/bathroom-realtime-comparison.png"
+}

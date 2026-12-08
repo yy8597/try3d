@@ -1,0 +1,6 @@
+{
+  "source": "user_conversation",
+  "K1": "w11 拆成左右两端，右侧长度 2140，其余算左侧",
+  "K2": "不恢复凸起",
+  "right_endpoint_interpretation": "Current W11 segment right end x=1387; not W22 inner face x=1385."
+}

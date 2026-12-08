@@ -1,0 +1,102 @@
+{
+  "type": "FeatureCollection",
+  "coordinate_system": "BATH-DRY-LOCAL-MM",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "room_id": "ROOM-02",
+        "name": "卫生间",
+        "frame_id": "BATH-DRY-LOCAL-MM",
+        "floor_area_m2_candidate": 3.3712000000000004
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1720.0,
+              0.0
+            ],
+            [
+              1720.0,
+              1960.0
+            ],
+            [
+              0.0,
+              1960.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "room_id": "ROOM-03",
+        "name": "干区/过道",
+        "frame_id": "BATH-DRY-LOCAL-MM",
+        "floor_area_m2_candidate": 2.355424413716814
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -134.375,
+              2256.4601769911505
+            ],
+            [
+              0.0,
+              2256.4601769911505
+            ],
+            [
+              0.0,
+              1960.0
+            ],
+            [
+              892.25,
+              1960.0
+            ],
+            [
+              892.25,
+              2090.0
+            ],
+            [
+              1720.0,
+              2090.0
+            ],
+            [
+              1720.0,
+              3330.0
+            ],
+            [
+              0.0,
+              3330.0
+            ],
+            [
+              0.0,
+              3050.0
+            ],
+            [
+              -134.375,
+              3050.0
+            ],
+            [
+              -134.375,
+              2256.4601769911505
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

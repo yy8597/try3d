@@ -1,0 +1,65 @@
+{
+  "dimension_id": "S39",
+  "value_mm": 1960,
+  "detected_ticks_px": [
+    [
+      1508,
+      180
+    ],
+    [
+      1508,
+      362
+    ]
+  ],
+  "tick_span_px": 182,
+  "tick_span_mm_at_v6_scale": 1958.629791418467,
+  "upper": {
+    "candidate_wall_ids": [
+      "W03",
+      "W04"
+    ],
+    "face": "lower_interior_coplanar_face",
+    "image_face_y_px": 182,
+    "tick_offset_px": 2,
+    "metric_y_mm": 0
+  },
+  "lower": {
+    "candidate_wall_id": "W05",
+    "face": "upper_bathroom_side",
+    "image_face_y_px": 335.92012655803364,
+    "original_white_edge_y_px": [
+      339,
+      340
+    ],
+    "tick_offset_px": -26.079873441966356,
+    "metric_y_mm": 1960,
+    "projected_candidate_y_px": 363.54098360655735
+  },
+  "status": "upper_supported_lower_semantic_assignment_candidate_no_coincident_current_pixel_face",
+  "exact_pixel_endpoint_confirmation": false,
+  "raw_image_edge_evidence": {
+    "roi_px": [
+      802,
+      328,
+      879,
+      379
+    ],
+    "saturation_max": 85,
+    "value_min": 90,
+    "minimum_neutral_pixels": 36,
+    "rows": [
+      {
+        "y_px": 339,
+        "neutral_pixels": 77
+      },
+      {
+        "y_px": 340,
+        "neutral_pixels": 77
+      },
+      {
+        "y_px": 348,
+        "neutral_pixels": 76
+      }
+    ]
+  }
+}

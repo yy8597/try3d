@@ -1,0 +1,25 @@
+{
+  "wall_id": "W05",
+  "length_mm_candidate": 828.9313206164267,
+  "length_mm_estimate_rounded": 829,
+  "length_status": "estimated_pending_confirmation",
+  "length_basis": "W05_left_edge_to_W19_left_face_excluding_W19_thickness",
+  "length_span_x_px": [
+    802,
+    879.0
+  ],
+  "length_material_extent_mm_candidate": 1114.2128790103918,
+  "length_excluded_W19_thickness_mm_candidate": 285.28155839396504,
+  "span_x_px": [
+    802,
+    879.0
+  ],
+  "mm_per_pixel": 10.76534182618736,
+  "source": "user_requested_recording_of_estimate",
+  "numeric_value_confirmed": false,
+  "geometry_changed": false,
+  "raw_reply": "长度应该不不带垂直墙体厚度的",
+  "supersedes": "V14 length estimate including perpendicular wall thickness",
+  "length_scope_confirmed": true,
+  "previous_length_mm_candidate": 1114.2128790103918
+}

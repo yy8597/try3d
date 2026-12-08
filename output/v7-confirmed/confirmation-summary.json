@@ -1,0 +1,10 @@
+{
+  "version": 7,
+  "confirmed_dimension_regions": 12,
+  "resolved_numeric_issues": 7,
+  "remaining_issue_regions": 27,
+  "arithmetically_consistent_chains": 5,
+  "unit_confirmed": true,
+  "measurement_basis": "wall_face_to_wall_face",
+  "pixel_geometry_unchanged": true
+}

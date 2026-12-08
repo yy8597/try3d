@@ -1,0 +1,41 @@
+{
+  "revision": "V23-bathroom-equal-panels-1",
+  "date": "2026-12-08",
+  "confirmed_wall_colour_widths_mm": [
+    980,
+    980
+  ],
+  "green_plan_y_mm": [
+    280,
+    1260
+  ],
+  "white_plan_y_mm": [
+    1260,
+    2240
+  ],
+  "toilet_shift_plan_y_mm": 50,
+  "toilet_centre_plan_y_mm": 1750,
+  "toilet_placement_status": "candidate_not_measured_installation",
+  "actual_glb_verified": true,
+  "green_tile_count": 260,
+  "white_tile_count": 68,
+  "mesh_count": 382,
+  "structure_and_room_geometry_unchanged": true,
+  "geometry_only": true,
+  "offline_render": false,
+  "bake": false,
+  "height_maps": "reused_UV_compatible",
+  "old_baked_geometry_current": false,
+  "python_tests": 58,
+  "node_test_groups": 5,
+  "frontend_build": "passed",
+  "browser": {
+    "mode_after_comparison": "enhanced",
+    "same_camera_comparison_saved": true,
+    "progressive_quality_target": 32,
+    "observed_convergence_ms": 6543,
+    "new_errors": [],
+    "performance_benchmark_repeated": false
+  },
+  "browser_verification_superseded": "Initial browser image used stale cached GLB; use front view and cache-version fix recorded in docs."
+}

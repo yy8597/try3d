@@ -1,0 +1,10 @@
+{
+  "version": 16,
+  "W08_L_estimated_mm": 845.0793333557077,
+  "W01_estimated_mm": 1211.100955446078,
+  "W08_R_uniform_thickness_px": 26.5,
+  "W08_R_right_x": 719,
+  "W20_unchanged": true,
+  "removed_corner_material_pixels": 182,
+  "active_walls": 24
+}

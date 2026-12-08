@@ -1,0 +1,18 @@
+{
+  "source": "user_conversation",
+  "raw_reply": "全案建议",
+  "interpreted_as": "F1-F5全部按建议",
+  "accepted_review_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+  ],
+  "scope": "floor partition semantics and current analysis closure choices only",
+  "numeric_area_confirmed": false,
+  "exact_pixel_coordinates_confirmed": false,
+  "active_wall_geometry_changed": false,
+  "D02_handling": "retain W17 and do not cut an opening from symbol; actual door existence and opening dimensions are not independently confirmed",
+  "source_recognition_sha256": "1383b3747e3a87d6c1b1862f863b6686c9505b668885d6b5716e095c7193390a"
+}

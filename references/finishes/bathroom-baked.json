@@ -1,0 +1,116 @@
+{
+  "revision": "V23-bathroom-baked-1",
+  "viewer_url": "/viewer/bathroom/",
+  "default_mode": "enhanced",
+  "modes": [
+    "baked",
+    "progressive"
+  ],
+  "switch_keeps_camera": true,
+  "static_reference_ui": false,
+  "scope": "bathroom_only_original_structure_unchanged",
+  "bake_script": "scripts/bake_bathroom_lighting.py",
+  "manifest": "output/v23-connected-partition/photoreal/baked-lighting.json",
+  "geometry_asset": "output/v23-connected-partition/photoreal/bathroom-lightmapped.glb",
+  "lightmap": "output/v23-connected-partition/photoreal/bathroom-diffuse-light.hdr",
+  "lighting": {
+    "source": "same_saved_bathroom_scene",
+    "backend": "offline_Cycles_CPU_bake",
+    "samples": 256,
+    "resolution": [
+      2048,
+      2048
+    ],
+    "format": "linear_RGBE_HDR",
+    "uv_channel": 1,
+    "bake": [
+      "diffuse_direct",
+      "diffuse_indirect"
+    ],
+    "albedo_included": false,
+    "glossy_included": false,
+    "tone_mapping_included": false,
+    "shader": "normalized_baked_diffuse_times_albedo_plus_live_dielectric_specular_and_clearcoat",
+    "live_diffuse": false,
+    "double_lighting_prevented": true,
+    "denoiser": {
+      "filter": "OIDN RT HDR",
+      "library": "Blender bundled OpenImageDenoise 2.2.2",
+      "device": "Metal",
+      "script": "scripts/denoise_bathroom_lightmap.py"
+    },
+    "uv_allocation": "prioritize_bathroom_receivers_over_whole_plan_context"
+  },
+  "reflection": {
+    "method": "room_local_cube_probe_PMREM",
+    "resolution": 256,
+    "position_m_Y_up": [
+      0.86,
+      1.4,
+      -0.98
+    ],
+    "capture": "once_at_load_before_enabling_reflection",
+    "shading_updates_with_view": true,
+    "parallax_corrected": true,
+    "projection_bounds_m": [
+      [
+        0,
+        0,
+        -1.96
+      ],
+      [
+        1.72,
+        2.6,
+        0
+      ]
+    ],
+    "emitting_cards": {
+      "source": "preview-scene.json area lights",
+      "radiance": "power_w/(PI*width_m*height_m) times source linear color",
+      "status": "render_only_analytical_area_light_surface_approximation"
+    }
+  },
+  "comparison": {
+    "kind": "same_live_camera_switch_and_actual_render_pair",
+    "fixed_Cycles_image_removed_from_viewers": true,
+    "historical_Cycles_artifacts_retained": true,
+    "benchmark": "same_resolution_same_camera_path_foreground_RAF_mean_and_P95_after_warmup",
+    "progressive_motion": "same_original_raster_preview_not_converged_path_tracing"
+  },
+  "artifacts": {
+    "render": "output/v23-connected-partition/bathroom-baked.png",
+    "comparison": "output/v23-connected-partition/bathroom-modes-comparison.png",
+    "validation": "output/v23-connected-partition/bathroom-baked-validation.json"
+  },
+  "geometry_invariants": {
+    "structure_changed": false,
+    "floor_area_changed": false,
+    "ceiling_opaque": true,
+    "white_tile_mm": [
+      400,
+      800
+    ],
+    "orientation": "vertical",
+    "green_shower_depth_mm_provisional": 830
+  },
+  "limitations": [
+    "Rebake after changing geometry, lights or significant surface colors",
+    "Box-projected single-probe reflections approximate the room and cannot replace traced contact reflections or multiple reflection bounces",
+    "Initial asset load and shader compile still take time; no sample convergence delay after loading",
+    "Original toilet remains a provisional white model, not a product asset"
+  ],
+  "automatic_bake": false,
+  "automatic_baked_asset_loading": false,
+  "status": "deferred_by_user_retained_experimental_feature",
+  "validation_status": "partial_assets_and_switching_tested_final_bake_visual_and_performance_acceptance_not_completed",
+  "last_bake_job": "stopped_at_user_request_before_new_UV_priority_assets_were_written",
+  "progressive_start": {
+    "default_samples": 32,
+    "manual": true,
+    "pause_on_camera_change": true
+  },
+  "geometry_current": false,
+  "geometry_stale_reason": "equal colour sections and F01 shift; historical baked assets not rebuilt by user policy",
+  "asset_baseline_model": "output/v23-connected-partition/history/before-equal-wall-panels/model.json",
+  "asset_baseline_glb": "output/v23-connected-partition/history/before-equal-wall-panels/photoreal/bathroom-detail.glb"
+}

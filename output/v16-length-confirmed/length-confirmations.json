@@ -1,0 +1,55 @@
+{
+  "source": "user_conversation",
+  "raw_reply": "A1 W14墙体不影响另一次房间的计算，但w08-l的左侧要从窗口内侧开始算；A2 w08-r 厚度统一，右端以左侧厚度为准；B1 不动；C1 W01 扣除窗体厚度",
+  "decisions": {
+    "A1": {
+      "status": "resolved",
+      "wall_id": "W08-L",
+      "start": "N04 inner face",
+      "end": "existing split at x329",
+      "deduct_W14": false
+    },
+    "A2": {
+      "status": "resolved",
+      "wall_id": "W08-R",
+      "uniform_thickness_px": 26.5,
+      "keep_right_x": 719,
+      "shorten_length": false
+    },
+    "B1": {
+      "status": "resolved",
+      "wall_id": "W20",
+      "action": "keep_exactly_unchanged"
+    },
+    "C1": {
+      "status": "resolved",
+      "wall_id": "W01",
+      "start": "N04 inner face",
+      "right": "existing x363",
+      "confirm_1200": false
+    }
+  },
+  "numeric_lengths_confirmed": false,
+  "pixel_scale_changed": false,
+  "room_model_note": "W14 affects faces differently; this revision does not assign rooms or calculate room areas.",
+  "rechecked_measurement_ids": [
+    "S04",
+    "S05",
+    "S06",
+    "S15",
+    "S16",
+    "S17",
+    "S28",
+    "S29",
+    "S46",
+    "S47",
+    "S48",
+    "S49",
+    "S59",
+    "S60",
+    "S61",
+    "S68",
+    "S69",
+    "S79"
+  ]
+}

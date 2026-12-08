@@ -1,0 +1,81 @@
+{
+  "version": 11,
+  "status_counts": {
+    "clear_candidate": 28,
+    "needs_review": 28,
+    "unmatched": 0,
+    "reference_only": 15,
+    "confirmed_interpretation": 9,
+    "historical_endpoint_review": 3
+  },
+  "historical_reference_features": [
+    {
+      "coordinate_px": 1187,
+      "endpoints_px": [
+        [
+          1187,
+          643
+        ],
+        [
+          1187,
+          657
+        ]
+      ],
+      "visible_run_px": 15,
+      "current_material_support_fraction": 0.0,
+      "status": "historical_image_edge_candidate_not_current_wall",
+      "image_threshold": {
+        "min_value": 110,
+        "max_saturation": 90
+      },
+      "search_roi_px": [
+        1128,
+        638,
+        1192,
+        657
+      ],
+      "user_confirmed": false,
+      "use_as_current_wall": false,
+      "id": "OLD-2140",
+      "measurement_axis": "x",
+      "flattened_wall_id": "W11",
+      "interpretation": "Original stepped-kitchen edge in area flattened by prior user correction; exact dimension applicability pending."
+    },
+    {
+      "coordinate_px": 1142,
+      "endpoints_px": [
+        [
+          1142,
+          652
+        ],
+        [
+          1142,
+          657
+        ]
+      ],
+      "visible_run_px": 6,
+      "current_material_support_fraction": 0.0,
+      "status": "historical_image_edge_candidate_not_current_wall",
+      "image_threshold": {
+        "min_value": 110,
+        "max_saturation": 90
+      },
+      "search_roi_px": [
+        1128,
+        638,
+        1192,
+        657
+      ],
+      "user_confirmed": false,
+      "use_as_current_wall": false,
+      "id": "OLD-700",
+      "measurement_axis": "x",
+      "flattened_wall_id": "W11",
+      "interpretation": "Original stepped-kitchen edge in area flattened by prior user correction; exact dimension applicability pending."
+    }
+  ],
+  "corroborated_duplicate_records": 10,
+  "focus_questions": 2,
+  "current_endpoint_missing_focus_records": 3,
+  "pixel_geometry_numbers_and_scale_unchanged": true
+}

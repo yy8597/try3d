@@ -1,0 +1,33 @@
+{
+  "status": "candidate_pending_user_confirmation",
+  "baseline": "output/v16-length-confirmed/recognition.json",
+  "purpose": "Explicit analysis-only closures and semantic partitions; never active wall geometry.",
+  "outer_envelope": {"polygon_px": [[225,155.5],[905.5,155.5],[905.5,464.5],[1412,464.5],[1412,684.5],[1054,684.5],[1054,799.5],[303,799.5],[303,491],[225,491]], "basis": "V16 outer wall faces; straightened entrance continuation assumed pending F4"},
+  "closure_exclusions": [
+    {"id":"CL-BATH-SLIT","box":[694,341,719,349],"reason":"8px slit between W17/W23 treated as residual topology gap, not confirmed doorway","review_id":"F2"},
+    {"id":"CL-ENTRY","box":[1028,658,1135,684.5],"reason":"Analysis-only flat continuation from W11 to W21; no old raised structure restored","review_id":"F4"},
+    {"id":"CL-KITCHEN-JAMB","box":[1196,464.5,1208,490.5],"reason":"Analysis-only outer jamb/window corner seal near D03/R10","review_id":"F3"}
+  ],
+  "virtual_boundaries": [
+    {"id":"VB-BEDROOM","axis":"x","coordinate_px":706.5,"span_px":[391,464.5],"kind":"door_threshold_partition","related_object_ids":["D01","W23","W08-R"],"review_id":"F1","basis":"Assumed midpoint of 25px wide wall-end gap, not horizontal open-leaf symbol box"},
+    {"id":"VB-BATH-DRY","axis":"y","coordinate_px":335.92012655803364,"span_px":[719,802],"kind":"open_passage_partition","related_object_ids":["W05","W17"],"review_id":"F2","basis":"Extend W05 upper face across existing passage; not a restored wall"},
+    {"id":"VB-DRY-HALL","axis":"y","coordinate_px":490.5,"span_px":[719,905.5],"kind":"functional_zone_partition","related_object_ids":["W08-R","W20"],"review_id":"F2","basis":"Align to W20 lower end and W09 bottom face, without shortening W20"},
+    {"id":"VB-LIVING-DINING","axis":"x","coordinate_px":706.5,"span_px":[491,637],"kind":"functional_zone_partition","related_object_ids":["W24","SD01"],"review_id":"F5","basis":"Continuation of W24 midplane above its free end; SD01 width remains unknown"},
+    {"id":"VB-KITCHEN","axis":"x","coordinate_px":1201,"span_px":[490.5,658],"kind":"door_threshold_partition","related_object_ids":["D03","W06","W11-R"],"review_id":"F3","basis":"D03 envelope midplane extended to W11 upper face; does not confirm opening width"}
+  ],
+  "rooms": [
+    {"id":"ROOM-01","name":"卧室","seed_px":[500,300],"label_px":[490,320],"color":"#60a5fa","review_ids":["F1","F2"]},
+    {"id":"ROOM-02","name":"卫生间","seed_px":[800,250],"label_px":[798,240],"color":"#a78bfa","review_ids":["F2"]},
+    {"id":"ROOM-03","name":"干区/过道","seed_px":[820,410],"label_px":[802,415],"color":"#2dd4bf","review_ids":["F1","F2"]},
+    {"id":"ROOM-04","name":"客厅","seed_px":[500,600],"label_px":[500,600],"color":"#fbbf24","review_ids":["F5"]},
+    {"id":"ROOM-05","name":"餐厅/玄关","seed_px":[950,600],"label_px":[945,600],"color":"#fb923c","review_ids":["F2","F3","F4","F5"]},
+    {"id":"ROOM-06","name":"厨房","seed_px":[1300,550],"label_px":[1300,565],"color":"#f472b6","review_ids":["F3"]}
+  ],
+  "reviews": [
+    {"id":"F1","title":"卧室门口：实际开口与门槛归属","roi":[605,365,795,525],"recommendation":"暂按W23下端至W08-R上面的竖向开口闭合，分区线放在x706.5中面；门槛地面两侧各分一半。请确认实际门口是否在这里，以及门槛归属。","alternative":{"boundary_id":"VB-BEDROOM","coordinate_px":694},"alternative_label":"门槛全部归干区/过道，卧室量到x694内面"},
+    {"id":"F2","title":"卫生间、干区及过道边界","roi":[665,165,930,510],"recommendation":"卫生间暂到W05上面，向左延长为虚拟线；下方洗手台/洗衣机均计入干区地面，不当墙。干区下界暂到y490.5。W17/W23间8px缝暂作识别缝隙封闭；D02与现有实墙关系冲突，未据符号切墙。请确认这两条分区线及D02是否仍是现状门洞。","alternative":{"boundary_id":"VB-BATH-DRY","coordinate_px":348},"alternative_label":"卫生间到W05下边，左侧开口带归卫生间"},
+    {"id":"F3","title":"厨房左门口：封口长度与门槛归属","roi":[1115,455,1300,695],"recommendation":"暂沿D03符号中面x1201，将虚拟门口线延到W11上边y658；上角小缺口只做分析封口。请确认厨房入口范围、门槛是否两侧分半；不把整段167.5px直接认定为已确认门净宽。","alternative":{"boundary_id":"VB-KITCHEN","coordinate_px":1208},"alternative_label":"厨房量至门框内侧x1208，门槛全归餐厅/玄关"},
+    {"id":"F4","title":"入口拉平后的连接边界缺口","roi":[1000,625,1180,725],"recommendation":"暂按W11上面y658水平接至W21内面x1028，作为地面外界；分析排除带厚度沿用26.5px。不恢复旧凸起，也不新增实体墙。请确认这段边界是否应保持水平、连接端点是否正确。","alternative":{"omit_closure_id":"CL-ENTRY"},"alternative_label":"不推定该缺失带，保留到当前候选外包下缘y684.5（仅敏感性对照）"},
+    {"id":"F5","title":"客餐厅开放区：是否需要分开统计","roi":[615,480,835,785],"recommendation":"建议先保留客餐厅合计；为单独列面积，暂沿W24中面x706.5向上虚拟分区至W08-R下边。不把SD01左侧移门符号当实体或扣地面。请确认分界位置，或合并客餐厅不再细分。","alternative":{"merge_room_ids":["ROOM-04","ROOM-05"]},"alternative_label":"只报告客餐厅/玄关合计，取消功能分界"}
+  ]
+}

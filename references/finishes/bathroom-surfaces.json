@@ -1,0 +1,45 @@
+{
+  "revision": "V23-bathroom-150mm-divided-floor-2",
+  "room_id": "ROOM-02",
+  "confirmation": "user_requested_white_aluminium_panel_ceiling_and_limestone_look_floor_tiles",
+  "parameters_status": "sizes_colours_heights_and_surface_parameters_preview_candidates",
+  "ceiling": {
+    "material": "white_coated_aluminium",
+    "panel_mm": [
+      300,
+      600
+    ],
+    "joint_mm": 1,
+    "face_height_mm": 2590,
+    "panel_depth_mm": 10,
+    "colour": "#f3f3ef",
+    "roughness": 0.38,
+    "metalness": 0,
+    "note": "white paint appearance; opaque original roof retained at 2600mm; no invented service void or lamp relocation"
+  },
+  "floor": {
+    "material": "limestone_look_ceramic_tile",
+    "tile_mm": [
+      600,
+      600
+    ],
+    "joint_mm": 2,
+    "joint_recess_mm": 0.2,
+    "top_height_mm": 0,
+    "base_colour": "#c9c1ae",
+    "joint_colour": "#b9b2a3",
+    "roughness": 0.62,
+    "bump_scale_m": 0.00012,
+    "texture_method": "deterministic_multiscale_procedural_limestone_pores_not_measured_product",
+    "texture_seed": 2308,
+    "texture_size": 256,
+    "decorative_grid_mm": 150,
+    "decorative_grid_status": "user_confirmed_150mm_square_divisions_on_one_large_tile",
+    "decorative_joint_mm": 1.5,
+    "decorative_joint_status": "shallow_filled_division_width_preview_candidate",
+    "tile_size_status": "600mm_large_tile_provisional_not_confirmed_by_150mm_reply",
+    "decorative_joint_colour": "#9e988b"
+  },
+  "structure_or_floor_area_changed": false,
+  "scope": "bathroom_detail_web_and_offline_only_old_whole_house_EEVEE_and_bake_unchanged"
+}

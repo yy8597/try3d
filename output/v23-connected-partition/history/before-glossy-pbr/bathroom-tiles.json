@@ -1,0 +1,45 @@
+{
+  "revision": "V23-bathroom-tiles-2",
+  "room_id": "ROOM-02",
+  "reference_image": "assets/weishengjian.jpg",
+  "reference_interpretation": "glossy pale sage green square tiles and warm white large rectangular tiles",
+  "assignment_status": "user_confirmed_shower_same_side_as_toilet_near_window_only_green_toilet_back_white",
+  "green_face": {
+    "axis": "x",
+    "coordinate_mm": 7060,
+    "wall_id": "W19",
+    "side": "bathroom_interior",
+    "along_y_mm": [
+      280,
+      1110
+    ],
+    "range_status": "provisional_830mm_shower_depth_from_drawing_not_measured",
+    "placement_status": "user_confirmed_same_side_near_window_shower_segment"
+  },
+  "green": {
+    "color": "#8bb9a3",
+    "tile_mm": [
+      100,
+      100
+    ],
+    "grout_mm": 2,
+    "roughness": 0.22
+  },
+  "white": {
+    "color": "#eeece5",
+    "tile_mm": [
+      400,
+      800
+    ],
+    "grout_mm": 1.5,
+    "roughness": 0.38,
+    "orientation": "vertical",
+    "size_status": "user_confirmed",
+    "orientation_status": "user_confirmed"
+  },
+  "tile_size_status": "white_400x800_confirmed_green_100x100_provisional",
+  "extent": "full_height_existing_bathroom_wall_faces_only_respect_windows_and_wall_gaps",
+  "floor_changed": false,
+  "included_in_structural_obj": false,
+  "method": "procedural_ceramic_appearance_inspired_by_reference_not_photo_projection"
+}

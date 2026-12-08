@@ -1,0 +1,76 @@
+{
+  "source_model": "output/v23-connected-partition/model.json",
+  "renderer": "geometry_only_no_render_or_bake",
+  "version": "4.1.0",
+  "unit": "metres",
+  "samples": 48,
+  "exposure_ev": -0.6499999761581421,
+  "configuration": {
+    "revision": "V23-bathroom-cycles-1",
+    "renderer": "Blender Cycles",
+    "minimum_blender_version": "4.1",
+    "script": "scripts/render_bathroom_cycles.py",
+    "output_directory": "output/v23-connected-partition/photoreal",
+    "interior_image": "output/v23-connected-partition/photoreal/bathroom-cycles.png",
+    "closeup_image": "output/v23-connected-partition/photoreal/bathroom-tiles-closeup.png",
+    "blend_file": "output/v23-connected-partition/photoreal/bathroom-cycles.blend",
+    "samples": 48,
+    "exposure_ev": -0.65,
+    "green_glaze_color": "#81af98",
+    "white_glaze_color": "#eae8e0",
+    "tile_finish_depth_mm": 9,
+    "green_edge_radius_mm": 0.65,
+    "white_edge_radius_mm": 0.45,
+    "window_daylight_watts": 170,
+    "ceiling_panel_watts_each": 24,
+    "status": "fixed_view_material_validation_render_not_photograph_or_measured_product",
+    "confirmed_semantics": "white400x800_vertical_and_green_only_same_side_near_window_shower_segment",
+    "geometry_parameters_status": "finish_depth_bevel_lighting_camera_and_830mm_shower_depth_provisional_not_structural_measurements"
+  },
+  "tile_counts": {
+    "green": 260,
+    "white": 68
+  },
+  "confirmed_white_tile_mm": [
+    400,
+    800
+  ],
+  "green_region_plan_y_mm": [
+    280,
+    1260
+  ],
+  "geometry_status": "render_only_finish_thickness_9mm_bevel_and_window_frame_provisional",
+  "floor_material": {
+    "material": "limestone_look_ceramic_tile",
+    "tile_mm": [
+      600,
+      600
+    ],
+    "joint_mm": 2,
+    "joint_recess_mm": 0.2,
+    "top_height_mm": 0,
+    "base_colour": "#c9c1ae",
+    "joint_colour": "#b9b2a3",
+    "roughness": 0.62,
+    "bump_scale_m": 0.00012,
+    "texture_method": "deterministic_multiscale_procedural_limestone_pores_not_measured_product",
+    "texture_seed": 2308,
+    "texture_size": 256
+  },
+  "lights": "two original bathroom positions area-light approximation and N01 daylight; powers provisional",
+  "structure_modified": false,
+  "ceiling_finish": {
+    "material": "white_coated_aluminium",
+    "panel_mm": [
+      300,
+      600
+    ],
+    "joint_mm": 1,
+    "face_height_mm": 2590,
+    "panel_depth_mm": 10,
+    "colour": "#f3f3ef",
+    "roughness": 0.38,
+    "metalness": 0,
+    "note": "white paint appearance; opaque original roof retained at 2600mm; no invented service void or lamp relocation"
+  }
+}

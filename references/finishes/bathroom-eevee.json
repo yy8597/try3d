@@ -1,0 +1,28 @@
+{
+  "revision": "V23-bathroom-eevee-1",
+  "renderer": "BLENDER_EEVEE",
+  "tested_blender_version": "4.1.0",
+  "source_blend": "output/v23-connected-partition/photoreal/bathroom-cycles.blend",
+  "preview_blend": "output/v23-connected-partition/eevee/bathroom-eevee.blend",
+  "script": "scripts/preview_bathroom_eevee.py",
+  "viewport_samples": 16,
+  "image_samples": 128,
+  "image_resolution": [
+    850,
+    1000
+  ],
+  "screen_space_reflections": true,
+  "ambient_occlusion_distance_m": 0.18,
+  "ambient_occlusion_factor": 1.1,
+  "indirect_fill_watts": 16,
+  "indirect_fill_status": "artistic_approximation_not_measured_or_dynamic_GI",
+  "lightmap_bake": false,
+  "reflection_probe_bake": false,
+  "web_preview_changed": false,
+  "external_camera_cutaway": "not_implemented_in_native_preview_use_interior_view_or_existing_web_preview",
+  "geometry_source": "same_saved_blend_with_procedural_glaze_and_evaluated_bevels",
+  "status": "independent_native_realtime_trial",
+  "viewport_pixel_size": 2,
+  "contact_shadows": false,
+  "indirect_fill_casts_shadow": false
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "W08-R",
+    "group": "bedroom",
+    "action": "include_right_corner",
+    "before": {
+      "box": [
+        329.0,
+        464.5,
+        695,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_requested_wall_split",
+      "id": "W08-R",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false,
+        "split_from": "W08",
+        "split_reference_wall_id": "W14",
+        "split_edge": "right",
+        "split_x_px": 329.0,
+        "room_assignment_confirmed": false
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ],
+      "parent_wall_id": "W08",
+      "segment_index": 1,
+      "sibling_wall_ids": [
+        "W08-L"
+      ],
+      "segment_role": "shared",
+      "shared_wall": true,
+      "room_assignment": {
+        "status": "pending_confirmation",
+        "negative_y": {
+          "room_id": null,
+          "room_name": null
+        },
+        "positive_y": {
+          "room_id": null,
+          "room_name": null
+        }
+      }
+    },
+    "after": {
+      "box": [
+        329,
+        461,
+        719,
+        495
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_requested_right_corner_inclusion",
+      "id": "W08-R",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false,
+        "split_from": "W08",
+        "split_reference_wall_id": "W14",
+        "split_edge": "right",
+        "split_x_px": 329.0,
+        "room_assignment_confirmed": false,
+        "latest_request": "w08r右侧还有框也要算上",
+        "corner_bounds_source": "original_image_white_edges",
+        "corner_inclusion_confirmed": true
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ],
+      "parent_wall_id": "W08",
+      "segment_index": 1,
+      "sibling_wall_ids": [
+        "W08-L"
+      ],
+      "segment_role": "shared",
+      "shared_wall": true,
+      "room_assignment": {
+        "status": "pending_confirmation",
+        "negative_y": {
+          "room_id": null,
+          "room_name": null
+        },
+        "positive_y": {
+          "room_id": null,
+          "room_name": null
+        }
+      },
+      "polygon": [
+        [
+          329,
+          464.5
+        ],
+        [
+          694,
+          464.5
+        ],
+        [
+          694,
+          461
+        ],
+        [
+          719,
+          461
+        ],
+        [
+          719,
+          495
+        ],
+        [
+          694,
+          495
+        ],
+        [
+          694,
+          491
+        ],
+        [
+          329,
+          491
+        ]
+      ],
+      "geometry_type": "polygon",
+      "body_box": [
+        329,
+        464.5,
+        695,
+        491
+      ],
+      "corner_box": [
+        694,
+        461,
+        719,
+        495
+      ]
+    },
+    "reason": "User requested inclusion of the right-hand end box; preserve stepped corner geometry."
+  }
+]

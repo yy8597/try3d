@@ -1,0 +1,20 @@
+{
+  "name": "try3d-bathroom-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:offline": "node build-offline.mjs",
+    "test:offline": "npm run build:offline && node offline.test.mjs",
+    "build": "esbuild app.js --bundle --format=esm --target=es2022 --minify --outfile=dist/app.js --legal-comments=eof",
+    "test": "node cutaway.test.mjs && node floors.test.mjs && node glaze.test.mjs && node joints.test.mjs && node layout.test.mjs && node navigation.test.mjs"
+  },
+  "dependencies": {
+    "oidn-webgpu": "0.6.2",
+    "three": "0.187.0",
+    "three-gpu-pathtracer": "0.0.30",
+    "three-mesh-bvh": "0.10.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

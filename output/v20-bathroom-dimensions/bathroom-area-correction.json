@@ -1,0 +1,28 @@
+{
+  "source": "user_annotated_image",
+  "reference": "references/rooms/bathroom-net-dimensions.png",
+  "raw_reply": "卫生间尺寸有点问题应该是我蓝框标出来的尺寸出的面积，2.86是怎么算出来的",
+  "dimension_values_mm": {
+    "S69": 430,
+    "S70": 540,
+    "S71": 750,
+    "S39": 1960
+  },
+  "width_components_dimension_ids": [
+    "S69",
+    "S70",
+    "S71"
+  ],
+  "height_dimension_id": "S39",
+  "net_width_mm": 1720,
+  "net_height_mm": 1960,
+  "formula": "(430+540+750)*1960/1000000",
+  "area_m2_from_dimensions": 3.3712,
+  "prior_image_scale_area_m2": 2.8592874849827026,
+  "area_difference_m2": 0.5119125150172974,
+  "priority": "user_identified_net_dimensions_over_uniform_image_scale",
+  "physical_wall_geometry_changed": false,
+  "global_scale_changed": false,
+  "exact_pixel_endpoints_confirmed": false,
+  "image_geometry_conflict": "Image boundary top y182 to W05 upper y335.9201 implies about1656mm height; annotation says1960mm. Reconciled metric layout remains pending."
+}

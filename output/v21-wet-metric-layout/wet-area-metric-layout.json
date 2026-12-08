@@ -1,0 +1,375 @@
+{
+  "frame_id": "BATH-DRY-LOCAL-MM",
+  "unit": "mm",
+  "status": "locally_consistent_candidate_global_registration_pending",
+  "origin": {
+    "description": "Top inner wall plane and W17 right-side plane intersect",
+    "image_anchor_px": [
+      719,
+      182
+    ]
+  },
+  "axis_directions": {
+    "x": "right",
+    "y": "down"
+  },
+  "constraints": [
+    {
+      "id": "NET-WIDTH",
+      "value_mm": 1720,
+      "source": [
+        "S69",
+        "S70",
+        "S71"
+      ],
+      "status": "user_identified_net_dimension",
+      "residual_mm": 0
+    },
+    {
+      "id": "NET-BATH-HEIGHT",
+      "value_mm": 1960,
+      "source": [
+        "S39"
+      ],
+      "status": "user_confirmed_numeric_candidate_wall_plane_assignment",
+      "residual_mm": 0
+    },
+    {
+      "id": "W05-THICKNESS",
+      "value_mm": 130,
+      "source": "user W05 thickness",
+      "status": "user_confirmed",
+      "residual_mm": 0
+    },
+    {
+      "id": "CORE-HEIGHT",
+      "value_mm": 3050,
+      "source": [
+        "S23",
+        "S24"
+      ],
+      "status": "candidate_coplanar_transfer_from_bedroom_top_and_W08_upper_to_W09_upper",
+      "residual_mm": 0
+    },
+    {
+      "id": "LOWER-BAND",
+      "value_mm": 280,
+      "source": [
+        "S46",
+        "S47"
+      ],
+      "status": "numeric_confirmed_specific_plane_pair_candidate",
+      "residual_mm": 0
+    }
+  ],
+  "endpoint_audit": {
+    "dimension_id": "S39",
+    "value_mm": 1960,
+    "detected_ticks_px": [
+      [
+        1508,
+        180
+      ],
+      [
+        1508,
+        362
+      ]
+    ],
+    "tick_span_px": 182,
+    "tick_span_mm_at_v6_scale": 1958.629791418467,
+    "upper": {
+      "candidate_wall_ids": [
+        "W03",
+        "W04"
+      ],
+      "face": "lower_interior_coplanar_face",
+      "image_face_y_px": 182,
+      "tick_offset_px": 2,
+      "metric_y_mm": 0
+    },
+    "lower": {
+      "candidate_wall_id": "W05",
+      "face": "upper_bathroom_side",
+      "image_face_y_px": 335.92012655803364,
+      "original_white_edge_y_px": [
+        339,
+        340
+      ],
+      "tick_offset_px": -26.079873441966356,
+      "metric_y_mm": 1960,
+      "projected_candidate_y_px": 363.54098360655735
+    },
+    "status": "upper_supported_lower_semantic_assignment_candidate_no_coincident_current_pixel_face",
+    "exact_pixel_endpoint_confirmation": false,
+    "raw_image_edge_evidence": {
+      "roi_px": [
+        802,
+        328,
+        879,
+        379
+      ],
+      "saturation_max": 85,
+      "value_min": 90,
+      "minimum_neutral_pixels": 36,
+      "rows": [
+        {
+          "y_px": 339,
+          "neutral_pixels": 77
+        },
+        {
+          "y_px": 340,
+          "neutral_pixels": 77
+        },
+        {
+          "y_px": 348,
+          "neutral_pixels": 76
+        }
+      ]
+    }
+  },
+  "projection": {
+    "x_mm_per_image_px": 10.75,
+    "y_core_mm_per_image_px": 10.79646017699115,
+    "image_y_knots": [
+      182,
+      464.5,
+      490.5
+    ],
+    "local_y_knots_mm": [
+      0,
+      3050,
+      3330
+    ],
+    "purpose": "local evidence projection only; not a replacement global image scale"
+  },
+  "walls_mm": [
+    {
+      "id": "W17",
+      "box": [
+        -268.75,
+        21.5929203539823,
+        0.0,
+        1716.6371681415928
+      ],
+      "source_wall_id": "W17",
+      "status": "local_metric_candidate_not_active_pixel_geometry"
+    },
+    {
+      "id": "W19",
+      "box": [
+        1720,
+        0,
+        2004.875,
+        1960
+      ],
+      "source_wall_id": "W19",
+      "status": "local_metric_candidate_not_active_pixel_geometry",
+      "length_mm_candidate": 1960,
+      "length_deduction_mm_confirmed": 130,
+      "length_deduction_wall_id": "W05"
+    },
+    {
+      "id": "W05",
+      "box": [
+        892.25,
+        1960,
+        2004.875,
+        2090
+      ],
+      "source_wall_id": "W05",
+      "status": "local_metric_candidate_not_active_pixel_geometry",
+      "thickness_mm_confirmed": 130,
+      "length_span_mm": [
+        892.25,
+        1720
+      ],
+      "length_mm_candidate": 827.75
+    },
+    {
+      "id": "W20",
+      "box": [
+        1720,
+        2090,
+        2004.875,
+        3330
+      ],
+      "source_wall_id": "W20",
+      "status": "local_metric_candidate_not_active_pixel_geometry",
+      "length_mm_candidate": 1240
+    },
+    {
+      "id": "W23",
+      "box": [
+        -268.75,
+        1803.0088495575221,
+        0.0,
+        2256.4601769911505
+      ],
+      "source_wall_id": "W23",
+      "status": "local_metric_candidate_not_active_pixel_geometry"
+    }
+  ],
+  "analysis_closures_mm": [
+    {
+      "id": "CL-BATH-SLIT-MM",
+      "box": [
+        -268.75,
+        1716.6371681415928,
+        0,
+        1803.0088495575221
+      ],
+      "counts_as_wall": false,
+      "basis": "V18 accepted floor-only seal; not a confirmed door opening"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "ROOM-02",
+      "name": "卫生间",
+      "frame_id": "BATH-DRY-LOCAL-MM",
+      "rings_mm": [
+        {
+          "role": "exterior",
+          "points_mm": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1720.0,
+              0.0
+            ],
+            [
+              1720.0,
+              1960.0
+            ],
+            [
+              0.0,
+              1960.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "signed_area_mm2": 3371200.0
+        }
+      ],
+      "area_mm2": 3371200.0000000005,
+      "floor_area_m2_candidate": 3.3712000000000004,
+      "status": "unified_local_metric_candidate_pending_plane_confirmation"
+    },
+    {
+      "id": "ROOM-03",
+      "name": "干区/过道",
+      "frame_id": "BATH-DRY-LOCAL-MM",
+      "rings_mm": [
+        {
+          "role": "exterior",
+          "points_mm": [
+            [
+              -134.375,
+              2256.4601769911505
+            ],
+            [
+              0.0,
+              2256.4601769911505
+            ],
+            [
+              0.0,
+              1960.0
+            ],
+            [
+              892.25,
+              1960.0
+            ],
+            [
+              892.25,
+              2090.0
+            ],
+            [
+              1720.0,
+              2090.0
+            ],
+            [
+              1720.0,
+              3330.0
+            ],
+            [
+              0.0,
+              3330.0
+            ],
+            [
+              0.0,
+              3050.0
+            ],
+            [
+              -134.375,
+              3050.0
+            ],
+            [
+              -134.375,
+              2256.4601769911505
+            ]
+          ],
+          "signed_area_mm2": 2355424.413716814
+        }
+      ],
+      "area_mm2": 2355424.413716814,
+      "floor_area_m2_candidate": 2.355424413716814,
+      "status": "unified_local_metric_candidate_pending_plane_confirmation"
+    }
+  ],
+  "area_ledger": {
+    "active_wall_and_repair_footprint_m2": 0.1076075,
+    "window_envelope_nonfloor_m2": 0.0,
+    "explicit_closure_exclusion_m2": 0.0,
+    "microgap_exclusion_m2": 0.0,
+    "envelope_area_m2_candidate": 5.834231913716815,
+    "assigned_floor_area_m2_candidate": 5.726624413716815,
+    "unassigned_floor_area_m2_candidate": 0
+  },
+  "dimension_planes_mm": {
+    "top_inner": 0,
+    "bathroom_bottom_W05_upper": 1960,
+    "W05_lower": 2090,
+    "dry_core_bottom_W09_upper": 3050,
+    "dry_zone_boundary_W20_lower": 3330
+  },
+  "floor_explanation": {
+    "net_width_mm": 1720,
+    "left_passage_width_mm": 892.25,
+    "W05_net_width_mm": 827.75,
+    "dry_core_depth_mm": 960,
+    "dry_lower_band_mm": 280,
+    "open_passage_depth_mm": 1370,
+    "half_bedroom_threshold_width_mm": 134.375,
+    "half_bedroom_threshold_length_mm": 793.5398230088495,
+    "formula": "(1720*1370 - 827.75*130 + 134.375*793.53982300885)/1000000"
+  },
+  "conflicts": [
+    {
+      "id": "U1",
+      "title": "1960下端未对上当前W05上边",
+      "status": "needs_plane_assignment_confirmation",
+      "finding": "Upper tick y180 is within2px of top inner wall y182. Lower tick y362 has no current W05 horizontal face there; W05 top is335.9201. Original white lines are339/340 and348.",
+      "recommendation": "Use top interior plane Y0 and proposed W05 upper face Y1960 in local metric frame; keep source pixels and expose displacement instead of changing global scale."
+    },
+    {
+      "id": "U2",
+      "title": "旧150与已确认130冲突，干区主体应为960",
+      "status": "legacy_chain_conflict_kept_reference_only",
+      "finding": "Old chain1960+150+940=3050. Confirmed W05 thickness130 gives1960+130+960=3050; do not impose150 and940 simultaneously.",
+      "recommendation": "Keep130; use960 as derived candidate dry core depth. Legacy150/940 remain historical references, not confirmed current walls."
+    },
+    {
+      "id": "U3",
+      "title": "毫米墙长变化与干区下界口径",
+      "status": "metric_candidate_requires_review_pixel_B1_preserved",
+      "finding": "W19 local length becomes1960; W20 fromY2090 to3330 becomes1240. Pixel W20 and its lower-face boundary remain unchanged; its old1522.78mm was an image estimate.",
+      "recommendation": "Preserve accepted B1 lower boundary at W20/W09 lower plane, including280mm passage band. Dry main footprint includes side passage and half bedroom threshold, not simply1720*960."
+    }
+  ],
+  "door_policy": "D02 remains symbol reference only; keep W17 and accepted analysis slit closure; no opening cut or door width confirmed.",
+  "unchanged_global_geometry": true
+}

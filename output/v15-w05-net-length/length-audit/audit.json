@@ -1,0 +1,378 @@
+{
+  "baseline": "output/v15-w05-net-length/recognition.json",
+  "baseline_sha256": "6dd9de773f76387f4329aef8b541f987a1d2e35ea86726b635fb3726ac156e06",
+  "scope": "24 active walls and 11 repair patches",
+  "active_data_changed": false,
+  "cases": [
+    {
+      "id": "A1",
+      "wall_id": "W08-L",
+      "title": "卧室左下：W14接头与窗侧转角",
+      "roi": [
+        210,
+        420,
+        420,
+        610
+      ],
+      "axis": "h",
+      "old": [
+        244,
+        329
+      ],
+      "proposed": [
+        251,
+        303
+      ],
+      "fixed": 477,
+      "explanation": "右端x329包含W14宽度26px；按下侧墙面口径应量至x303。左端x244还落在N04外包延续带x225–251内，但N04是窗，不是实体竖墙证据。",
+      "recommendation": "建议净长度取窗侧内墙面x≈251到W14左面x303，约560mm；若窗侧暂不确认，只扣右端则约635mm。上侧墙面连续，不能把这个结果套到两侧墙面。",
+      "alternatives": [
+        {
+          "span": [
+            244,
+            303
+          ],
+          "length_mm": 635.1551677450542,
+          "meaning": "只扣W14，窗侧暂不改"
+        }
+      ],
+      "status": "pending_user_confirmation",
+      "current_extent_mm": 915.0540552259256,
+      "proposed_net_mm": 559.7977749617427,
+      "changes_active_data": false
+    },
+    {
+      "id": "A2",
+      "wall_id": "W08-R",
+      "title": "卧室右下：整体墙角是否计入长度",
+      "roi": [
+        575,
+        360,
+        755,
+        530
+      ],
+      "axis": "h",
+      "old": [
+        329,
+        719
+      ],
+      "proposed": [
+        329,
+        694
+      ],
+      "fixed": 477,
+      "explanation": "多边形右端x694–719为整体加宽墙角，外包长包含25px。此处没有直接相接的独立活动竖墙，不能说成重复计入W23厚度。",
+      "recommendation": "建议主体净跨度到x694，约3929mm；整体墙角单独保留材料。若你要的是完整墙段长度，则仍可保留约4198mm，需明确口径。",
+      "alternatives": [],
+      "status": "pending_user_confirmation",
+      "current_extent_mm": 4198.48331221307,
+      "proposed_net_mm": 3929.3497665583864,
+      "changes_active_data": false
+    },
+    {
+      "id": "B1",
+      "wall_id": "W20",
+      "title": "卫生间外侧：下端横墙转角",
+      "roi": [
+        830,
+        325,
+        980,
+        520
+      ],
+      "axis": "v",
+      "old": [
+        349,
+        490.5
+      ],
+      "proposed": [
+        349,
+        464.5
+      ],
+      "fixed": 892,
+      "explanation": "W20目前量到y490.5；右侧W09的上面y464.5、下面y490.5。按净墙面长度，下端多含26px转角带，约280mm。",
+      "recommendation": "建议下端量至W09上面y464.5，约1243mm。上端y349已在W05下面y348之后，不再扣130mm。",
+      "alternatives": [],
+      "status": "pending_user_confirmation",
+      "current_extent_mm": 1522.7808543171047,
+      "proposed_net_mm": 1242.976598400181,
+      "changes_active_data": false
+    },
+    {
+      "id": "C1",
+      "wall_id": "W01",
+      "title": "卧室左上：窗侧外转角",
+      "roi": [
+        200,
+        125,
+        425,
+        270
+      ],
+      "axis": "h",
+      "old": [
+        225,
+        363
+      ],
+      "proposed": [
+        251,
+        361
+      ],
+      "fixed": 169,
+      "explanation": "左端x225与窗外包外侧对齐，内侧约x251，可能把26px外转角计入。右端x363与W16左面x361仅差2px，属于像素边界疑点。",
+      "recommendation": "建议按两内侧墙面统计，图像候选约1184mm；结合原图1200标注，建议人工核对是否取1200mm。只去左侧角带、右端暂不动则约1206mm。窗框不能自动当实体竖墙。",
+      "alternatives": [
+        {
+          "span": [
+            251,
+            363
+          ],
+          "length_mm": 1205.7182845329844,
+          "meaning": "只去左侧角带，保留右端像素位置"
+        }
+      ],
+      "status": "pending_user_confirmation",
+      "current_extent_mm": 1485.6171720138557,
+      "proposed_net_mm": 1184.1876008806096,
+      "changes_active_data": false
+    }
+  ],
+  "inventory": [
+    {
+      "wall_id": "W01",
+      "extent_mm_candidate": 1485.6171720138557,
+      "status": "review_required",
+      "explicit_length_fields": {},
+      "finding": "左端x225与窗外包外侧对齐，内侧约x251，可能把26px外转角计入。右端x363与W16左面x361仅差2px，属于像素边界疑点。"
+    },
+    {
+      "wall_id": "W02",
+      "extent_mm_candidate": 3283.4292569871445,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "两端在W16/W17转角补全之外，无整段墙厚包含迹象。"
+    },
+    {
+      "wall_id": "W03",
+      "extent_mm_candidate": 430.6136730474944,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "左端在W17右面之外；右端为N01开口。"
+    },
+    {
+      "wall_id": "W04",
+      "extent_mm_candidate": 742.8085860069278,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "右端与W19左面仅1px差异，不是完整墙厚。"
+    },
+    {
+      "wall_id": "W05",
+      "extent_mm_candidate": 1114.2128790103918,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {
+        "length_mm_candidate": 828.9313206164267,
+        "length_mm_estimate_rounded": 829,
+        "length_status": "estimated_pending_confirmation",
+        "length_basis": "W05_left_edge_to_W19_left_face_excluding_W19_thickness",
+        "length_span_x_px": [
+          802,
+          879.0
+        ],
+        "length_material_extent_mm_candidate": 1114.2128790103918,
+        "length_excluded_W19_thickness_mm_candidate": 285.28155839396504
+      },
+      "finding": "已按不含W19厚度记录约829mm，数值仍待确认。"
+    },
+    {
+      "wall_id": "W06",
+      "extent_mm_candidate": 1270.3103354901084,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "两端对应N02/N03开口；R10为门边候选补全，不能当完整竖墙扣除。"
+    },
+    {
+      "wall_id": "W08-L",
+      "extent_mm_candidate": 915.0540552259256,
+      "status": "review_required",
+      "explicit_length_fields": {},
+      "finding": "右端x329包含W14宽度26px；按下侧墙面口径应量至x303。左端x244还落在N04外包延续带x225–251内，但N04是窗，不是实体竖墙证据。"
+    },
+    {
+      "wall_id": "W08-R",
+      "extent_mm_candidate": 4198.48331221307,
+      "status": "review_required",
+      "explicit_length_fields": {},
+      "finding": "多边形右端x694–719为整体加宽墙角，外包长包含25px。此处没有直接相接的独立活动竖墙，不能说成重复计入W23厚度。"
+    },
+    {
+      "wall_id": "W09",
+      "extent_mm_candidate": 376.78696391655757,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "左端906已在W20右面905.5之外。"
+    },
+    {
+      "wall_id": "W10",
+      "extent_mm_candidate": 1076.534182618736,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "右端1386与W22左面1385仅1px差异。"
+    },
+    {
+      "wall_id": "W11-L",
+      "extent_mm_candidate": 572.8661401992155,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {
+        "length_mm_candidate": 572.8661401992155,
+        "length_status": "remainder_estimated_from_pixel_scale"
+      },
+      "finding": "左端为已拉平结构起点；右端是语义分界，不扣墙厚。"
+    },
+    {
+      "wall_id": "W11-R",
+      "extent_mm_candidate": 2139.999999999999,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {
+        "length_mm_confirmed": 2140,
+        "length_confirmation_source": "K1"
+      },
+      "finding": "2140已确认；右端1387与W22左面1385只差2px，完整转角R05在其右侧，不能再扣约280mm。"
+    },
+    {
+      "wall_id": "W12",
+      "extent_mm_candidate": 3810.9310064703254,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "左右转角R01/R03在主体区间外，不重复扣；W24在右端更远处。"
+    },
+    {
+      "wall_id": "W13",
+      "extent_mm_candidate": 3326.490624291894,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "从W24右面719到W21左面1028，已排除两端竖墙。"
+    },
+    {
+      "wall_id": "W14",
+      "extent_mm_candidate": 947.0297892572808,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "上端492已在W08下面491之后；下端到N05。"
+    },
+    {
+      "wall_id": "W15",
+      "extent_mm_candidate": 645.7021290390551,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "上端到N05；下端774与W12上面773仅1px差异，R01在更下方。"
+    },
+    {
+      "wall_id": "W16",
+      "extent_mm_candidate": 591.8936182858005,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "上端183已在顶墙下面182之后；下端为自由端。"
+    },
+    {
+      "wall_id": "W17",
+      "extent_mm_candidate": 1689.587237652194,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "顶端184在顶墙下面182之后，下端是D02开口端；W05位于另一侧不相接。"
+    },
+    {
+      "wall_id": "W19",
+      "extent_mm_candidate": 1645.680854857401,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {
+        "length_mm_candidate": 1645.680854857401,
+        "length_status": "estimated_from_scale_after_confirmed_deduction",
+        "length_deduction_mm_confirmed": 130,
+        "length_deduction_wall_id": "W05"
+      },
+      "finding": "上端在顶墙之后；下端止于W05上面，已扣130，勿重复扣。"
+    },
+    {
+      "wall_id": "W20",
+      "extent_mm_candidate": 1522.7808543171047,
+      "status": "review_required",
+      "explicit_length_fields": {},
+      "finding": "W20目前量到y490.5；右侧W09的上面y464.5、下面y490.5。按净墙面长度，下端多含26px转角带，约280mm。"
+    },
+    {
+      "wall_id": "W21",
+      "extent_mm_candidate": 860.9361720520734,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "上端693在R04下方；下端773止于W13上面。"
+    },
+    {
+      "wall_id": "W22",
+      "extent_mm_candidate": 1807.965961309354,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "上端491在W10下面490.5之后；下端659与W11上面658仅1px差异。"
+    },
+    {
+      "wall_id": "W23",
+      "extent_mm_candidate": 451.9914903273385,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "上端D02开口下缘，下端自由端，未跨入横墙。"
+    },
+    {
+      "wall_id": "W24",
+      "extent_mm_candidate": 1463.5914924885246,
+      "status": "no_full_perpendicular_thickness_detected",
+      "explicit_length_fields": {},
+      "finding": "下端773止于底墙上面，顶端自由/移门旁，不含底墙厚。"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "R01",
+      "finding": "W15/W12下左角，位于W12左侧；不自动并入主体长度。"
+    },
+    {
+      "id": "R02",
+      "finding": "W21/W13下右角，位于W13右侧。"
+    },
+    {
+      "id": "R03",
+      "finding": "W24底端转角，位于W12/W13之间；形状不规则且仍待确认。"
+    },
+    {
+      "id": "R04",
+      "finding": "W21上方短角补全，勿把外包高当作已确认长度。"
+    },
+    {
+      "id": "R05",
+      "finding": "W22/W11右下角，在W11-R右端之外。"
+    },
+    {
+      "id": "R08",
+      "finding": "窗侧/W08左角候选，与A1相关。"
+    },
+    {
+      "id": "R09",
+      "finding": "W10/W22右上角，位于W10右端之外。"
+    },
+    {
+      "id": "R10",
+      "finding": "D03旁门边候选，未确认独立竖墙。"
+    },
+    {
+      "id": "R15",
+      "finding": "W04/W19顶角，位于W04右侧。"
+    },
+    {
+      "id": "R16",
+      "finding": "W02/W17顶角，位于W02右侧。"
+    },
+    {
+      "id": "R17",
+      "finding": "W01/W16顶角，位于W01右侧；C1右端有2px边界差异。"
+    }
+  ],
+  "method": "Review current polygon/body extents, endpoint planes, perpendicular wall faces, corner patches and prior confirmations. Window envelopes and 1–2px differences are not confirmed solid wall thicknesses.",
+  "limitations": "Not a room-face length model. Opposite faces of a T-junction can have different usable lengths. Most walls still have no explicit length field; extent values below are audit calculations, not stored or confirmed net lengths."
+}

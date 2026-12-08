@@ -1,0 +1,20 @@
+{
+  "version": 12,
+  "walls": 24,
+  "repairs": 11,
+  "wall_groups": 2,
+  "split_x_px": 1188.213929427274,
+  "right_mm_confirmed": 2140,
+  "left_mm_candidate": 572.8661401992155,
+  "material_mask_unchanged": true,
+  "status_counts": {
+    "clear_candidate": 28,
+    "needs_review": 28,
+    "unmatched": 0,
+    "reference_only": 16,
+    "confirmed_interpretation": 9,
+    "user_confirmed_segment_length": 2,
+    "historical_endpoint_review": 0
+  },
+  "confirmed_numeric_regions": 24
+}

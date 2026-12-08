@@ -1,0 +1,53 @@
+{
+  "revision": "V23-bathroom-pearl-glaze-2",
+  "finish": {
+    "name_zh": "亮面珍珠釉",
+    "confirmation": "user_confirmed_finish_type_for_bathroom_tiles",
+    "scope": [
+      "green",
+      "white"
+    ],
+    "appearance": "glossy dielectric ceramic with fine pearl lustre; no glitter or strong rainbow coating",
+    "parameters_status": "preview_fit_not_measured_product",
+    "ior": 1.52,
+    "metalness": 0,
+    "iridescence": 0.035,
+    "iridescence_ior": 1.3,
+    "iridescence_thickness_nm": [
+      300,
+      360
+    ],
+    "bump_scale_multiplier": 1,
+    "relief_multiplier_by_kind": {
+      "green": 2.5,
+      "white": 10
+    },
+    "clearcoat_uses_height_normal": true,
+    "relief_status": "user_requested_more_visible_ripple_preview_amplitude_not_measured",
+    "normal_uv_basis": "verified source Blender cube islands nominal 1/4 by 1/4; nominal tile face sizes; cropped faces approximate",
+    "coat_vertical_slope_multiplier": 1.3333333333333333
+  },
+  "effective_bump_scale_m": {
+    "green": 0.0002475,
+    "white": 7.7e-05
+  },
+  "clearcoat_normal": "height-derived RGBA16F, linear filtered with mipmaps; source UV face spans checked approximately .24668 square after bevel",
+  "visual_result": "window reflection boundary has finer nonuniform waviness; approximation still limited by probe and SSR",
+  "browser_checks": {
+    "enhanced_ready": true,
+    "progressive_samples": 32,
+    "progressive_complete_elapsed_ms_observed": 4561,
+    "returned_to_enhanced": true,
+    "new_application_errors": 0
+  },
+  "geometry_unchanged": true,
+  "offline_bake_executed": false,
+  "node_tests": "passed",
+  "python_tests_passed": 57,
+  "artifacts": [
+    "bathroom-enhanced.png",
+    "bathroom-progressive.png",
+    "bathroom-realtime-comparison.png"
+  ],
+  "before": "history/before-glaze-relief/bathroom-realtime-comparison.png"
+}

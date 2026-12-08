@@ -1,0 +1,212 @@
+{
+  "revision": "V23-bathroom-progressive-1",
+  "model": "bathroom-detail.glb",
+  "unit": "metres",
+  "up": "Y",
+  "source_blend": "bathroom-geometry.blend",
+  "tile_counts": {
+    "green": 260,
+    "white": 68
+  },
+  "mesh_count": 439,
+  "geometry": "evaluated bevel geometry from geometry-only build; original full-plan wall context retained, only bathroom floor and toilet exported",
+  "height_maps": {
+    "green": {
+      "file": "green-glaze-height.png",
+      "bump_scale_m": 9.9e-05
+    },
+    "white": {
+      "file": "white-glaze-height.png",
+      "bump_scale_m": 7.699999999999999e-06
+    }
+  },
+  "cameras": {
+    "interior": {
+      "position": [
+        0.16,
+        1.55,
+        -0.13
+      ],
+      "target": [
+        1.68,
+        1.36,
+        -1.12
+      ],
+      "vertical_fov_deg": 90.0,
+      "reference_aspect": 0.85,
+      "reference_image": "bathroom-cycles.png"
+    },
+    "closeup": {
+      "position": [
+        0.28,
+        1.65,
+        -0.12
+      ],
+      "target": [
+        1.71,
+        1.6,
+        -1.13
+      ],
+      "vertical_fov_deg": 35.3593618967505,
+      "reference_aspect": 1.1764705882352942,
+      "reference_image": "bathroom-tiles-closeup.png"
+    }
+  },
+  "environment": {
+    "linear_color": [
+      0.72,
+      0.81,
+      1
+    ],
+    "intensity": 0.28
+  },
+  "exposure_ev": -0.65,
+  "lights": [
+    {
+      "name": "Daylight through N01",
+      "position": [
+        0.699999988079071,
+        1.649999976158142,
+        -2.299999952316284
+      ],
+      "target": [
+        1.0108766555786133,
+        1.3650296926498413,
+        -1.3932764530181885
+      ],
+      "power_w": 170.0,
+      "width_m": 0.5400000214576721,
+      "height_m": 1.440000057220459,
+      "color": [
+        0.8799999952316284,
+        0.9399999976158142,
+        1.0
+      ]
+    },
+    {
+      "name": "L03 ceiling panel",
+      "position": [
+        0.6696100234985352,
+        2.559999942779541,
+        -1.4347000122070312
+      ],
+      "target": [
+        0.6696100234985352,
+        1.559999942779541,
+        -1.4347000122070312
+      ],
+      "power_w": 24.0,
+      "width_m": 0.4000000059604645,
+      "height_m": 0.20999999344348907,
+      "color": [
+        1.0,
+        0.9399999976158142,
+        0.8600000143051147
+      ]
+    },
+    {
+      "name": "L04 ceiling panel",
+      "position": [
+        0.7383999824523926,
+        2.559999942779541,
+        -0.5987300276756287
+      ],
+      "target": [
+        0.7383999824523926,
+        1.559999942779541,
+        -0.5987300276756287
+      ],
+      "power_w": 24.0,
+      "width_m": 0.4000000059604645,
+      "height_m": 0.20999999344348907,
+      "color": [
+        1.0,
+        0.9399999976158142,
+        0.8600000143051147
+      ]
+    }
+  ],
+  "height_map_generation": "existing_UV_compatible_maps_retained_no_bake",
+  "notes": [
+    "glTF Principled-to-physical conversion differs from Cycles BSDF",
+    "AgX medium-high contrast is not numerically identical to Three AgX",
+    "material thickness and light powers remain provisional; equal colour-section ratio confirmed, toilet centring provisional",
+    "mesh modifiers and grout are real geometry; height maps preserve micro glaze variation"
+  ],
+  "geometry_signature_sha256": "043ddf2183db1cf8f33c564fba49b239f55debb047fa0013d3d9f1f9a0437138",
+  "asset_sha256": "7149d145e360fe4811fb64fc7cfa356a59a0519d02ac7da92c9425353b6ec38d",
+  "shower_preview": {
+    "revision": "V23-shower-white-model-2",
+    "status": "preview_candidate_dimensions_not_installation_confirmation",
+    "coordinate_frame": "bathroom_local_metres_Blender_X_right_Y_towards_window_Z_up",
+    "shower_wall": "W19_green_section",
+    "shower_wall_position": [
+      1.665,
+      1.47
+    ],
+    "mixer_height_m": 1.05,
+    "riser_top_m": 2.12,
+    "rain_head_height_m": 2.15,
+    "rain_head_diameter_m": 0.22,
+    "curb_boundary_y_m": 0.98,
+    "curb_width_m": 0.045,
+    "curb_height_m": 0.04,
+    "curtain_rod_height_m": 2.38,
+    "curtain_top_m": 2.33,
+    "curtain_bottom_m": 0.23,
+    "curtain_gather_x_m": [
+      1.34,
+      1.685
+    ],
+    "curtain_gather_side": "toilet_wall_end_with_folds_towards_toilet_side",
+    "curtain_state": "partially_drawn_gathered_near_toilet",
+    "material": "white_model_no_product_textures",
+    "structure_or_floor_area_changed": false,
+    "curtain_height_adjustment_m": 0.15
+  },
+  "surface_preview": {
+    "revision": "V23-bathroom-150mm-divided-floor-2",
+    "room_id": "ROOM-02",
+    "confirmation": "user_requested_white_aluminium_panel_ceiling_and_limestone_look_floor_tiles",
+    "parameters_status": "sizes_colours_heights_and_surface_parameters_preview_candidates",
+    "ceiling": {
+      "material": "white_coated_aluminium",
+      "panel_mm": [
+        300,
+        600
+      ],
+      "joint_mm": 1,
+      "face_height_mm": 2590,
+      "panel_depth_mm": 10,
+      "colour": "#f3f3ef",
+      "roughness": 0.38,
+      "metalness": 0,
+      "note": "white paint appearance; opaque original roof retained at 2600mm; no invented service void or lamp relocation"
+    },
+    "floor": {
+      "material": "limestone_look_ceramic_tile",
+      "tile_mm": [
+        600,
+        600
+      ],
+      "joint_mm": 2,
+      "joint_recess_mm": 0.2,
+      "top_height_mm": 0,
+      "base_colour": "#c9c1ae",
+      "joint_colour": "#b9b2a3",
+      "roughness": 0.62,
+      "bump_scale_m": 0.00012,
+      "texture_method": "deterministic_multiscale_procedural_limestone_pores_not_measured_product",
+      "texture_seed": 2308,
+      "texture_size": 256,
+      "decorative_grid_mm": 150,
+      "decorative_grid_status": "user_confirmed_150mm_square_divisions_on_one_large_tile",
+      "decorative_joint_mm": 1.5,
+      "decorative_joint_status": "shallow_filled_division_width_preview_candidate",
+      "tile_size_status": "600mm_large_tile_provisional_not_confirmed_by_150mm_reply",
+      "decorative_joint_colour": "#9e988b"
+    },
+    "structure_or_floor_area_changed": false,
+    "scope": "bathroom_detail_web_and_offline_only_old_whole_house_EEVEE_and_bake_unchanged"
+  }
+}

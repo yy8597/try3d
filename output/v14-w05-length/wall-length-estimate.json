@@ -1,0 +1,16 @@
+{
+  "wall_id": "W05",
+  "length_mm_candidate": 1114.2128790103918,
+  "length_mm_estimate_rounded": 1114,
+  "length_status": "estimated_pending_confirmation",
+  "length_basis": "current_pixel_span_times_estimated_x_scale_including_W19_junction",
+  "span_x_px": [
+    802,
+    905.5
+  ],
+  "mm_per_pixel": 10.76534182618736,
+  "source": "user_requested_recording_of_estimate",
+  "numeric_value_confirmed": false,
+  "geometry_changed": false,
+  "raw_reply": "把 W05 的长度也补进数据，先按约 1114mm 记录为估算值、待确认，同步更新叠加图和文档。"
+}

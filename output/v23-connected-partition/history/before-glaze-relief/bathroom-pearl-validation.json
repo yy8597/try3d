@@ -1,0 +1,51 @@
+{
+  "revision": "V23-bathroom-pearl-glaze-1",
+  "finish": {
+    "name_zh": "亮面珍珠釉",
+    "confirmation": "user_confirmed_finish_type_for_bathroom_tiles",
+    "scope": [
+      "green",
+      "white"
+    ],
+    "appearance": "glossy dielectric ceramic with fine pearl lustre; no glitter or strong rainbow coating",
+    "parameters_status": "preview_fit_not_measured_product",
+    "ior": 1.52,
+    "metalness": 0,
+    "iridescence": 0.035,
+    "iridescence_ior": 1.3,
+    "iridescence_thickness_nm": [
+      300,
+      360
+    ],
+    "bump_scale_multiplier": 0.45
+  },
+  "scope": [
+    "green",
+    "white"
+  ],
+  "colours_tile_size_grout_and_geometry_preserved": true,
+  "applied_to": [
+    "web_realtime_enhanced",
+    "web_progressive",
+    "whole_plan_coarse_preview"
+  ],
+  "browser_verified": [
+    "enhanced ready",
+    "32-preset progressive complete",
+    "same-view comparison archived",
+    "returned to enhanced"
+  ],
+  "sample_completion_ms_observed": 5835,
+  "new_application_errors": 0,
+  "node_checks": "cutaway/floors/glaze passed",
+  "python_tests_passed": 57,
+  "no_offline_bake": true,
+  "offline_blend_assets": "historical pre-pearl unchanged",
+  "comparison_pixels_exactly_match_individual_exports": true,
+  "comparison_resolution": [
+    560,
+    476
+  ],
+  "performance_note": "No fresh FPS benchmark; previous 119fps belongs to pre-pearl material; completion time is a single observation, not controlled performance comparison",
+  "material_accuracy": "confirmed finish type, provisional fit not measured pearl glaze BSDF or product texture"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "GROUP-SECONDARY-DINING-KITCHEN-DRY",
+  "name": "次卧、餐厅/玄关、厨房、干区/过道合计",
+  "room_ids": [
+    "ROOM-04",
+    "ROOM-05",
+    "ROOM-06",
+    "ROOM-03"
+  ],
+  "floor_area_m2_candidate": 32.25363116155703,
+  "counts_as_additional_area": false,
+  "status": "requested_aggregate_of_estimated_areas"
+}

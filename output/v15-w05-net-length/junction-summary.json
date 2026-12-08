@@ -1,0 +1,11 @@
+{
+  "version": 13,
+  "W05_thickness_mm_confirmed": 130,
+  "W05_top_y_px": 335.92012655803364,
+  "W19_deduction_mm_confirmed": 130,
+  "W19_remaining_mm_candidate": 1645.680854857401,
+  "walls": 24,
+  "repairs": 11,
+  "added_material_pixels": 231,
+  "intersection_owner": "W05"
+}

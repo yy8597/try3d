@@ -1,0 +1,112 @@
+# V23 可旋转三维白模
+
+本轮用户指定层高2600mm，按图上标注和已确认值构造统一毫米布局候选，缺失和冲突标为暂定。无家具、装修材质或天花封顶。
+
+查看器：http://127.0.0.1:8765/viewer/ 。服务关闭时在项目根目录运行 `.venv312/bin/python scripts/serve_white_model.py`。
+
+![毫米布局](metric-plan.png)
+
+## 实际步骤
+
+1. 冻结读取V21，不覆盖像素墙、OCR、历史房间环和确认记录。
+2. 按外廓、顶/底/左右尺寸链建立毫米墙边平面；相邻识别线归并共面，未知端点分段插值。平面配对均保留候选状态。
+3. V21卫生间原点注册到全局[5340,280]，W05上/下边2240/2370，W19止于2240；W20从2370到3610。W11分界X10380，右端X12520，长2140。
+4. 在同一毫米输入上重做六区闭合与连续多边形面积；不沿用旧像素面积。卧室半门槛宽从局部134.375变为全局140，干区面积有小幅变化。
+5. 按0/900/2100/2300/2600高度带对实体取并集，避免墙角及共用墙重复。窗台900、窗顶2300、门顶2100仅为白模暂定值。
+6. 使用本地固定Three.js 0.180.0、OrbitControls及OBJExporter制作查看器。旋转/缩放/平移、俯视、剖切、暂定定位和OBJ导出均可操作。
+
+## 当前尺寸约束
+
+| 约束 | 标注mm | 模型mm | 状态 |
+| --- | ---: | ---: | --- |
+| 统一层高 | 2600 | 2600 | confirmed |
+| 外廓总宽 | 12800 | 12800 | numeric_confirmed_plane_assignment_provisional |
+| 外廓总深 | 6930 | 6930 | numeric_confirmed_plane_assignment_provisional |
+| 卧室净深 | 3050 | 3050 | numeric_confirmed_plane_assignment_provisional |
+| 卫生间净宽 | 1720 | 1720 | user_identified_dimension |
+| 卫生间净深 | 1960 | 1960 | numeric_confirmed_plane_assignment_provisional |
+| W05厚度 | 130 | 130 | confirmed |
+| W11右段长度 | 2140 | 2140 | confirmed |
+| N02宽度 | 1440 | 1440 | numeric_confirmed_plane_assignment_provisional |
+| N03宽度 | 820 | 820 | numeric_confirmed_plane_assignment_provisional |
+| W01窗内侧净长 | 1200 | 1200 | drawing_numeric_dimension_plane_assignment_provisional |
+| 顶墙第二段 | 3300 | 3300 | drawing_numeric_dimension_plane_assignment_provisional |
+| 卫生间窗左距 | 430 | 430 | drawing_numeric_dimension_plane_assignment_provisional |
+| 卫生间窗宽 | 540 | 540 | drawing_numeric_dimension_plane_assignment_provisional |
+| 卫生间窗右距 | 750 | 750 | drawing_numeric_dimension_plane_assignment_provisional |
+| 下部左净跨度 | 3930 | 3930 | drawing_numeric_dimension_plane_assignment_provisional |
+| W13水平跨度 | 3320 | 3320 | drawing_numeric_dimension_plane_assignment_provisional |
+| W14竖向跨度 | 970 | 970 | drawing_numeric_dimension_plane_assignment_provisional |
+| N05竖向跨度 | 1460 | 1460 | drawing_numeric_dimension_plane_assignment_provisional |
+| W15竖向跨度 | 610 | 610 | drawing_numeric_dimension_plane_assignment_provisional |
+| 厨房右侧净深 | 1810 | 1810 | drawing_numeric_dimension_plane_assignment_provisional |
+| W11下边至底墙上边 | 950 | 950 | drawing_numeric_dimension_plane_assignment_provisional |
+| 上链水平跨度 | 4550 | 4550 | drawing_numeric_dimension_plane_assignment_provisional |
+
+数字满足不代表端点墙边已经用户确认。未用约束、原OCR和旧参考尺寸完整保存在model.json的source_dimensions。旧150/940、700凸起及330/240不用于补墙。
+
+## 暂定与冲突
+
+### P1 卫生间 / 干区墙边暂定
+
+沿用V21的U1～U3方案：W05上边距顶墙内边1960，厚130；干区主体960，保留280下侧带。墙边关联仍待确认。
+
+### P2 门窗竖向尺寸暂定
+
+全部窗暂按窗台900、窗顶2300；D01/D03门顶2100。平面门洞也未实测，不据CH/LD推定确认。
+
+### P4 入口连接与厨房门洞暂定
+
+入口水平连接只作为地面分析边界，未增实体墙；厨房门口沿已接受分区跨度示意，未确认门净宽。
+
+### P5 870尺寸链相差80
+
+按上链4550定位W11左端X9890，下链870对应的跨度为950，相差80。保留4550布局、870标注作冲突，W11左段490暂定。
+
+### P6 未绑定墙位与厚度暂定
+
+未被尺寸直接约束的端点按相邻尺寸平面插值；邻近1～数像素线归并共面，主体多处厚280仍属墙边关联候选。全部平面几何均非完整实测。
+
+## 面积与数据
+
+| 区域 | 本版候选面积㎡ |
+| --- | ---: |
+| 卧室 | 14.525625 |
+| 卫生间 | 3.371200 |
+| 干区/过道 | 2.360117 |
+| 次卧 | 12.168527 |
+| 餐厅/玄关 | 13.706416 |
+| 厨房 | 3.602379 |
+
+六区合计49.734265㎡。另有1处未归属碎片约0.000272㎡，单列；总外包面积62.9524㎡包含实体、窗带和分析排除带。V21报告保留为历史，非本版算量依据。
+
+- [model.json](model.json)：本版权威毫米墙体、房间环、分高实体并集、尺寸来源、残差与暂定项。
+- [recognition.json](recognition.json)：原像素识别及历史字段保留；white_model指向本版，旧floor_plan_candidate仍属V21。
+- [provisional-dimensions.json](provisional-dimensions.json)：暂定项和尺寸约束单独导出。
+- [white-model-metres.obj](white-model-metres.obj)：查看器导出的白模，单位米、Y向上；数据JSON单位毫米、Z为竖向。
+- [白模预览](white-model.png)：浏览器渲染导出；模型无装修贴图。
+
+## 检查与复现
+
+```sh
+.venv312/bin/python scripts/connect_bathroom_partition.py
+.venv312/bin/python -m unittest discover -s tests -q
+.venv312/bin/python scripts/serve_white_model.py
+```
+
+47项检查通过，包括确认约束、W05净长、父墙排除、六区毫米环面积、面积收支、地面与实体不重叠、D02不切墙及原V21不修改。浏览器验证渲染、自动旋转、俯视、暂定定位、1200剖切与2600恢复、OBJ导出。
+OBJ/预览通过查看器导出后归档到本目录；重建数据后如几何变化，重新导出。Python运行依赖不变，Three.js运行文件已本地存放，可离线查看；Playwright安装依赖冲突，交互验证改用已连接浏览器。
+
+剖切只裁剪显示，不改变数据和OBJ墙高。2600暂按地面至墙顶，无楼板/吊顶构造厚度；未做完整实体拓扑定稿、最终墙面面积或施工算量。
+
+## 本轮隔墙连接修正
+
+按用户截图将卧室与卫生间之间W17/W23的细缝连接，新增W25实体，厚280mm沿用相邻墙，层高2600mm。原CL-BATH-SLIT由地面分析封口改为实体，不再在analysis_closures中重复保留。W17/W23原ID和卧室正常门口D01保留；D02只作旧符号，不另切洞。连接关系CON-W17-W23单独保存，P3移入resolved_issues，其余5项暂定不变。原像素墙作为历史证据不覆盖，本版实际几何见model.json。
+
+六区地面轮廓和面积与V22相同：补墙位置此前已排除为分析封口。实体足迹增加的面积与分析排除带减少的面积相等，保持总账守恒。V22归档保持，当前查看器加载V23。
+
+## 顶部遮光修正（V23-lighting-1）
+
+用户确认增加不透光顶板，可隐藏查看。顶板覆盖外包轮廓，名义高2600mm，显示面上偏2mm避免共面闪烁，厚度未指定。隐藏只关闭颜色/主视图深度写入，物体仍参与阴影深度渲染，因此不会重新变成露天采光。采用RGBA阴影深度，墙面接收阴影；半球补光从1.8降为0.28，主方向光2.8，模拟从门窗进入的直射光。环境补光仅保证暗部可读，不是精确日照或多次反射模拟。
+
+顶板是独立采光示意面，不参与已确认结构实体、地面面积及结构OBJ算量。model.json.rendering保存显示/遮光约定；浏览器已验证显示开关、隐藏后遮光保留，预览按隐藏表面保留遮光归档。

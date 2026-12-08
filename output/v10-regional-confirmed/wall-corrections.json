@@ -1,0 +1,36 @@
+[
+  {
+    "id": "W24",
+    "box": [
+      694,
+      637,
+      719,
+      773
+    ],
+    "axis": "v",
+    "add": true,
+    "group": "E1",
+    "reason": "User confirmed E1 is a solid wall with sliding-door space to its left.",
+    "before": null,
+    "after": {
+      "id": "W24",
+      "box": [
+        694,
+        637,
+        719,
+        773
+      ],
+      "axis": "v",
+      "thickness_px": 25,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "provenance": {
+        "source": "regional review E1 user confirmation",
+        "reason": "User confirmed E1 is a solid wall with sliding-door space to its left.",
+        "metric_dimensions_confirmed": false,
+        "pixel_coordinates_source": "operator interpretation of original image, not user-measured metric coordinates",
+        "solid_wall_semantic_confirmed": true
+      }
+    }
+  }
+]

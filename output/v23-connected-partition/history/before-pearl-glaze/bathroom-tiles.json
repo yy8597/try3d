@@ -1,0 +1,71 @@
+{
+  "revision": "V23-bathroom-glossy-pbr-1",
+  "room_id": "ROOM-02",
+  "reference_image": "assets/weishengjian.jpg",
+  "reference_interpretation": "glossy pale sage green square tiles and warm white large rectangular tiles",
+  "assignment_status": "user_confirmed_shower_same_side_as_toilet_near_window_only_green_toilet_back_white",
+  "green_face": {
+    "axis": "x",
+    "coordinate_mm": 7060,
+    "wall_id": "W19",
+    "side": "bathroom_interior",
+    "along_y_mm": [
+      280,
+      1110
+    ],
+    "range_status": "provisional_830mm_shower_depth_from_drawing_not_measured",
+    "placement_status": "user_confirmed_same_side_near_window_shower_segment"
+  },
+  "green": {
+    "color": "#8bb9a3",
+    "tile_mm": [
+      100,
+      100
+    ],
+    "grout_mm": 2,
+    "roughness": 0.2,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.1,
+    "normal_strength": 0.6
+  },
+  "white": {
+    "color": "#eeece5",
+    "tile_mm": [
+      400,
+      800
+    ],
+    "grout_mm": 1.5,
+    "roughness": 0.19,
+    "orientation": "vertical",
+    "size_status": "user_confirmed",
+    "orientation_status": "user_confirmed",
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.09,
+    "normal_strength": 0.35
+  },
+  "tile_size_status": "white_400x800_confirmed_green_100x100_provisional",
+  "extent": "full_height_existing_bathroom_wall_faces_only_respect_windows_and_wall_gaps",
+  "floor_changed": false,
+  "included_in_structural_obj": false,
+  "method": "real_ceramic_face_diffuse_normal_roughness_recolored_reference_palette_plus_glazed_clearcoat_and_local_room_reflection",
+  "pbr_source": {
+    "name": "Poly Haven Interior Tiles",
+    "url": "https://polyhaven.com/a/interior_tiles",
+    "license": "CC0",
+    "author": "Charlotte Baglioni",
+    "local_directory": "assets/materials/interior-tiles",
+    "maps": [
+      "diffuse.jpg",
+      "normal.jpg",
+      "roughness.jpg"
+    ],
+    "face_sample_px": [
+      280,
+      110,
+      120,
+      120
+    ],
+    "usage": "sample tile face only; re-tint and rebuild confirmed tile grid; source diamond grout layout excluded"
+  },
+  "product_match_status": "appearance_reference_only_not_the_same_measured_product"
+}

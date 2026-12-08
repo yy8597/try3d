@@ -1,0 +1,83 @@
+{
+  "configuration": {
+    "revision": "V23-bathroom-eevee-1",
+    "renderer": "BLENDER_EEVEE",
+    "tested_blender_version": "4.1.0",
+    "source_blend": "output/v23-connected-partition/photoreal/bathroom-cycles.blend",
+    "preview_blend": "output/v23-connected-partition/eevee/bathroom-eevee.blend",
+    "script": "scripts/preview_bathroom_eevee.py",
+    "viewport_samples": 16,
+    "image_samples": 128,
+    "image_resolution": [
+      850,
+      1000
+    ],
+    "screen_space_reflections": true,
+    "ambient_occlusion_distance_m": 0.18,
+    "ambient_occlusion_factor": 1.1,
+    "indirect_fill_watts": 16,
+    "indirect_fill_status": "artistic_approximation_not_measured_or_dynamic_GI",
+    "lightmap_bake": false,
+    "reflection_probe_bake": false,
+    "web_preview_changed": false,
+    "external_camera_cutaway": "not_implemented_in_native_preview_use_interior_view_or_existing_web_preview",
+    "geometry_source": "same_saved_blend_with_procedural_glaze_and_evaluated_bevels",
+    "status": "independent_native_realtime_trial",
+    "viewport_pixel_size": 2,
+    "contact_shadows": false,
+    "indirect_fill_casts_shadow": false
+  },
+  "blender_version": "4.1.0",
+  "source_sha256": "c495f40dba60355f8bf87b9bd43e32a18adfd54b03ef6b492019c484a6c39068",
+  "source_unchanged": true,
+  "model_sha256": "e56f7415507603fea3d142f790652db07f4a8dac16f63c9cae7e0cc43c5385ba",
+  "tile_counts": {
+    "green": 234,
+    "white": 68
+  },
+  "opaque_ceiling": true,
+  "images": [
+    {
+      "file": "bathroom-eevee.png",
+      "wall_seconds": 2.339482958894223,
+      "meaning": "complete EEVEE image render including setup; not viewport FPS"
+    },
+    {
+      "file": "bathroom-eevee-closeup.png",
+      "wall_seconds": 2.1257993751205504,
+      "meaning": "complete EEVEE image render including setup; not viewport FPS"
+    }
+  ],
+  "viewport_benchmark": {
+    "blender_version": "4.1.0",
+    "renderer": "BLENDER_EEVEE",
+    "viewport_pixels": [
+      1816,
+      1482
+    ],
+    "viewport_samples": 16,
+    "preview_pixel_size": "2",
+    "warmup_seconds": 5,
+    "measurement_seconds": 7.3399241250008345,
+    "redraw_count": 260,
+    "mean_interval_ms": 28.339475386103608,
+    "p95_interval_ms": 38.033874705433846,
+    "observed_redraws_per_second": 35.28646830527973,
+    "method": "actual POST_PIXEL redraw callbacks, 120Hz request ceiling, continuous small interior orbit",
+    "interpretation": "observed GUI redraw throughput including scheduling; not GPU time or guaranteed interactive FPS",
+    "bake_executed": false,
+    "screenshot": "bathroom-eevee-viewport.png",
+    "screenshot_method": "Blender viewport render export after timing; not desktop screen capture"
+  },
+  "limitations": [
+    "SSR misses offscreen/occluded objects",
+    "No baked or dynamic diffuse GI; fill is approximate",
+    "No native camera-only near-wall cutaway; navigate from inside",
+    "Native preview uses Blender controls, not web keyboard bindings"
+  ],
+  "geometry_unchanged_verified": true,
+  "python_tests": {
+    "count": 56,
+    "passed": true
+  }
+}

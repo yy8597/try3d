@@ -1,0 +1,169 @@
+{
+  "revision": "V23-white-fixtures-1",
+  "unit": "mm",
+  "style": "untextured_white_massing",
+  "placement_basis": "existing original drawing symbols registered to current dimension-driven plan; item dimensions, door state and clearances not measured",
+  "items": [
+    {
+      "id": "F01",
+      "kind": "toilet",
+      "name": "卫生间马桶",
+      "room_id": "ROOM-02",
+      "box_mm": [
+        6360,
+        1500,
+        7040,
+        1900
+      ],
+      "height_mm": 800,
+      "orientation": "cistern_against_right_wall_facing_left",
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F02",
+      "kind": "counter",
+      "name": "干区台面",
+      "room_id": "ROOM-03",
+      "box_mm": [
+        6460,
+        2390,
+        7040,
+        3570
+      ],
+      "height_mm": 850,
+      "thickness_mm": 40,
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F03",
+      "kind": "sliding_door",
+      "name": "厨房双轨移门",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        10490,
+        3630,
+        10580,
+        5400
+      ],
+      "height_mm": 2100,
+      "display_state": "half_open_candidate",
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F04",
+      "kind": "kitchen_counter",
+      "name": "厨房L形台面",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        10620,
+        3630,
+        12500,
+        5400
+      ],
+      "height_mm": 850,
+      "thickness_mm": 40,
+      "polygon_mm": [
+        [
+          10620,
+          3630
+        ],
+        [
+          12500,
+          3630
+        ],
+        [
+          12500,
+          5400
+        ],
+        [
+          11920,
+          5400
+        ],
+        [
+          11920,
+          4210
+        ],
+        [
+          10620,
+          4210
+        ]
+      ],
+      "sink_cutout_mm": [
+        10870,
+        3730,
+        11570,
+        4100
+      ],
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F05",
+      "kind": "sink",
+      "name": "厨房水槽",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        10870,
+        3730,
+        11570,
+        4100
+      ],
+      "height_mm": 850,
+      "basin_depth_mm": 200,
+      "tap_height_mm": 1100,
+      "parent_fixture_id": "F04",
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F06",
+      "kind": "hood",
+      "name": "厨房油烟机",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        11920,
+        4490,
+        12500,
+        5290
+      ],
+      "bottom_mm": 1770,
+      "height_mm": 2500,
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F07",
+      "kind": "fridge",
+      "name": "餐厅冰箱",
+      "room_id": "ROOM-05",
+      "box_mm": [
+        9810,
+        3630,
+        10450,
+        4280
+      ],
+      "height_mm": 1850,
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    }
+  ],
+  "excluded_from_structural_obj": true,
+  "complete_model_export_includes_fixtures": true
+}

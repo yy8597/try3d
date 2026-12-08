@@ -1,0 +1,18 @@
+{
+  "image": "20261207-101707.jpg",
+  "purpose": "Image-specific dimension-line search bands; positions are operator configured, ticks and associations are detected from image pixels. No dimension values or endpoint coordinates are hand supplied.",
+  "unit_assumption": "mm",
+  "bands": [
+    {"id":"top_outer","axis":"x","line_px":46,"range_px":[215,1420],"text_side":"top","text_band_px":[0,50]},
+    {"id":"top_inner","axis":"x","line_px":93,"range_px":[215,1420],"text_side":"top","text_band_px":[50,110]},
+    {"id":"bottom_inner","axis":"x","line_px":855,"range_px":[215,1420],"text_side":"bottom","text_band_px":[810,860]},
+    {"id":"bottom_outer","axis":"x","line_px":901,"range_px":[215,1380],"text_side":"bottom","text_band_px":[860,910]},
+    {"id":"left_inner","axis":"y","line_px":175,"range_px":[149,805],"text_side":"left","text_band_px":[140,180]},
+    {"id":"left_middle","axis":"y","line_px":129,"range_px":[149,805],"text_side":"left","text_band_px":[90,140]},
+    {"id":"left_total","axis":"y","line_px":82,"range_px":[149,805],"text_side":"left","text_band_px":[0,90]},
+    {"id":"right_inner","axis":"y","line_px":1462,"range_px":[149,805],"text_side":"right","text_band_px":[1420,1480]},
+    {"id":"right_middle","axis":"y","line_px":1508,"range_px":[149,805],"text_side":"right","text_band_px":[1480,1520]},
+    {"id":"right_total","axis":"y","line_px":1555,"range_px":[149,805],"text_side":"right","text_band_px":[1520,1574]}
+  ],
+  "parameters": {"minimum_fit_span_px":80,"fit_relative_tolerance":0.02,"endpoint_uncertainty_px":2,"anisotropy_review_threshold":0.01}
+}

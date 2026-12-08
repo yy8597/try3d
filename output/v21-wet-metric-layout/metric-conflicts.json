@@ -1,0 +1,23 @@
+[
+  {
+    "id": "U1",
+    "title": "1960下端未对上当前W05上边",
+    "status": "needs_plane_assignment_confirmation",
+    "finding": "Upper tick y180 is within2px of top inner wall y182. Lower tick y362 has no current W05 horizontal face there; W05 top is335.9201. Original white lines are339/340 and348.",
+    "recommendation": "Use top interior plane Y0 and proposed W05 upper face Y1960 in local metric frame; keep source pixels and expose displacement instead of changing global scale."
+  },
+  {
+    "id": "U2",
+    "title": "旧150与已确认130冲突，干区主体应为960",
+    "status": "legacy_chain_conflict_kept_reference_only",
+    "finding": "Old chain1960+150+940=3050. Confirmed W05 thickness130 gives1960+130+960=3050; do not impose150 and940 simultaneously.",
+    "recommendation": "Keep130; use960 as derived candidate dry core depth. Legacy150/940 remain historical references, not confirmed current walls."
+  },
+  {
+    "id": "U3",
+    "title": "毫米墙长变化与干区下界口径",
+    "status": "metric_candidate_requires_review_pixel_B1_preserved",
+    "finding": "W19 local length becomes1960; W20 fromY2090 to3330 becomes1240. Pixel W20 and its lower-face boundary remain unchanged; its old1522.78mm was an image estimate.",
+    "recommendation": "Preserve accepted B1 lower boundary at W20/W09 lower plane, including280mm passage band. Dry main footprint includes side passage and half bedroom threshold, not simply1720*960."
+  }
+]

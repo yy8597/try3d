@@ -1,0 +1,22 @@
+{
+  "revision": "V23-bathroom-realtime-soft-daylight-2",
+  "window_samples": 4,
+  "shadow_map_size": 1024,
+  "pcf_radius": 6,
+  "no_bake": true,
+  "geometry_unchanged": true,
+  "fixture_layout_unchanged": true,
+  "python_tests": 58,
+  "node_groups": 5,
+  "build": "passed",
+  "browser_final_mode": "enhanced",
+  "new_errors_after_four_sample_reload": false,
+  "comparison_saved": true,
+  "progressive_32_convergence_ms": 6154,
+  "performance_benchmark": false,
+  "rejected_attempt": "12 samples caused WebGPU bind-group resource validation errors; replaced by four",
+  "limitations": [
+    "finite sample penumbra and PCF noise",
+    "hemisphere fill is not dynamic GI"
+  ]
+}

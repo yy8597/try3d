@@ -1,0 +1,13 @@
+{
+  "version": 5,
+  "active_wall_segments": 22,
+  "parent_wall_group": "W08",
+  "child_wall_ids": [
+    "W08-L",
+    "W08-R"
+  ],
+  "split_x_px": 329.0,
+  "shared_segment_id": "W08-R",
+  "room_assignment_status": "pending_confirmation",
+  "wall_union_unchanged": true
+}

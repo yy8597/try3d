@@ -1,0 +1,30 @@
+{
+  "coordinate_system": "room_local_top_left_mm_y_down",
+  "room_id": "ROOM-02",
+  "width_mm": 1720,
+  "height_mm": 1960,
+  "polygon_mm": [
+    [
+      0,
+      0
+    ],
+    [
+      1720,
+      0
+    ],
+    [
+      1720,
+      1960
+    ],
+    [
+      0,
+      1960
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "area_m2": 3.3712,
+  "global_registration_status": "not_registered_due_to_image_layout_conflict"
+}

@@ -1,0 +1,29 @@
+{
+  "date":"2026-12-07",
+  "source":"user_conversation",
+  "raw_reply":"B1 卫生间内马桶边短墙已不存在，已属于内部空间；卫生间外干区部分的是洗手台和洗衣机位置，不是墙体\nD1 原本对应凹凸的结构，现已平整\nE1 是实体墙+左侧的移门空间，顺便把实体墙包含入墙体\n其他全案建议",
+  "interpretation_of_other_reply":"其他全按建议；applies only to A1/A2/B2/C1/C2/D2/E2 in the preceding regional review, not all automatic associations.",
+  "answers":{
+    "A1":"Use the room-side wall-face continuation, not internal window tracks.",
+    "A2":"3050 reaches the upper face of the bedroom lower wall; 280 spans its two faces.",
+    "B1":"The toilet-side short wall is removed and is interior space. The dry-area items are washbasin and washing machine, not walls. Keep W18 removed; do not invent walls at dimension ticks.",
+    "B2":"1960 is correct.",
+    "C1":"1440 and 820 are the N02 and N03 wall-opening widths.",
+    "C2":"Do not drive current walls with the questioned 250/460/2380 dimensions; retain as reference.",
+    "D1":"330/240 describe the former stepped structure; it is now flat.",
+    "D2":"S37=280, S46=280, S53=950, S54=280, S20=280.",
+    "E1":"Include the solid wall; the left side is sliding-door space, not solid material.",
+    "E2":"R01 and R02 lower corner patches are wall material; R03 is not included in this confirmation."
+  },
+  "new_scalar_confirmations_mm":{"S23":3050,"S24":3050,"S39":1960,"S73":1440,"S76":820,"S37":280,"S46":280,"S53":950,"S54":280,"S20":280},
+  "non_constraint_dimensions":{
+    "S38":"B1 removed_partition_or_fixture_reference","S39":"B1 removed_partition_or_fixture_reference",
+    "S40":"B1 removed_partition_or_fixture_reference","S41":"B1 dry_area_fixtures_not_walls",
+    "S42":"B1 dry_area_fixtures_not_walls","S43":"B1 dry_area_fixtures_not_walls","S44":"B1 dry_area_fixtures_not_walls",
+    "S09":"D1 former_stepped_structure_now_flat","S18":"D1 former_stepped_structure_now_flat",
+    "S62":"C2 reference_only_not_current_wall_constraint","S63":"C2 reference_only_not_current_wall_constraint",
+    "S75":"C2 reference_only_not_current_wall_constraint","S81":"C2 reference_only_not_current_wall_constraint"
+  },
+  "wall_addition":{"id":"W24","box_px":[694,637,719,773],"axis":"v","coordinates_source":"operator interpretation of original image, not user-measured metric coordinates"},
+  "coordinate_confirmation_scope":"Semantic interpretation and listed numbers are confirmed; exact tick, wall-edge and opening coordinates remain image-derived candidates. B1 references the marked removed partition/fixtures, not a request to remove W05."
+}

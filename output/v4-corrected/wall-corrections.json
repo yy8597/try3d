@@ -1,0 +1,157 @@
+[
+  {
+    "id": "W07",
+    "remove": true,
+    "merge_into": "W08",
+    "group": "bedroom",
+    "reason": "Merge W07 into W08, retaining the W08 identifier.",
+    "before": {
+      "box": [
+        244,
+        464.5,
+        295,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 25.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W07"
+    },
+    "after": null
+  },
+  {
+    "id": "W08",
+    "box": [
+      244,
+      464.5,
+      695,
+      491.0
+    ],
+    "merged_from": [
+      "W07",
+      "W08"
+    ],
+    "group": "bedroom",
+    "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+    "before": {
+      "box": [
+        353,
+        464.5,
+        627,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 25.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W08"
+    },
+    "after": {
+      "box": [
+        244,
+        464.5,
+        695,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W08",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Merge the bedroom lower wall segments and extend to the marked blue endpoint.",
+        "metric_dimensions_confirmed": false
+      },
+      "merged_from": [
+        "W07",
+        "W08"
+      ]
+    }
+  },
+  {
+    "id": "W14",
+    "box": [
+      303.0,
+      492,
+      329.0,
+      580
+    ],
+    "group": "bedroom",
+    "reason": "Extend down to the top of the N05 window, following the vertical blue marker.",
+    "before": {
+      "box": [
+        303.0,
+        492,
+        329.0,
+        522
+      ],
+      "axis": "v",
+      "thickness_px": 26.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W14"
+    },
+    "after": {
+      "box": [
+        303.0,
+        492,
+        329.0,
+        580
+      ],
+      "axis": "v",
+      "thickness_px": 26.0,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W14",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Extend down to the top of the N05 window, following the vertical blue marker.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  },
+  {
+    "id": "W13",
+    "box": [
+      719,
+      773.0,
+      1028,
+      799.5
+    ],
+    "group": "dining",
+    "reason": "Extend left to the marked blue endpoint, preserving the right endpoint and wall thickness.",
+    "before": {
+      "box": [
+        754,
+        773.0,
+        1028,
+        799.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W13"
+    },
+    "after": {
+      "box": [
+        719,
+        773.0,
+        1028,
+        799.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "user_corrected_image",
+      "method": "user_annotated_wall_correction",
+      "id": "W13",
+      "provenance": {
+        "source": "2026-12-07 user annotated screenshots",
+        "reason": "Extend left to the marked blue endpoint, preserving the right endpoint and wall thickness.",
+        "metric_dimensions_confirmed": false
+      }
+    }
+  }
+]

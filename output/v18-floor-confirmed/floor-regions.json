@@ -1,0 +1,5055 @@
+{
+  "status": "user_accepted_boundary_model_with_estimated_geometry_and_area",
+  "source_version": 16,
+  "method": "exact_axis_aligned_cell_decomposition_and_connected_components",
+  "scale_mm_per_px": {
+    "x": 10.76534182618736,
+    "y": 10.761702150650917
+  },
+  "area_scale_m2_per_px2": 0.00011585340228337278,
+  "assumptions": {
+    "status": "user_accepted_for_floor_partition",
+    "baseline": "output/v16-length-confirmed/recognition.json",
+    "purpose": "Explicit analysis-only closures and semantic partitions; never active wall geometry.",
+    "outer_envelope": {
+      "polygon_px": [
+        [
+          225,
+          155.5
+        ],
+        [
+          905.5,
+          155.5
+        ],
+        [
+          905.5,
+          464.5
+        ],
+        [
+          1412,
+          464.5
+        ],
+        [
+          1412,
+          684.5
+        ],
+        [
+          1054,
+          684.5
+        ],
+        [
+          1054,
+          799.5
+        ],
+        [
+          303,
+          799.5
+        ],
+        [
+          303,
+          491
+        ],
+        [
+          225,
+          491
+        ]
+      ],
+      "basis": "V16 outer wall faces; straightened entrance continuation assumed pending F4"
+    },
+    "closure_exclusions": [
+      {
+        "id": "CL-BATH-SLIT",
+        "box": [
+          694,
+          341,
+          719,
+          349
+        ],
+        "reason": "8px slit between W17/W23 treated as residual topology gap, not confirmed doorway",
+        "review_id": "F2",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      },
+      {
+        "id": "CL-ENTRY",
+        "box": [
+          1028,
+          658,
+          1135,
+          684.5
+        ],
+        "reason": "Analysis-only flat continuation from W11 to W21; no old raised structure restored",
+        "review_id": "F4",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      },
+      {
+        "id": "CL-KITCHEN-JAMB",
+        "box": [
+          1196,
+          464.5,
+          1208,
+          490.5
+        ],
+        "reason": "Analysis-only outer jamb/window corner seal near D03/R10",
+        "review_id": "F3",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      }
+    ],
+    "virtual_boundaries": [
+      {
+        "id": "VB-BEDROOM",
+        "axis": "x",
+        "coordinate_px": 706.5,
+        "span_px": [
+          391,
+          464.5
+        ],
+        "kind": "door_threshold_partition",
+        "related_object_ids": [
+          "D01",
+          "W23",
+          "W08-R"
+        ],
+        "review_id": "F1",
+        "basis": "Assumed midpoint of 25px wide wall-end gap, not horizontal open-leaf symbol box",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      },
+      {
+        "id": "VB-BATH-DRY",
+        "axis": "y",
+        "coordinate_px": 335.92012655803364,
+        "span_px": [
+          719,
+          802
+        ],
+        "kind": "open_passage_partition",
+        "related_object_ids": [
+          "W05",
+          "W17"
+        ],
+        "review_id": "F2",
+        "basis": "Extend W05 upper face across existing passage; not a restored wall",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      },
+      {
+        "id": "VB-DRY-HALL",
+        "axis": "y",
+        "coordinate_px": 490.5,
+        "span_px": [
+          719,
+          905.5
+        ],
+        "kind": "functional_zone_partition",
+        "related_object_ids": [
+          "W08-R",
+          "W20"
+        ],
+        "review_id": "F2",
+        "basis": "Align to W20 lower end and W09 bottom face, without shortening W20",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      },
+      {
+        "id": "VB-LIVING-DINING",
+        "axis": "x",
+        "coordinate_px": 706.5,
+        "span_px": [
+          491,
+          637
+        ],
+        "kind": "functional_zone_partition",
+        "related_object_ids": [
+          "W24",
+          "SD01"
+        ],
+        "review_id": "F5",
+        "basis": "Continuation of W24 midplane above its free end; SD01 width remains unknown",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      },
+      {
+        "id": "VB-KITCHEN",
+        "axis": "x",
+        "coordinate_px": 1201,
+        "span_px": [
+          490.5,
+          658
+        ],
+        "kind": "door_threshold_partition",
+        "related_object_ids": [
+          "D03",
+          "W06",
+          "W11-R"
+        ],
+        "review_id": "F3",
+        "basis": "D03 envelope midplane extended to W11 upper face; does not confirm opening width",
+        "status": "user_accepted_for_floor_partition",
+        "counts_as_wall": false
+      }
+    ],
+    "rooms": [
+      {
+        "id": "ROOM-01",
+        "name": "卧室",
+        "seed_px": [
+          500,
+          300
+        ],
+        "label_px": [
+          490,
+          320
+        ],
+        "color": "#60a5fa",
+        "review_ids": [
+          "F1",
+          "F2"
+        ]
+      },
+      {
+        "id": "ROOM-02",
+        "name": "卫生间",
+        "seed_px": [
+          800,
+          250
+        ],
+        "label_px": [
+          798,
+          240
+        ],
+        "color": "#a78bfa",
+        "review_ids": [
+          "F2"
+        ]
+      },
+      {
+        "id": "ROOM-03",
+        "name": "干区/过道",
+        "seed_px": [
+          820,
+          410
+        ],
+        "label_px": [
+          802,
+          415
+        ],
+        "color": "#2dd4bf",
+        "review_ids": [
+          "F1",
+          "F2"
+        ]
+      },
+      {
+        "id": "ROOM-04",
+        "name": "客厅",
+        "seed_px": [
+          500,
+          600
+        ],
+        "label_px": [
+          500,
+          600
+        ],
+        "color": "#fbbf24",
+        "review_ids": [
+          "F5"
+        ]
+      },
+      {
+        "id": "ROOM-05",
+        "name": "餐厅/玄关",
+        "seed_px": [
+          950,
+          600
+        ],
+        "label_px": [
+          945,
+          600
+        ],
+        "color": "#fb923c",
+        "review_ids": [
+          "F2",
+          "F3",
+          "F4",
+          "F5"
+        ]
+      },
+      {
+        "id": "ROOM-06",
+        "name": "厨房",
+        "seed_px": [
+          1300,
+          550
+        ],
+        "label_px": [
+          1300,
+          565
+        ],
+        "color": "#f472b6",
+        "review_ids": [
+          "F3"
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "F1",
+        "title": "卧室门口：实际开口与门槛归属",
+        "roi": [
+          605,
+          365,
+          795,
+          525
+        ],
+        "recommendation": "暂按W23下端至W08-R上面的竖向开口闭合，分区线放在x706.5中面；门槛地面两侧各分一半。请确认实际门口是否在这里，以及门槛归属。",
+        "alternative": {
+          "boundary_id": "VB-BEDROOM",
+          "coordinate_px": 694
+        },
+        "alternative_label": "门槛全部归干区/过道，卧室量到x694内面",
+        "status": "accepted_proposed_option",
+        "prompt_is_historical": true,
+        "confirmation_version": 18
+      },
+      {
+        "id": "F2",
+        "title": "卫生间、干区及过道边界",
+        "roi": [
+          665,
+          165,
+          930,
+          510
+        ],
+        "recommendation": "卫生间暂到W05上面，向左延长为虚拟线；下方洗手台/洗衣机均计入干区地面，不当墙。干区下界暂到y490.5。W17/W23间8px缝暂作识别缝隙封闭；D02与现有实墙关系冲突，未据符号切墙。请确认这两条分区线及D02是否仍是现状门洞。",
+        "alternative": {
+          "boundary_id": "VB-BATH-DRY",
+          "coordinate_px": 348
+        },
+        "alternative_label": "卫生间到W05下边，左侧开口带归卫生间",
+        "status": "accepted_proposed_option",
+        "prompt_is_historical": true,
+        "confirmation_version": 18
+      },
+      {
+        "id": "F3",
+        "title": "厨房左门口：封口长度与门槛归属",
+        "roi": [
+          1115,
+          455,
+          1300,
+          695
+        ],
+        "recommendation": "暂沿D03符号中面x1201，将虚拟门口线延到W11上边y658；上角小缺口只做分析封口。请确认厨房入口范围、门槛是否两侧分半；不把整段167.5px直接认定为已确认门净宽。",
+        "alternative": {
+          "boundary_id": "VB-KITCHEN",
+          "coordinate_px": 1208
+        },
+        "alternative_label": "厨房量至门框内侧x1208，门槛全归餐厅/玄关",
+        "status": "accepted_proposed_option",
+        "prompt_is_historical": true,
+        "confirmation_version": 18
+      },
+      {
+        "id": "F4",
+        "title": "入口拉平后的连接边界缺口",
+        "roi": [
+          1000,
+          625,
+          1180,
+          725
+        ],
+        "recommendation": "暂按W11上面y658水平接至W21内面x1028，作为地面外界；分析排除带厚度沿用26.5px。不恢复旧凸起，也不新增实体墙。请确认这段边界是否应保持水平、连接端点是否正确。",
+        "alternative": {
+          "omit_closure_id": "CL-ENTRY"
+        },
+        "alternative_label": "不推定该缺失带，保留到当前候选外包下缘y684.5（仅敏感性对照）",
+        "status": "accepted_proposed_option",
+        "prompt_is_historical": true,
+        "confirmation_version": 18
+      },
+      {
+        "id": "F5",
+        "title": "客餐厅开放区：是否需要分开统计",
+        "roi": [
+          615,
+          480,
+          835,
+          785
+        ],
+        "recommendation": "建议先保留客餐厅合计；为单独列面积，暂沿W24中面x706.5向上虚拟分区至W08-R下边。不把SD01左侧移门符号当实体或扣地面。请确认分界位置，或合并客餐厅不再细分。",
+        "alternative": {
+          "merge_room_ids": [
+            "ROOM-04",
+            "ROOM-05"
+          ]
+        },
+        "alternative_label": "只报告客餐厅/玄关合计，取消功能分界",
+        "status": "accepted_proposed_option",
+        "prompt_is_historical": true,
+        "confirmation_version": 18
+      }
+    ]
+  },
+  "microgap_closures": [
+    {
+      "id": "GAP-01",
+      "box": [
+        363,
+        157,
+        364,
+        182.0
+      ],
+      "related_object_ids": [
+        "W01",
+        "R17"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-02",
+      "box": [
+        694,
+        157,
+        695,
+        182.0
+      ],
+      "related_object_ids": [
+        "W02",
+        "R16"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-03",
+      "box": [
+        388,
+        157,
+        389,
+        182.0
+      ],
+      "related_object_ids": [
+        "W02",
+        "R17"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-04",
+      "box": [
+        719,
+        157,
+        720,
+        182.0
+      ],
+      "related_object_ids": [
+        "W03",
+        "R16"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-05",
+      "box": [
+        880,
+        157,
+        881,
+        182.0
+      ],
+      "related_object_ids": [
+        "W04",
+        "R15"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-06",
+      "box": [
+        879.0,
+        348.0,
+        905.5,
+        349
+      ],
+      "related_object_ids": [
+        "W05",
+        "W20"
+      ],
+      "gap_px": 1.0,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-07",
+      "box": [
+        1196,
+        466,
+        1197,
+        485
+      ],
+      "related_object_ids": [
+        "W06",
+        "R10"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-08",
+      "box": [
+        303.0,
+        491.0,
+        329.0,
+        492
+      ],
+      "related_object_ids": [
+        "W08-L",
+        "W14"
+      ],
+      "gap_px": 1.0,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-09",
+      "box": [
+        243,
+        467,
+        244,
+        489
+      ],
+      "related_object_ids": [
+        "W08-L",
+        "R08"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-10",
+      "box": [
+        905.5,
+        464.5,
+        906,
+        490.5
+      ],
+      "related_object_ids": [
+        "W09",
+        "W20"
+      ],
+      "gap_px": 0.5,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-11",
+      "box": [
+        941,
+        464.5,
+        943,
+        490.5
+      ],
+      "related_object_ids": [
+        "W09",
+        "N02"
+      ],
+      "gap_px": 2,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-12",
+      "box": [
+        1386,
+        466,
+        1387,
+        490
+      ],
+      "related_object_ids": [
+        "W10",
+        "R09"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-13",
+      "box": [
+        1387,
+        660,
+        1388,
+        683
+      ],
+      "related_object_ids": [
+        "W11-R",
+        "R05"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-14",
+      "box": [
+        329,
+        775,
+        330,
+        798
+      ],
+      "related_object_ids": [
+        "W12",
+        "R01"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-15",
+      "box": [
+        684,
+        774,
+        685,
+        798
+      ],
+      "related_object_ids": [
+        "W12",
+        "R03"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-16",
+      "box": [
+        1028,
+        774,
+        1029,
+        798
+      ],
+      "related_object_ids": [
+        "W13",
+        "R02"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-17",
+      "box": [
+        718,
+        774,
+        719,
+        798
+      ],
+      "related_object_ids": [
+        "W13",
+        "R03"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-18",
+      "box": [
+        303.0,
+        580,
+        329.0,
+        581
+      ],
+      "related_object_ids": [
+        "W14",
+        "N05"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-19",
+      "box": [
+        304,
+        774,
+        329.0,
+        775
+      ],
+      "related_object_ids": [
+        "W15",
+        "R01"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-20",
+      "box": [
+        364,
+        182,
+        388.0,
+        183
+      ],
+      "related_object_ids": [
+        "W16",
+        "R17"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-21",
+      "box": [
+        695,
+        182,
+        719.0,
+        184
+      ],
+      "related_object_ids": [
+        "W17",
+        "R16"
+      ],
+      "gap_px": 2,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-22",
+      "box": [
+        881,
+        182,
+        904,
+        183
+      ],
+      "related_object_ids": [
+        "W19",
+        "R15"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-23",
+      "box": [
+        1029,
+        773,
+        1053,
+        774
+      ],
+      "related_object_ids": [
+        "W21",
+        "R02"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-24",
+      "box": [
+        1029,
+        692,
+        1053,
+        693
+      ],
+      "related_object_ids": [
+        "W21",
+        "R04"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-25",
+      "box": [
+        1388,
+        659,
+        1410,
+        660
+      ],
+      "related_object_ids": [
+        "W22",
+        "R05"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-26",
+      "box": [
+        1387,
+        490,
+        1410,
+        491
+      ],
+      "related_object_ids": [
+        "W22",
+        "R09"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-27",
+      "box": [
+        694,
+        773,
+        718,
+        774
+      ],
+      "related_object_ids": [
+        "W24",
+        "R03"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-28",
+      "box": [
+        226,
+        466,
+        243,
+        467
+      ],
+      "related_object_ids": [
+        "R08",
+        "N04"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    },
+    {
+      "id": "GAP-29",
+      "box": [
+        1207,
+        466,
+        1208,
+        485
+      ],
+      "related_object_ids": [
+        "R10",
+        "N03"
+      ],
+      "gap_px": 1,
+      "counts_as_wall": false,
+      "status": "analysis_only_microgap_seal"
+    }
+  ],
+  "wall_room_adjacency_candidate": [
+    {
+      "wall_id": "W01",
+      "side": "positive_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        250.5,
+        363
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W16",
+      "side": "negative_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        361.0,
+        364.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W16",
+      "side": "negative_x",
+      "room_id": "ROOM-01",
+      "span_px": [
+        183.0,
+        238.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W16",
+      "side": "positive_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        361.0,
+        388.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W16",
+      "side": "positive_x",
+      "room_id": "ROOM-01",
+      "span_px": [
+        183,
+        238.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W02",
+      "side": "positive_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        389,
+        694
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W17",
+      "side": "negative_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        694.0,
+        695.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W17",
+      "side": "negative_x",
+      "room_id": "ROOM-01",
+      "span_px": [
+        184.0,
+        341
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W23",
+      "side": "negative_x",
+      "room_id": "ROOM-01",
+      "span_px": [
+        349,
+        391.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W23",
+      "side": "positive_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        694.0,
+        706.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W08-L",
+      "side": "negative_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        250.5,
+        329.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W08-R",
+      "side": "negative_y",
+      "room_id": "ROOM-01",
+      "span_px": [
+        329,
+        706.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W03",
+      "side": "positive_y",
+      "room_id": "ROOM-02",
+      "span_px": [
+        720,
+        760.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W03",
+      "side": "positive_x",
+      "room_id": "ROOM-02",
+      "span_px": [
+        181.0,
+        182.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W04",
+      "side": "negative_x",
+      "room_id": "ROOM-02",
+      "span_px": [
+        181.0,
+        182.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W04",
+      "side": "positive_y",
+      "room_id": "ROOM-02",
+      "span_px": [
+        811.0,
+        880
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W19",
+      "side": "negative_y",
+      "room_id": "ROOM-02",
+      "span_px": [
+        879.0,
+        881.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W19",
+      "side": "negative_x",
+      "room_id": "ROOM-02",
+      "span_px": [
+        183.0,
+        335.92012655803364
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W05",
+      "side": "negative_y",
+      "room_id": "ROOM-02",
+      "span_px": [
+        802,
+        879.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W17",
+      "side": "positive_x",
+      "room_id": "ROOM-02",
+      "span_px": [
+        184,
+        335.92012655803364
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W23",
+      "side": "positive_y",
+      "room_id": "ROOM-03",
+      "span_px": [
+        706.5,
+        719.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W17",
+      "side": "positive_x",
+      "room_id": "ROOM-03",
+      "span_px": [
+        335.92012655803364,
+        341
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W23",
+      "side": "positive_x",
+      "room_id": "ROOM-03",
+      "span_px": [
+        349,
+        391.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W05",
+      "side": "negative_x",
+      "room_id": "ROOM-03",
+      "span_px": [
+        335.92012655803364,
+        348.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W05",
+      "side": "positive_y",
+      "room_id": "ROOM-03",
+      "span_px": [
+        802.0,
+        879.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W20",
+      "side": "negative_x",
+      "room_id": "ROOM-03",
+      "span_px": [
+        349,
+        490.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W08-R",
+      "side": "positive_x",
+      "room_id": "ROOM-03",
+      "span_px": [
+        464.5,
+        490.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W08-R",
+      "side": "negative_y",
+      "room_id": "ROOM-03",
+      "span_px": [
+        706.5,
+        719.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W08-R",
+      "side": "positive_y",
+      "room_id": "ROOM-04",
+      "span_px": [
+        329.0,
+        706.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W24",
+      "side": "negative_y",
+      "room_id": "ROOM-04",
+      "span_px": [
+        694.0,
+        706.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W24",
+      "side": "negative_x",
+      "room_id": "ROOM-04",
+      "span_px": [
+        637.0,
+        773
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W12",
+      "side": "positive_x",
+      "room_id": "ROOM-04",
+      "span_px": [
+        773.0,
+        774.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W12",
+      "side": "negative_y",
+      "room_id": "ROOM-04",
+      "span_px": [
+        330.0,
+        684.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W12",
+      "side": "negative_x",
+      "room_id": "ROOM-04",
+      "span_px": [
+        773.0,
+        775.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W15",
+      "side": "positive_x",
+      "room_id": "ROOM-04",
+      "span_px": [
+        714.0,
+        774
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W14",
+      "side": "positive_x",
+      "room_id": "ROOM-04",
+      "span_px": [
+        492,
+        580
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W08-R",
+      "side": "positive_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        706.5,
+        719.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W08-R",
+      "side": "positive_x",
+      "room_id": "ROOM-05",
+      "span_px": [
+        490.5,
+        491.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W06",
+      "side": "positive_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        1078,
+        1196
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W09",
+      "side": "positive_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        906,
+        941
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W20",
+      "side": "positive_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        879.0,
+        905.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W11-L",
+      "side": "negative_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        1135,
+        1188.213929427274
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W11-R",
+      "side": "negative_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        1188.213929427274,
+        1201.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W21",
+      "side": "negative_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        1053.0,
+        1054.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W21",
+      "side": "negative_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        1028.0,
+        1029.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W21",
+      "side": "negative_x",
+      "room_id": "ROOM-05",
+      "span_px": [
+        693.0,
+        773.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W13",
+      "side": "negative_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        719.0,
+        1028.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W24",
+      "side": "positive_x",
+      "room_id": "ROOM-05",
+      "span_px": [
+        637.0,
+        773.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W24",
+      "side": "negative_y",
+      "room_id": "ROOM-05",
+      "span_px": [
+        706.5,
+        719.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W10",
+      "side": "positive_y",
+      "room_id": "ROOM-06",
+      "span_px": [
+        1286,
+        1386.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W10",
+      "side": "positive_x",
+      "room_id": "ROOM-06",
+      "span_px": [
+        490.0,
+        490.5
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W22",
+      "side": "negative_y",
+      "room_id": "ROOM-06",
+      "span_px": [
+        1385.0,
+        1387.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W22",
+      "side": "negative_x",
+      "room_id": "ROOM-06",
+      "span_px": [
+        491.0,
+        658.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    },
+    {
+      "wall_id": "W11-R",
+      "side": "negative_y",
+      "room_id": "ROOM-06",
+      "span_px": [
+        1201.0,
+        1385.0
+      ],
+      "status": "accepted_for_floor_model_exact_face_coordinates_estimated"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "ROOM-01",
+      "name": "卧室",
+      "seed_px": [
+        500,
+        300
+      ],
+      "label_px": [
+        490,
+        320
+      ],
+      "color": "#60a5fa",
+      "review_ids": [
+        "F1",
+        "F2"
+      ],
+      "status": "boundary_model_accepted_area_estimated",
+      "component_label": 7,
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              250.5,
+              182.0
+            ],
+            [
+              364.0,
+              182.0
+            ],
+            [
+              364.0,
+              183.0
+            ],
+            [
+              361.0,
+              183.0
+            ],
+            [
+              361.0,
+              238.0
+            ],
+            [
+              388.0,
+              238.0
+            ],
+            [
+              388.0,
+              182.0
+            ],
+            [
+              695.0,
+              182.0
+            ],
+            [
+              695.0,
+              184.0
+            ],
+            [
+              694.0,
+              184.0
+            ],
+            [
+              694.0,
+              391.0
+            ],
+            [
+              706.5,
+              391.0
+            ],
+            [
+              706.5,
+              464.5
+            ],
+            [
+              250.5,
+              464.5
+            ],
+            [
+              250.5,
+              182.0
+            ]
+          ],
+          "signed_area_px2": 124700.5,
+          "points_mm_candidate": [
+            [
+              2696.718127,
+              1958.629791
+            ],
+            [
+              3918.584425,
+              1958.629791
+            ],
+            [
+              3918.584425,
+              1969.391494
+            ],
+            [
+              3886.288399,
+              1969.391494
+            ],
+            [
+              3886.288399,
+              2561.285112
+            ],
+            [
+              4176.952629,
+              2561.285112
+            ],
+            [
+              4176.952629,
+              1958.629791
+            ],
+            [
+              7481.912569,
+              1958.629791
+            ],
+            [
+              7481.912569,
+              1980.153196
+            ],
+            [
+              7471.147227,
+              1980.153196
+            ],
+            [
+              7471.147227,
+              4207.825541
+            ],
+            [
+              7605.714,
+              4207.825541
+            ],
+            [
+              7605.714,
+              4998.810649
+            ],
+            [
+              2696.718127,
+              4998.810649
+            ],
+            [
+              2696.718127,
+              1958.629791
+            ]
+          ]
+        }
+      ],
+      "area_px2": 124700.5,
+      "floor_area_m2_candidate": 14.446977191437728,
+      "area_basis": "inside_face_floor_including_allocated_thresholds_excluding_walls_and_window_envelopes",
+      "numeric_area_confirmed": false,
+      "boundary_segments": [
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              250.5,
+              182.0
+            ],
+            [
+              364.0,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W01",
+              "overlap_span_px": [
+                250.5,
+                363
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-01",
+              "overlap_span_px": [
+                363,
+                364.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              364.0,
+              182.0
+            ],
+            [
+              364.0,
+              183.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-20",
+              "overlap_span_px": [
+                182.0,
+                183.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              364.0,
+              183.0
+            ],
+            [
+              361.0,
+              183.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W16",
+              "overlap_span_px": [
+                361.0,
+                364.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              361.0,
+              183.0
+            ],
+            [
+              361.0,
+              238.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W16",
+              "overlap_span_px": [
+                183.0,
+                238.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              361.0,
+              238.0
+            ],
+            [
+              388.0,
+              238.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W16",
+              "overlap_span_px": [
+                361.0,
+                388.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              388.0,
+              238.0
+            ],
+            [
+              388.0,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W16",
+              "overlap_span_px": [
+                183,
+                238.0
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-20",
+              "overlap_span_px": [
+                182.0,
+                183
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              388.0,
+              182.0
+            ],
+            [
+              695.0,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W02",
+              "overlap_span_px": [
+                389,
+                694
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-02",
+              "overlap_span_px": [
+                694,
+                695.0
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-03",
+              "overlap_span_px": [
+                388.0,
+                389
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              695.0,
+              182.0
+            ],
+            [
+              695.0,
+              184.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-21",
+              "overlap_span_px": [
+                182.0,
+                184.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              695.0,
+              184.0
+            ],
+            [
+              694.0,
+              184.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W17",
+              "overlap_span_px": [
+                694.0,
+                695.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              694.0,
+              184.0
+            ],
+            [
+              694.0,
+              391.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W17",
+              "overlap_span_px": [
+                184.0,
+                341
+              ]
+            },
+            {
+              "source_kind": "wall",
+              "object_id": "W23",
+              "overlap_span_px": [
+                349,
+                391.0
+              ]
+            },
+            {
+              "source_kind": "analysis_closure",
+              "object_id": "CL-BATH-SLIT",
+              "overlap_span_px": [
+                341,
+                349
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              694.0,
+              391.0
+            ],
+            [
+              706.5,
+              391.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W23",
+              "overlap_span_px": [
+                694.0,
+                706.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              391.0
+            ],
+            [
+              706.5,
+              464.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-BEDROOM",
+              "overlap_span_px": [
+                391.0,
+                464.5
+              ],
+              "review_id": "F1"
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              464.5
+            ],
+            [
+              250.5,
+              464.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W08-L",
+              "overlap_span_px": [
+                250.5,
+                329.0
+              ]
+            },
+            {
+              "source_kind": "wall",
+              "object_id": "W08-R",
+              "overlap_span_px": [
+                329,
+                706.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              250.5,
+              464.5
+            ],
+            [
+              250.5,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "window_envelope",
+              "object_id": "N04",
+              "overlap_span_px": [
+                182.0,
+                464.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        }
+      ],
+      "boundary_scope_confirmed": true,
+      "boundary_confirmation_version": 18
+    },
+    {
+      "id": "ROOM-02",
+      "name": "卫生间",
+      "seed_px": [
+        800,
+        250
+      ],
+      "label_px": [
+        798,
+        240
+      ],
+      "color": "#a78bfa",
+      "review_ids": [
+        "F2"
+      ],
+      "status": "boundary_model_accepted_area_estimated",
+      "component_label": 6,
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              719.0,
+              182.0
+            ],
+            [
+              760.0,
+              182.0
+            ],
+            [
+              760.0,
+              181.0
+            ],
+            [
+              811.0,
+              181.0
+            ],
+            [
+              811.0,
+              182.0
+            ],
+            [
+              881.0,
+              182.0
+            ],
+            [
+              881.0,
+              183.0
+            ],
+            [
+              879.0,
+              183.0
+            ],
+            [
+              879.0,
+              335.92012655803364
+            ],
+            [
+              719.0,
+              335.92012655803364
+            ],
+            [
+              719.0,
+              182.0
+            ]
+          ],
+          "signed_area_px2": 24680.22024928537,
+          "points_mm_candidate": [
+            [
+              7740.280773,
+              1958.629791
+            ],
+            [
+              8181.659788,
+              1958.629791
+            ],
+            [
+              8181.659788,
+              1947.868089
+            ],
+            [
+              8730.692221,
+              1947.868089
+            ],
+            [
+              8730.692221,
+              1958.629791
+            ],
+            [
+              9484.266149,
+              1958.629791
+            ],
+            [
+              9484.266149,
+              1969.391494
+            ],
+            [
+              9462.735465,
+              1969.391494
+            ],
+            [
+              9462.735465,
+              3615.072348
+            ],
+            [
+              7740.280773,
+              3615.072348
+            ],
+            [
+              7740.280773,
+              1958.629791
+            ]
+          ]
+        }
+      ],
+      "area_px2": 24680.220249285383,
+      "floor_area_m2_candidate": 2.8592874849827026,
+      "area_basis": "inside_face_floor_including_allocated_thresholds_excluding_walls_and_window_envelopes",
+      "numeric_area_confirmed": false,
+      "boundary_segments": [
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              182.0
+            ],
+            [
+              760.0,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W03",
+              "overlap_span_px": [
+                720,
+                760.0
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-04",
+              "overlap_span_px": [
+                719.0,
+                720
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              760.0,
+              182.0
+            ],
+            [
+              760.0,
+              181.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W03",
+              "overlap_span_px": [
+                181.0,
+                182.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              760.0,
+              181.0
+            ],
+            [
+              811.0,
+              181.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "window_envelope",
+              "object_id": "N01",
+              "overlap_span_px": [
+                760.0,
+                811.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              811.0,
+              181.0
+            ],
+            [
+              811.0,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W04",
+              "overlap_span_px": [
+                181.0,
+                182.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              811.0,
+              182.0
+            ],
+            [
+              881.0,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W04",
+              "overlap_span_px": [
+                811.0,
+                880
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-05",
+              "overlap_span_px": [
+                880,
+                881.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              881.0,
+              182.0
+            ],
+            [
+              881.0,
+              183.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-22",
+              "overlap_span_px": [
+                182.0,
+                183.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              881.0,
+              183.0
+            ],
+            [
+              879.0,
+              183.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W19",
+              "overlap_span_px": [
+                879.0,
+                881.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              879.0,
+              183.0
+            ],
+            [
+              879.0,
+              335.92012655803364
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W19",
+              "overlap_span_px": [
+                183.0,
+                335.92012655803364
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              879.0,
+              335.92012655803364
+            ],
+            [
+              719.0,
+              335.92012655803364
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W05",
+              "overlap_span_px": [
+                802,
+                879.0
+              ]
+            },
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-BATH-DRY",
+              "overlap_span_px": [
+                719.0,
+                802
+              ],
+              "review_id": "F2"
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              335.92012655803364
+            ],
+            [
+              719.0,
+              182.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W17",
+              "overlap_span_px": [
+                184,
+                335.92012655803364
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-21",
+              "overlap_span_px": [
+                182.0,
+                184
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        }
+      ],
+      "boundary_scope_confirmed": true,
+      "boundary_confirmation_version": 18
+    },
+    {
+      "id": "ROOM-03",
+      "name": "干区/过道",
+      "seed_px": [
+        820,
+        410
+      ],
+      "label_px": [
+        802,
+        415
+      ],
+      "color": "#2dd4bf",
+      "review_ids": [
+        "F1",
+        "F2"
+      ],
+      "status": "boundary_model_accepted_area_estimated",
+      "component_label": 8,
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              706.5,
+              391.0
+            ],
+            [
+              719.0,
+              391.0
+            ],
+            [
+              719.0,
+              335.92012655803364
+            ],
+            [
+              802.0,
+              335.92012655803364
+            ],
+            [
+              802.0,
+              348.0
+            ],
+            [
+              879.0,
+              348.0
+            ],
+            [
+              879.0,
+              490.5
+            ],
+            [
+              719.0,
+              490.5
+            ],
+            [
+              719.0,
+              464.5
+            ],
+            [
+              706.5,
+              464.5
+            ],
+            [
+              706.5,
+              391.0
+            ]
+          ],
+          "signed_area_px2": 24721.379495683213,
+          "points_mm_candidate": [
+            [
+              7605.714,
+              4207.825541
+            ],
+            [
+              7740.280773,
+              4207.825541
+            ],
+            [
+              7740.280773,
+              3615.072348
+            ],
+            [
+              8633.804145,
+              3615.072348
+            ],
+            [
+              8633.804145,
+              3745.072348
+            ],
+            [
+              9462.735465,
+              3745.072348
+            ],
+            [
+              9462.735465,
+              5278.614905
+            ],
+            [
+              7740.280773,
+              5278.614905
+            ],
+            [
+              7740.280773,
+              4998.810649
+            ],
+            [
+              7605.714,
+              4998.810649
+            ],
+            [
+              7605.714,
+              4207.825541
+            ]
+          ]
+        }
+      ],
+      "area_px2": 24721.379495683206,
+      "floor_area_m2_candidate": 2.86405592371331,
+      "area_basis": "inside_face_floor_including_allocated_thresholds_excluding_walls_and_window_envelopes",
+      "numeric_area_confirmed": false,
+      "boundary_segments": [
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              391.0
+            ],
+            [
+              719.0,
+              391.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W23",
+              "overlap_span_px": [
+                706.5,
+                719.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              391.0
+            ],
+            [
+              719.0,
+              335.92012655803364
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W17",
+              "overlap_span_px": [
+                335.92012655803364,
+                341
+              ]
+            },
+            {
+              "source_kind": "wall",
+              "object_id": "W23",
+              "overlap_span_px": [
+                349,
+                391.0
+              ]
+            },
+            {
+              "source_kind": "analysis_closure",
+              "object_id": "CL-BATH-SLIT",
+              "overlap_span_px": [
+                341,
+                349
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              335.92012655803364
+            ],
+            [
+              802.0,
+              335.92012655803364
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-BATH-DRY",
+              "overlap_span_px": [
+                719.0,
+                802.0
+              ],
+              "review_id": "F2"
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              802.0,
+              335.92012655803364
+            ],
+            [
+              802.0,
+              348.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W05",
+              "overlap_span_px": [
+                335.92012655803364,
+                348.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              802.0,
+              348.0
+            ],
+            [
+              879.0,
+              348.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W05",
+              "overlap_span_px": [
+                802.0,
+                879.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              879.0,
+              348.0
+            ],
+            [
+              879.0,
+              490.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W20",
+              "overlap_span_px": [
+                349,
+                490.5
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-06",
+              "overlap_span_px": [
+                348.0,
+                349
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              879.0,
+              490.5
+            ],
+            [
+              719.0,
+              490.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-DRY-HALL",
+              "overlap_span_px": [
+                719.0,
+                879.0
+              ],
+              "review_id": "F2"
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              490.5
+            ],
+            [
+              719.0,
+              464.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W08-R",
+              "overlap_span_px": [
+                464.5,
+                490.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              464.5
+            ],
+            [
+              706.5,
+              464.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W08-R",
+              "overlap_span_px": [
+                706.5,
+                719.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              464.5
+            ],
+            [
+              706.5,
+              391.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-BEDROOM",
+              "overlap_span_px": [
+                391.0,
+                464.5
+              ],
+              "review_id": "F1"
+            }
+          ],
+          "status": "candidate_supported"
+        }
+      ],
+      "boundary_scope_confirmed": true,
+      "boundary_confirmation_version": 18
+    },
+    {
+      "id": "ROOM-04",
+      "name": "客厅",
+      "seed_px": [
+        500,
+        600
+      ],
+      "label_px": [
+        500,
+        600
+      ],
+      "color": "#fbbf24",
+      "review_ids": [
+        "F5"
+      ],
+      "status": "boundary_model_accepted_area_estimated",
+      "component_label": 14,
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              329.0,
+              491.0
+            ],
+            [
+              706.5,
+              491.0
+            ],
+            [
+              706.5,
+              637.0
+            ],
+            [
+              694.0,
+              637.0
+            ],
+            [
+              694.0,
+              775.0
+            ],
+            [
+              685.0,
+              775.0
+            ],
+            [
+              685.0,
+              774.0
+            ],
+            [
+              684.0,
+              774.0
+            ],
+            [
+              684.0,
+              773.0
+            ],
+            [
+              330.0,
+              773.0
+            ],
+            [
+              330.0,
+              775.0
+            ],
+            [
+              329.0,
+              775.0
+            ],
+            [
+              329.0,
+              714.0
+            ],
+            [
+              329.5,
+              714.0
+            ],
+            [
+              329.5,
+              581.0
+            ],
+            [
+              329.0,
+              581.0
+            ],
+            [
+              329.0,
+              491.0
+            ]
+          ],
+          "signed_area_px2": 104709.5,
+          "points_mm_candidate": [
+            [
+              3541.797461,
+              5283.995756
+            ],
+            [
+              7605.714,
+              5283.995756
+            ],
+            [
+              7605.714,
+              6855.20427
+            ],
+            [
+              7471.147227,
+              6855.20427
+            ],
+            [
+              7471.147227,
+              8340.319167
+            ],
+            [
+              7374.259151,
+              8340.319167
+            ],
+            [
+              7374.259151,
+              8329.557465
+            ],
+            [
+              7363.493809,
+              8329.557465
+            ],
+            [
+              7363.493809,
+              8318.795762
+            ],
+            [
+              3552.562803,
+              8318.795762
+            ],
+            [
+              3552.562803,
+              8340.319167
+            ],
+            [
+              3541.797461,
+              8340.319167
+            ],
+            [
+              3541.797461,
+              7683.855336
+            ],
+            [
+              3547.180132,
+              7683.855336
+            ],
+            [
+              3547.180132,
+              6252.54895
+            ],
+            [
+              3541.797461,
+              6252.54895
+            ],
+            [
+              3541.797461,
+              5283.995756
+            ]
+          ]
+        }
+      ],
+      "area_px2": 104709.5,
+      "floor_area_m2_candidate": 12.130951826390822,
+      "area_basis": "inside_face_floor_including_allocated_thresholds_excluding_walls_and_window_envelopes",
+      "numeric_area_confirmed": false,
+      "boundary_segments": [
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              329.0,
+              491.0
+            ],
+            [
+              706.5,
+              491.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W08-R",
+              "overlap_span_px": [
+                329.0,
+                706.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              491.0
+            ],
+            [
+              706.5,
+              637.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-LIVING-DINING",
+              "overlap_span_px": [
+                491.0,
+                637.0
+              ],
+              "review_id": "F5"
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              637.0
+            ],
+            [
+              694.0,
+              637.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W24",
+              "overlap_span_px": [
+                694.0,
+                706.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              694.0,
+              637.0
+            ],
+            [
+              694.0,
+              775.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W24",
+              "overlap_span_px": [
+                637.0,
+                773
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-27",
+              "overlap_span_px": [
+                773,
+                774
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              694.0,
+              775.0
+            ],
+            [
+              685.0,
+              775.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "repair",
+              "object_id": "R03",
+              "overlap_span_px": [
+                685.0,
+                694.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              685.0,
+              775.0
+            ],
+            [
+              685.0,
+              774.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-15",
+              "overlap_span_px": [
+                774.0,
+                775.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              685.0,
+              774.0
+            ],
+            [
+              684.0,
+              774.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-15",
+              "overlap_span_px": [
+                684.0,
+                685.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              684.0,
+              774.0
+            ],
+            [
+              684.0,
+              773.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W12",
+              "overlap_span_px": [
+                773.0,
+                774.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              684.0,
+              773.0
+            ],
+            [
+              330.0,
+              773.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W12",
+              "overlap_span_px": [
+                330.0,
+                684.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              330.0,
+              773.0
+            ],
+            [
+              330.0,
+              775.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W12",
+              "overlap_span_px": [
+                773.0,
+                775.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              330.0,
+              775.0
+            ],
+            [
+              329.0,
+              775.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-14",
+              "overlap_span_px": [
+                329.0,
+                330.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              329.0,
+              775.0
+            ],
+            [
+              329.0,
+              714.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W15",
+              "overlap_span_px": [
+                714.0,
+                774
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-19",
+              "overlap_span_px": [
+                774,
+                775.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              329.0,
+              714.0
+            ],
+            [
+              329.5,
+              714.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "window_envelope",
+              "object_id": "N05",
+              "overlap_span_px": [
+                329.0,
+                329.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              329.5,
+              714.0
+            ],
+            [
+              329.5,
+              581.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "window_envelope",
+              "object_id": "N05",
+              "overlap_span_px": [
+                581.0,
+                714.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              329.5,
+              581.0
+            ],
+            [
+              329.0,
+              581.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "window_envelope",
+              "object_id": "N05",
+              "overlap_span_px": [
+                329.0,
+                329.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              329.0,
+              581.0
+            ],
+            [
+              329.0,
+              491.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W14",
+              "overlap_span_px": [
+                492,
+                580
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-08",
+              "overlap_span_px": [
+                491.0,
+                492
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-18",
+              "overlap_span_px": [
+                580,
+                581.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        }
+      ],
+      "boundary_scope_confirmed": true,
+      "boundary_confirmation_version": 18
+    },
+    {
+      "id": "ROOM-05",
+      "name": "餐厅/玄关",
+      "seed_px": [
+        950,
+        600
+      ],
+      "label_px": [
+        945,
+        600
+      ],
+      "color": "#fb923c",
+      "review_ids": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "status": "boundary_model_accepted_area_estimated",
+      "component_label": 13,
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              706.5,
+              491.0
+            ],
+            [
+              719.0,
+              491.0
+            ],
+            [
+              719.0,
+              490.5
+            ],
+            [
+              1201.0,
+              490.5
+            ],
+            [
+              1201.0,
+              658.0
+            ],
+            [
+              1028.0,
+              658.0
+            ],
+            [
+              1028.0,
+              684.5
+            ],
+            [
+              1054.0,
+              684.5
+            ],
+            [
+              1054.0,
+              693.0
+            ],
+            [
+              1053.0,
+              693.0
+            ],
+            [
+              1053.0,
+              686.0
+            ],
+            [
+              1029.0,
+              686.0
+            ],
+            [
+              1029.0,
+              693.0
+            ],
+            [
+              1028.0,
+              693.0
+            ],
+            [
+              1028.0,
+              773.0
+            ],
+            [
+              719.0,
+              773.0
+            ],
+            [
+              719.0,
+              637.0
+            ],
+            [
+              706.5,
+              637.0
+            ],
+            [
+              706.5,
+              491.0
+            ]
+          ],
+          "signed_area_px2": 118148.0,
+          "points_mm_candidate": [
+            [
+              7605.714,
+              5283.995756
+            ],
+            [
+              7740.280773,
+              5283.995756
+            ],
+            [
+              7740.280773,
+              5278.614905
+            ],
+            [
+              12929.175533,
+              5278.614905
+            ],
+            [
+              12929.175533,
+              7081.200015
+            ],
+            [
+              11066.771397,
+              7081.200015
+            ],
+            [
+              11066.771397,
+              7366.385122
+            ],
+            [
+              11346.670285,
+              7366.385122
+            ],
+            [
+              11346.670285,
+              7457.85959
+            ],
+            [
+              11335.904943,
+              7457.85959
+            ],
+            [
+              11335.904943,
+              7382.527675
+            ],
+            [
+              11077.536739,
+              7382.527675
+            ],
+            [
+              11077.536739,
+              7457.85959
+            ],
+            [
+              11066.771397,
+              7457.85959
+            ],
+            [
+              11066.771397,
+              8318.795762
+            ],
+            [
+              7740.280773,
+              8318.795762
+            ],
+            [
+              7740.280773,
+              6855.20427
+            ],
+            [
+              7605.714,
+              6855.20427
+            ],
+            [
+              7605.714,
+              5283.995756
+            ]
+          ]
+        }
+      ],
+      "area_px2": 118148.0,
+      "floor_area_m2_candidate": 13.687847772975928,
+      "area_basis": "inside_face_floor_including_allocated_thresholds_excluding_walls_and_window_envelopes",
+      "numeric_area_confirmed": false,
+      "boundary_segments": [
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              491.0
+            ],
+            [
+              719.0,
+              491.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W08-R",
+              "overlap_span_px": [
+                706.5,
+                719.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              491.0
+            ],
+            [
+              719.0,
+              490.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W08-R",
+              "overlap_span_px": [
+                490.5,
+                491.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              490.5
+            ],
+            [
+              1201.0,
+              490.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W06",
+              "overlap_span_px": [
+                1078,
+                1196
+              ]
+            },
+            {
+              "source_kind": "wall",
+              "object_id": "W09",
+              "overlap_span_px": [
+                906,
+                941
+              ]
+            },
+            {
+              "source_kind": "wall",
+              "object_id": "W20",
+              "overlap_span_px": [
+                879.0,
+                905.5
+              ]
+            },
+            {
+              "source_kind": "window_envelope",
+              "object_id": "N02",
+              "overlap_span_px": [
+                943,
+                1078
+              ]
+            },
+            {
+              "source_kind": "analysis_closure",
+              "object_id": "CL-KITCHEN-JAMB",
+              "overlap_span_px": [
+                1196,
+                1201.0
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-10",
+              "overlap_span_px": [
+                905.5,
+                906
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-11",
+              "overlap_span_px": [
+                941,
+                943
+              ]
+            },
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-DRY-HALL",
+              "overlap_span_px": [
+                719.0,
+                905.5
+              ],
+              "review_id": "F2"
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1201.0,
+              490.5
+            ],
+            [
+              1201.0,
+              658.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-KITCHEN",
+              "overlap_span_px": [
+                490.5,
+                658.0
+              ],
+              "review_id": "F3"
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1201.0,
+              658.0
+            ],
+            [
+              1028.0,
+              658.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W11-L",
+              "overlap_span_px": [
+                1135,
+                1188.213929427274
+              ]
+            },
+            {
+              "source_kind": "wall",
+              "object_id": "W11-R",
+              "overlap_span_px": [
+                1188.213929427274,
+                1201.0
+              ]
+            },
+            {
+              "source_kind": "analysis_closure",
+              "object_id": "CL-ENTRY",
+              "overlap_span_px": [
+                1028.0,
+                1135
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1028.0,
+              658.0
+            ],
+            [
+              1028.0,
+              684.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_closure",
+              "object_id": "CL-ENTRY",
+              "overlap_span_px": [
+                658.0,
+                684.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1028.0,
+              684.5
+            ],
+            [
+              1054.0,
+              684.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_closure",
+              "object_id": "CL-ENTRY",
+              "overlap_span_px": [
+                1028.0,
+                1054.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1054.0,
+              684.5
+            ],
+            [
+              1054.0,
+              693.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "candidate_outer_envelope",
+              "object_id": "OUTER",
+              "overlap_span_px": [
+                684.5,
+                693.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1054.0,
+              693.0
+            ],
+            [
+              1053.0,
+              693.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W21",
+              "overlap_span_px": [
+                1053.0,
+                1054.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1053.0,
+              693.0
+            ],
+            [
+              1053.0,
+              686.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "repair",
+              "object_id": "R04",
+              "overlap_span_px": [
+                686.0,
+                692
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-24",
+              "overlap_span_px": [
+                692,
+                693.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1053.0,
+              686.0
+            ],
+            [
+              1029.0,
+              686.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "repair",
+              "object_id": "R04",
+              "overlap_span_px": [
+                1029.0,
+                1053.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1029.0,
+              686.0
+            ],
+            [
+              1029.0,
+              693.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "repair",
+              "object_id": "R04",
+              "overlap_span_px": [
+                686.0,
+                692
+              ]
+            },
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-24",
+              "overlap_span_px": [
+                692,
+                693.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1029.0,
+              693.0
+            ],
+            [
+              1028.0,
+              693.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W21",
+              "overlap_span_px": [
+                1028.0,
+                1029.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1028.0,
+              693.0
+            ],
+            [
+              1028.0,
+              773.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W21",
+              "overlap_span_px": [
+                693.0,
+                773.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1028.0,
+              773.0
+            ],
+            [
+              719.0,
+              773.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W13",
+              "overlap_span_px": [
+                719.0,
+                1028.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              773.0
+            ],
+            [
+              719.0,
+              637.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W24",
+              "overlap_span_px": [
+                637.0,
+                773.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              719.0,
+              637.0
+            ],
+            [
+              706.5,
+              637.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W24",
+              "overlap_span_px": [
+                706.5,
+                719.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              706.5,
+              637.0
+            ],
+            [
+              706.5,
+              491.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-LIVING-DINING",
+              "overlap_span_px": [
+                491.0,
+                637.0
+              ],
+              "review_id": "F5"
+            }
+          ],
+          "status": "candidate_supported"
+        }
+      ],
+      "boundary_scope_confirmed": true,
+      "boundary_confirmation_version": 18
+    },
+    {
+      "id": "ROOM-06",
+      "name": "厨房",
+      "seed_px": [
+        1300,
+        550
+      ],
+      "label_px": [
+        1300,
+        565
+      ],
+      "color": "#f472b6",
+      "review_ids": [
+        "F3"
+      ],
+      "status": "boundary_model_accepted_area_estimated",
+      "component_label": 12,
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              1201.0,
+              490.5
+            ],
+            [
+              1386.0,
+              490.5
+            ],
+            [
+              1386.0,
+              490.0
+            ],
+            [
+              1387.0,
+              490.0
+            ],
+            [
+              1387.0,
+              491.0
+            ],
+            [
+              1385.0,
+              491.0
+            ],
+            [
+              1385.0,
+              658.0
+            ],
+            [
+              1201.0,
+              658.0
+            ],
+            [
+              1201.0,
+              490.5
+            ]
+          ],
+          "signed_area_px2": 30821.5,
+          "points_mm_candidate": [
+            [
+              12929.175533,
+              5278.614905
+            ],
+            [
+              14920.763771,
+              5278.614905
+            ],
+            [
+              14920.763771,
+              5273.234054
+            ],
+            [
+              14931.529113,
+              5273.234054
+            ],
+            [
+              14931.529113,
+              5283.995756
+            ],
+            [
+              14909.998429,
+              5283.995756
+            ],
+            [
+              14909.998429,
+              7081.200015
+            ],
+            [
+              12929.175533,
+              7081.200015
+            ],
+            [
+              12929.175533,
+              5278.614905
+            ]
+          ]
+        }
+      ],
+      "area_px2": 30821.5,
+      "floor_area_m2_candidate": 3.570775638476974,
+      "area_basis": "inside_face_floor_including_allocated_thresholds_excluding_walls_and_window_envelopes",
+      "numeric_area_confirmed": false,
+      "boundary_segments": [
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1201.0,
+              490.5
+            ],
+            [
+              1386.0,
+              490.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W10",
+              "overlap_span_px": [
+                1286,
+                1386.0
+              ]
+            },
+            {
+              "source_kind": "window_envelope",
+              "object_id": "N03",
+              "overlap_span_px": [
+                1208,
+                1286
+              ]
+            },
+            {
+              "source_kind": "analysis_closure",
+              "object_id": "CL-KITCHEN-JAMB",
+              "overlap_span_px": [
+                1201.0,
+                1208
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1386.0,
+              490.5
+            ],
+            [
+              1386.0,
+              490.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W10",
+              "overlap_span_px": [
+                490.0,
+                490.5
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1386.0,
+              490.0
+            ],
+            [
+              1387.0,
+              490.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-12",
+              "overlap_span_px": [
+                1386.0,
+                1387.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1387.0,
+              490.0
+            ],
+            [
+              1387.0,
+              491.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "analysis_microgap",
+              "object_id": "GAP-26",
+              "overlap_span_px": [
+                490.0,
+                491.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1387.0,
+              491.0
+            ],
+            [
+              1385.0,
+              491.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W22",
+              "overlap_span_px": [
+                1385.0,
+                1387.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1385.0,
+              491.0
+            ],
+            [
+              1385.0,
+              658.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W22",
+              "overlap_span_px": [
+                491.0,
+                658.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1385.0,
+              658.0
+            ],
+            [
+              1201.0,
+              658.0
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "wall",
+              "object_id": "W11-R",
+              "overlap_span_px": [
+                1201.0,
+                1385.0
+              ]
+            }
+          ],
+          "status": "candidate_supported"
+        },
+        {
+          "ring_index": 0,
+          "endpoints_px": [
+            [
+              1201.0,
+              658.0
+            ],
+            [
+              1201.0,
+              490.5
+            ]
+          ],
+          "support_refs": [
+            {
+              "source_kind": "virtual_partition",
+              "object_id": "VB-KITCHEN",
+              "overlap_span_px": [
+                490.5,
+                658.0
+              ],
+              "review_id": "F3"
+            }
+          ],
+          "status": "candidate_supported"
+        }
+      ],
+      "boundary_scope_confirmed": true,
+      "boundary_confirmation_version": 18
+    }
+  ],
+  "unassigned_fragments": [
+    {
+      "component_label": 1,
+      "area_px2": 39.0,
+      "floor_area_m2_candidate": 0.004518282689051538,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              363.0,
+              155.5
+            ],
+            [
+              389.0,
+              155.5
+            ],
+            [
+              389.0,
+              157.0
+            ],
+            [
+              363.0,
+              157.0
+            ],
+            [
+              363.0,
+              155.5
+            ]
+          ],
+          "signed_area_px2": 39.0
+        }
+      ],
+      "review_index": 1
+    },
+    {
+      "component_label": 2,
+      "area_px2": 39.0,
+      "floor_area_m2_candidate": 0.004518282689051538,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              694.0,
+              155.5
+            ],
+            [
+              720.0,
+              155.5
+            ],
+            [
+              720.0,
+              157.0
+            ],
+            [
+              694.0,
+              157.0
+            ],
+            [
+              694.0,
+              155.5
+            ]
+          ],
+          "signed_area_px2": 39.0
+        }
+      ],
+      "review_index": 2
+    },
+    {
+      "component_label": 3,
+      "area_px2": 77.25,
+      "floor_area_m2_candidate": 0.008949675326390547,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              880.0,
+              155.5
+            ],
+            [
+              905.5,
+              155.5
+            ],
+            [
+              905.5,
+              183.0
+            ],
+            [
+              904.0,
+              183.0
+            ],
+            [
+              904.0,
+              157.0
+            ],
+            [
+              880.0,
+              157.0
+            ],
+            [
+              880.0,
+              155.5
+            ]
+          ],
+          "signed_area_px2": 77.25
+        }
+      ],
+      "review_index": 3
+    },
+    {
+      "component_label": 4,
+      "area_px2": 2.0,
+      "floor_area_m2_candidate": 0.00023170680456674556,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              718.0,
+              180.0
+            ],
+            [
+              719.0,
+              180.0
+            ],
+            [
+              719.0,
+              182.0
+            ],
+            [
+              718.0,
+              182.0
+            ],
+            [
+              718.0,
+              180.0
+            ]
+          ],
+          "signed_area_px2": 2.0
+        }
+      ],
+      "review_index": 4
+    },
+    {
+      "component_label": 5,
+      "area_px2": 2.0,
+      "floor_area_m2_candidate": 0.00023170680456674556,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              386.0,
+              181.0
+            ],
+            [
+              388.0,
+              181.0
+            ],
+            [
+              388.0,
+              182.0
+            ],
+            [
+              386.0,
+              182.0
+            ],
+            [
+              386.0,
+              181.0
+            ]
+          ],
+          "signed_area_px2": 2.0
+        }
+      ],
+      "review_index": 5
+    },
+    {
+      "component_label": 9,
+      "area_px2": 89.0,
+      "floor_area_m2_candidate": 0.010310952803220178,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              1386.0,
+              464.5
+            ],
+            [
+              1412.0,
+              464.5
+            ],
+            [
+              1412.0,
+              491.0
+            ],
+            [
+              1410.0,
+              491.0
+            ],
+            [
+              1410.0,
+              466.0
+            ],
+            [
+              1386.0,
+              466.0
+            ],
+            [
+              1386.0,
+              464.5
+            ]
+          ],
+          "signed_area_px2": 89.0
+        }
+      ],
+      "review_index": 6
+    },
+    {
+      "component_label": 10,
+      "area_px2": 61.0,
+      "floor_area_m2_candidate": 0.00706705753928574,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              225.0,
+              466.0
+            ],
+            [
+              226.0,
+              466.0
+            ],
+            [
+              226.0,
+              489.0
+            ],
+            [
+              244.0,
+              489.0
+            ],
+            [
+              244.0,
+              491.0
+            ],
+            [
+              225.0,
+              491.0
+            ],
+            [
+              225.0,
+              466.0
+            ]
+          ],
+          "signed_area_px2": 61.0
+        }
+      ],
+      "review_index": 7
+    },
+    {
+      "component_label": 11,
+      "area_px2": 1.0,
+      "floor_area_m2_candidate": 0.00011585340228337278,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              243.0,
+              466.0
+            ],
+            [
+              244.0,
+              466.0
+            ],
+            [
+              244.0,
+              467.0
+            ],
+            [
+              243.0,
+              467.0
+            ],
+            [
+              243.0,
+              466.0
+            ]
+          ],
+          "signed_area_px2": 1.0
+        }
+      ],
+      "review_index": 8
+    },
+    {
+      "component_label": 15,
+      "area_px2": 1.0,
+      "floor_area_m2_candidate": 0.00011585340228337278,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              1387.0,
+              659.0
+            ],
+            [
+              1388.0,
+              659.0
+            ],
+            [
+              1388.0,
+              660.0
+            ],
+            [
+              1387.0,
+              660.0
+            ],
+            [
+              1387.0,
+              659.0
+            ]
+          ],
+          "signed_area_px2": 1.0
+        }
+      ],
+      "review_index": 9
+    },
+    {
+      "component_label": 16,
+      "area_px2": 85.5,
+      "floor_area_m2_candidate": 0.009905465895228373,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              1387.0,
+              683.0
+            ],
+            [
+              1410.0,
+              683.0
+            ],
+            [
+              1410.0,
+              659.0
+            ],
+            [
+              1412.0,
+              659.0
+            ],
+            [
+              1412.0,
+              684.5
+            ],
+            [
+              1387.0,
+              684.5
+            ],
+            [
+              1387.0,
+              683.0
+            ]
+          ],
+          "signed_area_px2": 85.5
+        }
+      ],
+      "review_index": 10
+    },
+    {
+      "component_label": 17,
+      "area_px2": 1.0,
+      "floor_area_m2_candidate": 0.00011585340228337278,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              718.0,
+              773.0
+            ],
+            [
+              719.0,
+              773.0
+            ],
+            [
+              719.0,
+              774.0
+            ],
+            [
+              718.0,
+              774.0
+            ],
+            [
+              718.0,
+              773.0
+            ]
+          ],
+          "signed_area_px2": 1.0
+        }
+      ],
+      "review_index": 11
+    },
+    {
+      "component_label": 18,
+      "area_px2": 1.0,
+      "floor_area_m2_candidate": 0.00011585340228337278,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              1028.0,
+              773.0
+            ],
+            [
+              1029.0,
+              773.0
+            ],
+            [
+              1029.0,
+              774.0
+            ],
+            [
+              1028.0,
+              774.0
+            ],
+            [
+              1028.0,
+              773.0
+            ]
+          ],
+          "signed_area_px2": 1.0
+        }
+      ],
+      "review_index": 12
+    },
+    {
+      "component_label": 19,
+      "area_px2": 64.0,
+      "floor_area_m2_candidate": 0.007414617746135858,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              1028.0,
+              798.0
+            ],
+            [
+              1053.0,
+              798.0
+            ],
+            [
+              1053.0,
+              773.0
+            ],
+            [
+              1054.0,
+              773.0
+            ],
+            [
+              1054.0,
+              799.5
+            ],
+            [
+              1028.0,
+              799.5
+            ],
+            [
+              1028.0,
+              798.0
+            ]
+          ],
+          "signed_area_px2": 64.0
+        }
+      ],
+      "review_index": 13
+    },
+    {
+      "component_label": 20,
+      "area_px2": 64.5,
+      "floor_area_m2_candidate": 0.007472544447277544,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              303.0,
+              774.0
+            ],
+            [
+              304.0,
+              774.0
+            ],
+            [
+              304.0,
+              798.0
+            ],
+            [
+              330.0,
+              798.0
+            ],
+            [
+              330.0,
+              799.5
+            ],
+            [
+              303.0,
+              799.5
+            ],
+            [
+              303.0,
+              774.0
+            ]
+          ],
+          "signed_area_px2": 64.5
+        }
+      ],
+      "review_index": 14
+    },
+    {
+      "component_label": 21,
+      "area_px2": 52.5,
+      "floor_area_m2_candidate": 0.006082303619877071,
+      "status": "unassigned_floor_fragment",
+      "rings": [
+        {
+          "role": "exterior",
+          "points_px": [
+            [
+              684.0,
+              798.0
+            ],
+            [
+              719.0,
+              798.0
+            ],
+            [
+              719.0,
+              799.5
+            ],
+            [
+              684.0,
+              799.5
+            ],
+            [
+              684.0,
+              798.0
+            ]
+          ],
+          "signed_area_px2": 52.5
+        }
+      ],
+      "review_index": 15
+    }
+  ],
+  "area_ledger": {
+    "active_wall_and_repair_footprint_m2": 10.759583547768566,
+    "window_envelope_nonfloor_m2": 2.038469576526515,
+    "explicit_closure_exclusion_m2": 0.36742906534171677,
+    "microgap_exclusion_m2": 0.07953336066753541,
+    "envelope_area_m2_candidate": 62.872077398255584,
+    "assigned_floor_area_m2_candidate": 49.559895837977464,
+    "unassigned_floor_area_m2_candidate": 0.06716600997378537
+  },
+  "threshold_policy": "zero_area_virtual_lines_partition_floor; no door boxes subtracted; hypothetical midpoint split pending confirmation",
+  "material_rule": "active walls and remaining repair polygons counted once; parent groups ignored; furniture ignored; window envelopes excluded as aperture boundary assumptions, not converted to walls",
+  "limitations": [
+    "F1-F5 floor boundary choices accepted; pixel coordinates, scales and numeric areas remain estimated, not surveyed.",
+    "Closures remain floor-analysis exclusions, not active walls or confirmed door openings.",
+    "15 small fragments remain unassigned; no automatic additional confirmation of microgap geometry.",
+    "Fixtures and cabinets remain floor. Areas are not legal building areas or purchase quantities.",
+    "Alternative scenarios remain historical sensitivity examples, not statistical confidence intervals."
+  ],
+  "boundary_sensitivity_scenarios": [
+    {
+      "review_id": "F1",
+      "alternative": "门槛全部归干区/过道，卧室量到x694内面",
+      "room_area_changes_m2": {
+        "ROOM-01": -0.10644031334784998,
+        "ROOM-02": 0.0,
+        "ROOM-03": 0.10644031334784865,
+        "ROOM-04": 0.0,
+        "ROOM-05": 0.0,
+        "ROOM-06": 0.0
+      },
+      "total_area_change_m2": 0.0
+    },
+    {
+      "review_id": "F2",
+      "alternative": "卫生间到W05下边，左侧开口带归卫生间",
+      "room_area_changes_m2": {
+        "ROOM-01": 0.0,
+        "ROOM-02": 0.11615803830456128,
+        "ROOM-03": -0.11615803830456173,
+        "ROOM-04": 0.0,
+        "ROOM-05": 0.0,
+        "ROOM-06": 0.0
+      },
+      "total_area_change_m2": 0.0
+    },
+    {
+      "review_id": "F3",
+      "alternative": "厨房量至门框内侧x1208，门槛全归餐厅/玄关",
+      "room_area_changes_m2": {
+        "ROOM-01": 0.0,
+        "ROOM-02": 0.0,
+        "ROOM-03": 0.0,
+        "ROOM-04": 0.0,
+        "ROOM-05": 0.135838114177254,
+        "ROOM-06": -0.13583811417725444
+      },
+      "total_area_change_m2": 0.0
+    },
+    {
+      "review_id": "F4",
+      "alternative": "不推定该缺失带，保留到当前候选外包下缘y684.5（仅敏感性对照）",
+      "room_area_changes_m2": {
+        "ROOM-01": 0.0,
+        "ROOM-02": 0.0,
+        "ROOM-03": 0.0,
+        "ROOM-04": 0.0,
+        "ROOM-05": 0.3285023221745025,
+        "ROOM-06": 0.0
+      },
+      "total_area_change_m2": 0.3285023221745007
+    },
+    {
+      "review_id": "F5",
+      "alternative": "只报告客餐厅/玄关合计，取消功能分界",
+      "merged_area_m2_candidate": 25.81879959936675,
+      "total_area_change_m2": 0
+    }
+  ],
+  "input_provenance": {
+    "source_sha256": "4370f5c42dcf169f844376125dd4d6543fde78d6e5c33e8a819284e92d3b6203",
+    "hypotheses_file": "references/rooms/v17-room-hypotheses.json",
+    "hypotheses_sha256": "201b81017981abb916b80c690f27bcadee4bfac04cff446cc129130a7635ebc3"
+  },
+  "boundary_confirmation_version": 18,
+  "confirmation": {
+    "source": "user_conversation",
+    "raw_reply": "全案建议",
+    "interpreted_as": "F1-F5全部按建议",
+    "accepted_review_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "scope": "floor partition semantics and current analysis closure choices only",
+    "numeric_area_confirmed": false,
+    "exact_pixel_coordinates_confirmed": false,
+    "active_wall_geometry_changed": false,
+    "D02_handling": "retain W17 and do not cut an opening from symbol; actual door existence and opening dimensions are not independently confirmed",
+    "source_recognition_sha256": "1383b3747e3a87d6c1b1862f863b6686c9505b668885d6b5716e095c7193390a"
+  },
+  "reporting_groups": [
+    {
+      "id": "GROUP-LIVING-DINING",
+      "name": "客餐厅/玄关合计",
+      "room_ids": [
+        "ROOM-04",
+        "ROOM-05"
+      ],
+      "floor_area_m2_candidate": 25.81879959936675,
+      "counts_as_additional_area": false,
+      "status": "accepted_report_aggregate_alongside_separate_functional_zones"
+    }
+  ]
+}

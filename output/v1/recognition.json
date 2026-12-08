@@ -1,0 +1,1288 @@
+{
+  "image": "/Users/yy/Code/try3d/20261207-101707.jpg",
+  "image_size": [
+    1574,
+    939
+  ],
+  "building_roi": [
+    224,
+    155,
+    1412,
+    800
+  ],
+  "walls": [
+    {
+      "box": [
+        225,
+        155.5,
+        363,
+        182.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W01"
+    },
+    {
+      "box": [
+        389,
+        155.5,
+        694,
+        182.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W02"
+    },
+    {
+      "box": [
+        720,
+        155.5,
+        760,
+        182.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W03"
+    },
+    {
+      "box": [
+        811,
+        155.5,
+        880,
+        182.0
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W04"
+    },
+    {
+      "box": [
+        825,
+        339.0,
+        880,
+        348.0
+      ],
+      "axis": "h",
+      "thickness_px": 9.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W05"
+    },
+    {
+      "box": [
+        1078,
+        464.0,
+        1196,
+        490.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W06"
+    },
+    {
+      "box": [
+        244,
+        464.5,
+        295,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 25.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W07"
+    },
+    {
+      "box": [
+        353,
+        464.5,
+        627,
+        491.0
+      ],
+      "axis": "h",
+      "thickness_px": 25.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W08"
+    },
+    {
+      "box": [
+        906,
+        464.5,
+        941,
+        490.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W09"
+    },
+    {
+      "box": [
+        1286,
+        464.5,
+        1386,
+        490.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W10"
+    },
+    {
+      "box": [
+        1210,
+        658.0,
+        1387,
+        684.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W11"
+    },
+    {
+      "box": [
+        330,
+        773.0,
+        684,
+        799.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W12"
+    },
+    {
+      "box": [
+        754,
+        773.0,
+        1028,
+        799.5
+      ],
+      "axis": "h",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W13"
+    },
+    {
+      "box": [
+        303.0,
+        492,
+        329.0,
+        522
+      ],
+      "axis": "v",
+      "thickness_px": 26.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W14"
+    },
+    {
+      "box": [
+        303.0,
+        714,
+        329.0,
+        774
+      ],
+      "axis": "v",
+      "thickness_px": 26.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W15"
+    },
+    {
+      "box": [
+        361.0,
+        183,
+        388.0,
+        238
+      ],
+      "axis": "v",
+      "thickness_px": 27.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W16"
+    },
+    {
+      "box": [
+        694.0,
+        184,
+        719.0,
+        283
+      ],
+      "axis": "v",
+      "thickness_px": 25.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W17"
+    },
+    {
+      "box": [
+        849.0,
+        183,
+        879.0,
+        267
+      ],
+      "axis": "v",
+      "thickness_px": 30.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W18"
+    },
+    {
+      "box": [
+        879.0,
+        183,
+        905.5,
+        287
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W19"
+    },
+    {
+      "box": [
+        879.0,
+        349,
+        905.5,
+        436
+      ],
+      "axis": "v",
+      "thickness_px": 26.5,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W20"
+    },
+    {
+      "box": [
+        1028.0,
+        693,
+        1054.0,
+        773
+      ],
+      "axis": "v",
+      "thickness_px": 26.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W21"
+    },
+    {
+      "box": [
+        1385.0,
+        491,
+        1412.0,
+        659
+      ],
+      "axis": "v",
+      "thickness_px": 27.0,
+      "status": "candidate",
+      "method": "parallel_white_edges",
+      "id": "W22"
+    }
+  ],
+  "doors": [
+    {
+      "id": "D01",
+      "box": [
+        627,
+        454.75,
+        708,
+        464.75
+      ],
+      "axis": "h",
+      "status": "candidate",
+      "method": "bright_yellow_elongated_symbol"
+    },
+    {
+      "id": "D02",
+      "box": [
+        720.0,
+        283,
+        730.0,
+        349
+      ],
+      "axis": "v",
+      "status": "candidate",
+      "method": "bright_yellow_elongated_symbol"
+    },
+    {
+      "id": "D03",
+      "box": [
+        1194.0,
+        486,
+        1208.0,
+        619
+      ],
+      "axis": "v",
+      "status": "candidate",
+      "method": "bright_yellow_elongated_symbol"
+    }
+  ],
+  "windows": [
+    {
+      "id": "N01",
+      "box": [
+        760,
+        155.0,
+        811,
+        181.0
+      ],
+      "axis": "h",
+      "status": "candidate",
+      "method": "cyan_parallel_bundle"
+    },
+    {
+      "id": "N02",
+      "box": [
+        943,
+        464.5,
+        1078,
+        490.5
+      ],
+      "axis": "h",
+      "status": "candidate",
+      "method": "cyan_parallel_bundle"
+    },
+    {
+      "id": "N03",
+      "box": [
+        1208,
+        464.5,
+        1286,
+        490.5
+      ],
+      "axis": "h",
+      "status": "candidate",
+      "method": "cyan_parallel_bundle"
+    },
+    {
+      "id": "N04",
+      "box": [
+        224.5,
+        182,
+        250.5,
+        466
+      ],
+      "axis": "v",
+      "status": "candidate",
+      "method": "cyan_parallel_bundle"
+    },
+    {
+      "id": "N05",
+      "box": [
+        302.5,
+        581,
+        329.5,
+        714
+      ],
+      "axis": "v",
+      "status": "candidate",
+      "method": "cyan_parallel_bundle"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "S01",
+      "box": [
+        52.61918368105114,
+        452.3649636125415,
+        82.36046725296049,
+        504.9124081725282
+      ],
+      "raw_text": "6930",
+      "value_mm_candidate": 6930,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S02",
+      "box": [
+        100.66278851808319,
+        299.291969688749,
+        128.11628104599953,
+        347.27007357378136
+      ],
+      "raw_text": "3050",
+      "value_mm_candidate": 3050,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S03",
+      "box": [
+        100.66278701620324,
+        456.93430646935053,
+        128.11628252245958,
+        555.1751815993356
+      ],
+      "raw_text": "970 280",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "970",
+        "280"
+      ]
+    },
+    {
+      "id": "S04",
+      "box": [
+        100.6627881486556,
+        726.5255465705542,
+        132.69186276455795,
+        804.204379730574
+      ],
+      "raw_text": "280 610",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "280",
+        "610"
+      ]
+    },
+    {
+      "id": "S05",
+      "box": [
+        102.95057937620697,
+        625.9999997896157,
+        128.11628086013027,
+        671.693430359614
+      ],
+      "raw_text": "1460",
+      "value_mm_candidate": 1460,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S06",
+      "box": [
+        217.34011607517687,
+        20.562044073007616,
+        258.5203489103713,
+        54.83211700050643
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S07",
+      "box": [
+        219.6279072891792,
+        66.25547495773988,
+        258.5203490803806,
+        91.38686058021631
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S08",
+      "box": [
+        281.39825636071936,
+        20.562044529272708,
+        327.15406830555975,
+        45.69343015174914
+      ],
+      "raw_text": "1200",
+      "value_mm_candidate": 1200,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S09",
+      "box": [
+        281.3982566222402,
+        66.2554744550405,
+        329.4418596110737,
+        93.67153339255081
+      ],
+      "raw_text": "1200",
+      "value_mm_candidate": 1200,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S10",
+      "box": [
+        356.89534908791035,
+        20.562044300805624,
+        395.7877908791117,
+        45.693429923281954
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S11",
+      "box": [
+        354.60755790949577,
+        66.2554744550405,
+        395.78779074469026,
+        93.67153339255081
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "289"
+      ]
+    },
+    {
+      "id": "S12",
+      "box": [
+        507.88953576316146,
+        18.277371952674013,
+        571.9476730816061,
+        52.54744488017272
+      ],
+      "raw_text": "3300",
+      "value_mm_candidate": 3300,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S13",
+      "box": [
+        514.7529058310083,
+        66.25547517192784,
+        565.0843028421748,
+        91.38686079440429
+      ],
+      "raw_text": "3300",
+      "value_mm_candidate": 3300,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S14",
+      "box": [
+        686.3372092225679,
+        20.562045039169078,
+        725.2296510137693,
+        52.54744465163381
+      ],
+      "raw_text": "230",
+      "value_mm_candidate": 230,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "280"
+      ]
+    },
+    {
+      "id": "S15",
+      "box": [
+        686.259808267683,
+        68.16814134761736,
+        816.8186791281913,
+        96.32820833750662
+      ],
+      "raw_text": "780430 540",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "280430, 540"
+      ]
+    },
+    {
+      "id": "S16",
+      "box": [
+        905.9651169043333,
+        20.562044418637562,
+        954.0087198931667,
+        50.262773693625135
+      ],
+      "raw_text": "4550",
+      "value_mm_candidate": 4550,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S17",
+      "box": [
+        823.4638401722752,
+        65.64879298743479,
+        949.5739526198624,
+        96.56288406912546
+      ],
+      "raw_text": "750 R82410.",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "750 280410"
+      ]
+    },
+    {
+      "id": "S18",
+      "box": [
+        988.3255813644822,
+        70.82481788714797,
+        1029.5058141996767,
+        89.10218951963601
+      ],
+      "raw_text": "1440",
+      "value_mm_candidate": 1440,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S19",
+      "box": [
+        1134.7441858714292,
+        20.562043295478396,
+        1173.6366276626306,
+        47.978102232988704
+      ],
+      "raw_text": "250",
+      "value_mm_candidate": 250,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S20",
+      "box": [
+        1091.2027150668448,
+        65.95929257958248,
+        1210.3147291712946,
+        96.25238592082957
+      ],
+      "raw_text": "700 250460",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S21",
+      "box": [
+        1251.4215106137192,
+        20.56204379810615,
+        1301.7529076248857,
+        47.97810273561646
+      ],
+      "raw_text": "2380",
+      "value_mm_candidate": 2380,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S22",
+      "box": [
+        1223.9680247764659,
+        66.2554744550405,
+        1267.4360456773134,
+        93.67153339255081
+      ],
+      "raw_text": "820",
+      "value_mm_candidate": 820,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S23",
+      "box": [
+        1315.4796513184076,
+        66.25547495773988,
+        1356.659884153602,
+        91.38686058021631
+      ],
+      "raw_text": "1100",
+      "value_mm_candidate": 1100,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S24",
+      "box": [
+        1377.2500011416505,
+        20.562044073007616,
+        1425.293604130484,
+        54.83211700050643
+      ],
+      "raw_text": "280.",
+      "value_mm_candidate": 280,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "289"
+      ]
+    },
+    {
+      "id": "S25",
+      "box": [
+        1372.674419608975,
+        66.25547507557192,
+        1418.4302315538157,
+        95.95620435055949
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S26",
+      "box": [
+        148.7063926484971,
+        148.50364705874202,
+        183.02325830839246,
+        196.48175392133095
+      ],
+      "raw_text": "2B0",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "280",
+        "280"
+      ]
+    },
+    {
+      "id": "S27",
+      "box": [
+        143.1101041313219,
+        296.26047238562586,
+        182.98806076769014,
+        362.4279045285352
+      ],
+      "raw_text": "3050",
+      "value_mm_candidate": 3050,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S28",
+      "box": [
+        1434.4447658246568,
+        292.43795688395704,
+        1457.322676264587,
+        333.56204380144425
+      ],
+      "raw_text": "1130",
+      "value_mm_candidate": 1130,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S29",
+      "box": [
+        146.41860266061832,
+        500.34306446467946,
+        171.58430414454162,
+        555.1751823397002
+      ],
+      "raw_text": "970",
+      "value_mm_candidate": 970,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "970 280."
+      ]
+    },
+    {
+      "id": "S30",
+      "box": [
+        148.70639273714895,
+        445.5109471136862,
+        183.02325839704434,
+        502.6277383037408
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S31",
+      "box": [
+        148.70639260846073,
+        726.5255465999779,
+        183.02325826835613,
+        804.2043797599978
+      ],
+      "raw_text": "280 610",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "280",
+        "610"
+      ]
+    },
+    {
+      "id": "S32",
+      "box": [
+        146.418602110968,
+        621.4306568441551,
+        180.73546777086338,
+        673.9781014041419
+      ],
+      "raw_text": "1460",
+      "value_mm_candidate": 1460,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S33",
+      "box": [
+        485.01162671630215,
+        827.0510950101594,
+        535.3430237274687,
+        849.8978102951586
+      ],
+      "raw_text": "3930",
+      "value_mm_candidate": 3930,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S34",
+      "box": [
+        485.01162859772404,
+        870.4598534687632,
+        537.6308136745436,
+        897.8759124062734
+      ],
+      "raw_text": "3430",
+      "value_mm_candidate": 3430,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S35",
+      "box": [
+        688.6249999774371,
+        829.335766635481,
+        727.5174417686385,
+        852.1824819204802
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "780",
+        "289"
+      ]
+    },
+    {
+      "id": "S36",
+      "box": [
+        688.625000312435,
+        872.7445260526306,
+        727.5174421036363,
+        897.875911675107
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "200"
+      ]
+    },
+    {
+      "id": "S37",
+      "box": [
+        850.7768449783662,
+        828.6953721046935,
+        897.0952474844224,
+        850.5382041420318
+      ],
+      "raw_text": "3320",
+      "value_mm_candidate": 3320,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S38",
+      "box": [
+        903.6773263439262,
+        872.7445254930235,
+        951.7209293327597,
+        895.5912407780227
+      ],
+      "raw_text": "4470",
+      "value_mm_candidate": 4470,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S39",
+      "box": [
+        1020.3546484671095,
+        829.3329177819347,
+        1194.2267439838595,
+        852.3591023205881
+      ],
+      "raw_text": "784 870 330.40",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "870",
+        "870"
+      ]
+    },
+    {
+      "id": "S40",
+      "box": [
+        1130.1686039826634,
+        870.4598534687632,
+        1196.5145353234411,
+        897.8759124062734
+      ],
+      "raw_text": "330240",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S41",
+      "box": [
+        1265.14825668101,
+        827.0510957612436,
+        1310.9040686258506,
+        852.1824813837201
+      ],
+      "raw_text": "2140",
+      "value_mm_candidate": 2140,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S42",
+      "box": [
+        1265.148257199576,
+        872.7445260335915,
+        1310.9040691444166,
+        897.8759116560678
+      ],
+      "raw_text": "2140",
+      "value_mm_candidate": 2140,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S43",
+      "box": [
+        1379.5377913058292,
+        829.3357667306757,
+        1416.1424420530373,
+        852.1824820156749
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S44",
+      "box": [
+        1431.358395231894,
+        351.69568680939494,
+        1460.4090464264514,
+        500.48679246505566
+      ],
+      "raw_text": "280 940 15Q",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S45",
+      "box": [
+        1434.4447669940143,
+        150.78832226014637,
+        1459.6195434800024,
+        239.89051008510907
+      ],
+      "raw_text": "830 28Q",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "alternative_readings": [
+        "280"
+      ]
+    },
+    {
+      "id": "S46",
+      "box": [
+        1434.4447668975897,
+        767.6496345329422,
+        1459.610465403173,
+        806.4890511129521
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S47",
+      "box": [
+        1480.2005808653769,
+        148.50364935212284,
+        1505.3662793709602,
+        194.19707992212116
+      ],
+      "raw_text": "2AN",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 0.30000001192092896,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S48",
+      "box": [
+        1479.9883767800727,
+        349.51690381518534,
+        1507.866273826934,
+        502.66558035686336
+      ],
+      "raw_text": "38n 9An 150",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 0.30000001192092896,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S49",
+      "box": [
+        1480.2005810750911,
+        251.31386965410897,
+        1505.3662795806742,
+        299.2919705615846
+      ],
+      "raw_text": "196",
+      "value_mm_candidate": 196,
+      "status": "unverified",
+      "ocr_confidence": 0.30000001192092896,
+      "binding": "unassigned"
+    },
+    {
+      "id": "S50",
+      "box": [
+        1525.956395061943,
+        454.64963658947613,
+        1551.1220935675265,
+        504.9124078344289
+      ],
+      "raw_text": "6930",
+      "value_mm_candidate": 6930,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned"
+    },
+    {
+      "box": [
+        1434.444765508836,
+        653.4160582954962,
+        1457.3226761228498,
+        689.9708025614381
+      ],
+      "raw_text": "280",
+      "value_mm_candidate": 280,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "id": "S51"
+    },
+    {
+      "box": [
+        217.20528156101744,
+        828.7634345185883,
+        331.86448413670104,
+        857.3241572531614
+      ],
+      "raw_text": "28g 570 280",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "id": "S52"
+    },
+    {
+      "box": [
+        217.34011704251031,
+        875.0291977763201,
+        334.0174394302056,
+        905.0361704544844
+      ],
+      "raw_text": "259 570 204",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "id": "S53"
+    },
+    {
+      "box": [
+        789.2877904167515,
+        923.0072992861109,
+        841.9069768181184,
+        936.715328385839
+      ],
+      "raw_text": "I9800",
+      "value_mm_candidate": null,
+      "status": "ambiguous",
+      "ocr_confidence": 0.30000001192092896,
+      "binding": "unassigned",
+      "id": "S54"
+    },
+    {
+      "box": [
+        1480.2005792627183,
+        655.700730280241,
+        1500.79069957827,
+        689.9708020769018
+      ],
+      "raw_text": "282",
+      "value_mm_candidate": 282,
+      "status": "unverified",
+      "ocr_confidence": 1,
+      "binding": "unassigned",
+      "id": "S55"
+    }
+  ],
+  "height_notes": [
+    {
+      "box": [
+        759.5465123263148,
+        111.9489050601569,
+        816.7412793246059,
+        130.22627719312774
+      ],
+      "raw_text": "CE:1420",
+      "status": "unverified_note"
+    },
+    {
+      "box": [
+        761.8343019310615,
+        130.22627753517244,
+        807.5901155296942,
+        143.93430663490057
+      ],
+      "raw_text": "LD:890",
+      "status": "unverified_note"
+    },
+    {
+      "box": [
+        979.1744198550389,
+        413.5255473273832,
+        1034.0813946475193,
+        431.8029194603541
+      ],
+      "raw_text": "CHt: 1410",
+      "status": "unverified_note"
+    },
+    {
+      "box": [
+        981.4622094797533,
+        431.54042558753036,
+        1027.218023078386,
+        447.7956201713826
+      ],
+      "raw_text": "LD: 880",
+      "status": "unverified_note"
+    },
+    {
+      "box": [
+        1230.83139577562,
+        413.5255475853184,
+        1285.7383705681004,
+        427.5446810699356
+      ],
+      "raw_text": "CH: 1400",
+      "status": "unverified_note"
+    },
+    {
+      "box": [
+        1230.8313971599814,
+        429.51824859406753,
+        1278.8749991497275,
+        445.5109482577574
+      ],
+      "raw_text": "LD:900",
+      "status": "unverified_note"
+    }
+  ],
+  "limitations": [
+    "Image-specific color rules; candidates are not ground truth.",
+    "No manual geometry, no verified metric scale, no dimension-to-wall associations.",
+    "Window/door category inferred from drawing style; omissions remain possible."
+  ]
+}

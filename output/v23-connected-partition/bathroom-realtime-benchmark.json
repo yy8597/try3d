@@ -1,0 +1,21 @@
+{
+  "resolution": [
+    560,
+    658
+  ],
+  "enhanced_render_scale": 1,
+  "normal_dragging_scale": 0.7,
+  "method": "foreground RAF intervals along same small orbit; progressive means raster dragging preview, not path tracing; first 700ms excluded per phase",
+  "enhanced": {
+    "frames": 476,
+    "mean_frame_ms": 8.4,
+    "p95_frame_ms": 8.9,
+    "fps": 119
+  },
+  "progressive": {
+    "frames": 459,
+    "mean_frame_ms": 8.73,
+    "p95_frame_ms": 9.2,
+    "fps": 114.5
+  }
+}

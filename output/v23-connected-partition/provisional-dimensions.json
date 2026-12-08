@@ -1,0 +1,335 @@
+{
+  "constraints": [
+    {
+      "id": "HEIGHT",
+      "description": "统一层高",
+      "value_mm": 2600,
+      "actual_mm": 2600,
+      "source": "本轮用户",
+      "status": "confirmed",
+      "residual_mm": 0
+    },
+    {
+      "id": "TOTAL-X",
+      "description": "外廓总宽",
+      "value_mm": 12800,
+      "actual_mm": 12800,
+      "source": "S21",
+      "status": "numeric_confirmed_plane_assignment_provisional",
+      "residual_mm": 0
+    },
+    {
+      "id": "TOTAL-Y",
+      "description": "外廓总深",
+      "value_mm": 6930,
+      "actual_mm": 6930,
+      "source": "S25/S45",
+      "status": "numeric_confirmed_plane_assignment_provisional",
+      "residual_mm": 0
+    },
+    {
+      "id": "BED-DEPTH",
+      "description": "卧室净深",
+      "value_mm": 3050,
+      "actual_mm": 3050,
+      "source": "S23/S24",
+      "status": "numeric_confirmed_plane_assignment_provisional",
+      "residual_mm": 0
+    },
+    {
+      "id": "BATH-X",
+      "description": "卫生间净宽",
+      "value_mm": 1720,
+      "actual_mm": 1720,
+      "source": "S69+S70+S71",
+      "status": "user_identified_dimension",
+      "residual_mm": 0
+    },
+    {
+      "id": "BATH-Y",
+      "description": "卫生间净深",
+      "value_mm": 1960,
+      "actual_mm": 1960,
+      "source": "S39/U1",
+      "status": "numeric_confirmed_plane_assignment_provisional",
+      "residual_mm": 0
+    },
+    {
+      "id": "W05-T",
+      "description": "W05厚度",
+      "value_mm": 130,
+      "actual_mm": 130,
+      "source": "用户确认",
+      "status": "confirmed",
+      "residual_mm": 0
+    },
+    {
+      "id": "W11-R-L",
+      "description": "W11右段长度",
+      "value_mm": 2140,
+      "actual_mm": 2140,
+      "source": "K1",
+      "status": "confirmed",
+      "residual_mm": 0
+    },
+    {
+      "id": "N02-W",
+      "description": "N02宽度",
+      "value_mm": 1440,
+      "actual_mm": 1440,
+      "source": "S73",
+      "status": "numeric_confirmed_plane_assignment_provisional",
+      "residual_mm": 0
+    },
+    {
+      "id": "N03-W",
+      "description": "N03宽度",
+      "value_mm": 820,
+      "actual_mm": 820,
+      "source": "S76",
+      "status": "numeric_confirmed_plane_assignment_provisional",
+      "residual_mm": 0
+    },
+    {
+      "id": "TOP-1200",
+      "description": "W01窗内侧净长",
+      "value_mm": 1200,
+      "actual_mm": 1200,
+      "residual_mm": 0,
+      "source": "S57/S66",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "TOP-3300",
+      "description": "顶墙第二段",
+      "value_mm": 3300,
+      "actual_mm": 3300,
+      "residual_mm": 0,
+      "source": "S59/S68",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "BATH-430",
+      "description": "卫生间窗左距",
+      "value_mm": 430,
+      "actual_mm": 430,
+      "residual_mm": 0,
+      "source": "S69",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "BATH-540",
+      "description": "卫生间窗宽",
+      "value_mm": 540,
+      "actual_mm": 540,
+      "residual_mm": 0,
+      "source": "S70",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "BATH-750",
+      "description": "卫生间窗右距",
+      "value_mm": 750,
+      "actual_mm": 750,
+      "residual_mm": 0,
+      "source": "S71",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "BOTTOM-3930",
+      "description": "下部左净跨度",
+      "value_mm": 3930,
+      "actual_mm": 3930,
+      "residual_mm": 0,
+      "source": "S04/S15",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "BOTTOM-3320",
+      "description": "W13水平跨度",
+      "value_mm": 3320,
+      "actual_mm": 3320,
+      "residual_mm": 0,
+      "source": "S06",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "LEFT-970",
+      "description": "W14竖向跨度",
+      "value_mm": 970,
+      "actual_mm": 970,
+      "residual_mm": 0,
+      "source": "S28/S29",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "LEFT-1460",
+      "description": "N05竖向跨度",
+      "value_mm": 1460,
+      "actual_mm": 1460,
+      "residual_mm": 0,
+      "source": "S30/S31",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "LEFT-610",
+      "description": "W15竖向跨度",
+      "value_mm": 610,
+      "actual_mm": 610,
+      "residual_mm": 0,
+      "source": "S32/S33",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "KITCHEN-1810",
+      "description": "厨房右侧净深",
+      "value_mm": 1810,
+      "actual_mm": 1810,
+      "residual_mm": 0,
+      "source": "S49",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "LOWER-950",
+      "description": "W11下边至底墙上边",
+      "value_mm": 950,
+      "actual_mm": 950,
+      "residual_mm": 0,
+      "source": "S53",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "TOP-4550",
+      "description": "上链水平跨度",
+      "value_mm": 4550,
+      "actual_mm": 4550,
+      "residual_mm": 0,
+      "source": "S61",
+      "status": "drawing_numeric_dimension_plane_assignment_provisional"
+    },
+    {
+      "id": "N01-HEIGHT",
+      "description": "卫生间窗高",
+      "value_mm": 1440,
+      "actual_mm": 1440,
+      "residual_mm": 0,
+      "source": "user window height confirmation",
+      "status": "user_confirmed_numeric_height"
+    },
+    {
+      "id": "N02-HEIGHT",
+      "description": "客厅/餐厅区窗高",
+      "value_mm": 1430,
+      "actual_mm": 1430,
+      "residual_mm": 0,
+      "source": "user window height confirmation",
+      "status": "user_confirmed_numeric_height"
+    },
+    {
+      "id": "N03-HEIGHT",
+      "description": "厨房窗高",
+      "value_mm": 1430,
+      "actual_mm": 1430,
+      "residual_mm": 0,
+      "source": "user window height confirmation",
+      "status": "user_confirmed_numeric_height"
+    },
+    {
+      "id": "N04-HEIGHT",
+      "description": "卧室窗高",
+      "value_mm": 1410,
+      "actual_mm": 1410,
+      "residual_mm": 0,
+      "source": "user window height confirmation",
+      "status": "user_confirmed_numeric_height"
+    },
+    {
+      "id": "N05-HEIGHT",
+      "description": "次卧窗高",
+      "value_mm": 1410,
+      "actual_mm": 1410,
+      "residual_mm": 0,
+      "source": "user window height confirmation",
+      "status": "user_confirmed_numeric_height"
+    }
+  ],
+  "issues": [
+    {
+      "id": "P1",
+      "title": "卫生间 / 干区墙边暂定",
+      "position_mm": [
+        6800,
+        2240
+      ],
+      "related_ids": [
+        "W05",
+        "W19",
+        "W20"
+      ],
+      "detail": "沿用V21的U1～U3方案：W05上边距顶墙内边1960，厚130；干区主体960，保留280下侧带。墙边关联仍待确认。"
+    },
+    {
+      "id": "P2",
+      "title": "窗台标高及门高暂定",
+      "position_mm": [
+        5770,
+        140
+      ],
+      "related_ids": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "D01",
+        "D03"
+      ],
+      "detail": "窗高已确认：N04/N05两卧室1410，N01卫生间1440，N02客厅/餐厅区与N03厨房1430。窗台仍暂按900，窗顶相应2310/2340/2330；门顶2100及平面门洞未确认。"
+    },
+    {
+      "id": "P4",
+      "title": "入口连接与厨房门洞暂定",
+      "position_mm": [
+        9400,
+        5560
+      ],
+      "related_ids": [
+        "CL-ENTRY",
+        "D03"
+      ],
+      "detail": "入口水平连接只作为地面分析边界，未增实体墙；厨房门口沿已接受分区跨度示意，未确认门净宽。"
+    },
+    {
+      "id": "P5",
+      "title": "870尺寸链相差80",
+      "position_mm": [
+        10500,
+        6250
+      ],
+      "related_ids": [
+        "S08",
+        "S61",
+        "W11-L"
+      ],
+      "detail": "按上链4550定位W11左端X9890，下链870对应的跨度为950，相差80。保留4550布局、870标注作冲突，W11左段490暂定。",
+      "annotated_mm": 870,
+      "model_mm": 950,
+      "residual_mm": 80
+    },
+    {
+      "id": "P6",
+      "title": "未绑定墙位与厚度暂定",
+      "position_mm": [
+        2000,
+        6500
+      ],
+      "related_ids": [
+        "W14",
+        "W16",
+        "W21",
+        "W24"
+      ],
+      "detail": "未被尺寸直接约束的端点按相邻尺寸平面插值；邻近1～数像素线归并共面，主体多处厚280仍属墙边关联候选。全部平面几何均非完整实测。"
+    }
+  ]
+}

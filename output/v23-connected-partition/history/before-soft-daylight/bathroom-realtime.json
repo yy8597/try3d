@@ -1,0 +1,32 @@
+{
+  "revision": "V23-bathroom-realtime-1",
+  "viewer_url": "/viewer/bathroom/",
+  "default_mode": "enhanced",
+  "backend": "Three.js 0.187.0 WebGPU raster + GTAO + SSR",
+  "scope": "bathroom finishes; opaque whole-plan structure and floor context retained",
+  "shadow_map_size": 2048,
+  "direct_power_scale": 1.6,
+  "direct_light_method": "shadow_mapped_spot_approximation_of_original_three_area_emitters",
+  "ambient_fill": 0.65,
+  "indirect_light_status": "unoccluded_hemisphere_approximation_not_dynamic_GI_or_photometric_measurement",
+  "probe_resolution": 128,
+  "probe_intensity": 0.4,
+  "reflection_capture": "one_runtime_six_view_cube_capture_of_full_opaque_room_before_camera_cutaway",
+  "reflection_projection": "bathroom_box_parallax_correction",
+  "ao_strength": 0.5,
+  "ssr_intensity": 0.18,
+  "moving_scale": 0.7,
+  "stationary_scale": 1,
+  "lightmap_bake": false,
+  "offline_bake": false,
+  "baked_asset_loading_by_default": false,
+  "path_tracer_start": "manual_after_switching_to_progressive",
+  "camera_cutaway": "main_view_only_full_room_preserved_for_shadows_and_probe",
+  "limitations": [
+    "SSR misses screen-external and occluded objects",
+    "local reflection is a single-position approximation",
+    "indirect diffuse fill is approximate",
+    "spot shadows approximate area emitters"
+  ],
+  "probe_diffuse_irradiance": false
+}

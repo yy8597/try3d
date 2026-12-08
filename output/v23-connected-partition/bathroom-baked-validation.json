@@ -1,0 +1,85 @@
+{
+  "revision": "V23-bathroom-progressive-5",
+  "scope": "retained_baked_feature_and_manual_progressive_sampling",
+  "user_latest_decisions": [
+    "remove_static_Cycles_image_UI",
+    "defer_baking_keep_feature",
+    "default_fast_32_samples_manual_start"
+  ],
+  "bake_job": {
+    "state": "terminated_at_user_request",
+    "running": false,
+    "new_UV_priority_bake_completed": false,
+    "previous_experimental_assets_retained": true
+  },
+  "defaults": {
+    "mode": "progressive",
+    "samples": 32,
+    "manual_start": true,
+    "initial_path_tracer_created": false,
+    "auto_bake": false,
+    "auto_baked_assets": false
+  },
+  "browser_observed": {
+    "backend": "WebGPU",
+    "initial_state": "paused",
+    "initial_samples": 0,
+    "initial_tracer_ready": false,
+    "manual_start_completed_samples": 32,
+    "manual_convergence_observed_ms": 5680,
+    "convergence_timing_note": "one foreground closeup run including setup; not a performance guarantee",
+    "drag_reset_samples": 0,
+    "drag_sampling_requested": false,
+    "drag_state": "paused",
+    "console_errors": 0
+  },
+  "automated_tests": {
+    "passed": 56,
+    "geometry_keys_unchanged": [
+      "walls",
+      "solids",
+      "rooms",
+      "openings",
+      "fixture_layout"
+    ],
+    "same_triangle_count": 64328,
+    "independent_light_UVs_present": true
+  },
+  "not_accepted": [
+    "final_baked_visual_quality",
+    "new_UV_priority_assets",
+    "final_box_projected_reflection_quality",
+    "baked_vs_progressive_frame_rate_benchmark",
+    "final_same_camera_comparison_images"
+  ],
+  "limitations": [
+    "Previous bake has narrow cut-tile atlas artifacts and is experimental",
+    "Retained comparison/benchmark controls manually load experimental assets; they do not launch Blender",
+    "No FPS speedup conclusion published",
+    "Current toilet is still the provisional white-model prop"
+  ],
+  "camera_cutaway_validation": {
+    "default_enabled": true,
+    "inside_plane_count": 0,
+    "outside_plane_count": 3,
+    "outside_samples_completed": 32,
+    "app_console_errors": 0,
+    "toggle_off": "near_walls_and_ceiling_occlude_view",
+    "toggle_on": "far_tiled_walls_floor_and_toilet_visible",
+    "lighting_method": "advance_primary_camera_ray_only_preserve_all_secondary_geometry",
+    "raster_shadow_clipping": false,
+    "node_test": "npm --prefix viewer/bathroom test passed",
+    "artifact": "bathroom-cutaway.png"
+  },
+  "opaque_context_floors": {
+    "count": 5,
+    "material_opaque": true,
+    "outside_wall_clip_group": true,
+    "node_floor_geometry_area_check_passed": true,
+    "source_room_data_unchanged": true,
+    "outside_view_samples_completed": 32,
+    "app_console_errors": 0,
+    "image": "bathroom-cutaway.png",
+    "bake_executed": false
+  }
+}

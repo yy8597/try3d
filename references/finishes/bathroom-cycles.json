@@ -1,0 +1,22 @@
+{
+  "revision":"V23-bathroom-cycles-1",
+  "renderer":"Blender Cycles",
+  "minimum_blender_version":"4.1",
+  "script":"scripts/render_bathroom_cycles.py",
+  "output_directory":"output/v23-connected-partition/photoreal",
+  "interior_image":"output/v23-connected-partition/photoreal/bathroom-cycles.png",
+  "closeup_image":"output/v23-connected-partition/photoreal/bathroom-tiles-closeup.png",
+  "blend_file":"output/v23-connected-partition/photoreal/bathroom-cycles.blend",
+  "samples":48,
+  "exposure_ev":-0.65,
+  "green_glaze_color":"#81af98",
+  "white_glaze_color":"#eae8e0",
+  "tile_finish_depth_mm":9,
+  "green_edge_radius_mm":0.65,
+  "white_edge_radius_mm":0.45,
+  "window_daylight_watts":170,
+  "ceiling_panel_watts_each":24,
+  "status":"fixed_view_material_validation_render_not_photograph_or_measured_product",
+  "confirmed_semantics":"white400x800_vertical_and_green_only_same_side_near_window_shower_segment",
+  "geometry_parameters_status":"finish_depth_bevel_lighting_camera_and_830mm_shower_depth_provisional_not_structural_measurements"
+}
