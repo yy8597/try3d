@@ -3,11 +3,15 @@ import {OrbitControls} from './vendor/OrbitControls.js';
 import {OBJExporter} from './vendor/OBJExporter.js';
 import {createFixtures} from './fixtures.js';
 import {createBathroomFinishes} from './finishes.js';
+import {createBathroomWhite} from './bathroom-white.js?v=white-navigation-2';
+import {createNavigation} from './bathroom/navigation.js';
 
 const data=window.WHITE_MODEL,host=document.querySelector('#canvas');
+if(window.WHITE_ASSETS){THREE.DefaultLoadingManager.setURLModifier(url=>window.WHITE_ASSETS[url]||url);document.querySelector('#modelDownload').href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));}
 document.querySelector('.count').textContent=data.issues.length+' 项';
 for(const w of data.openings.filter(o=>o.kind==='window')){const name=document.createElement('dt'),value=document.createElement('dd');name.textContent=w.region_name+' '+w.id;value.textContent=w.height_mm+' mm';document.querySelector('#windowHeights').append(name,value);}
-async function archive(name,body){const response=await fetch(`/__archive/v${data.version}/${name}`,{method:'POST',headers:{'X-White-Model-Archive':'local-viewer'},body});if(!response.ok)throw Error('本地归档失败，请重启查看器服务');}
+async function archive(name,body){if(window.WHITE_ASSETS||!['127.0.0.1','localhost'].includes(location.hostname)||location.protocol==='file:')return;const response=await fetch(`/__archive/v${data.version}/${name}`,{method:'POST',headers:{'X-White-Model-Archive':'local-viewer'},body});if(!response.ok)throw Error('本地归档失败，请重启查看器服务');}
+async function main(){
 try {
  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0xe9eff3);
@@ -15,8 +19,8 @@ try {
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
  host.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','户型三维白模，拖动可旋转');
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.01,100);
- const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=5;controls.maxDistance=36;
- controls.target.set(0,.45,0);controls.listenToKeyEvents(window);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.maxPolarAngle=Math.PI*.94;controls.minDistance=.12;controls.maxDistance=36;
+ controls.target.set(0,.45,0);renderer.domElement.tabIndex=0;
  const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),2.601);
  const wallMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,clippingPlanes:[clip],side:THREE.DoubleSide});
  const floorMaterial=new THREE.MeshStandardMaterial({color:0xf8fafb,roughness:1,side:THREE.DoubleSide});
@@ -41,11 +45,20 @@ try {
  for(const band of data.solids)mesh(band.rings,band.bottom_mm/1000,(band.top_mm-band.bottom_mm)/1000,wallMaterial,`walls_${band.bottom_mm}_${band.top_mm}`);
  for(const room of data.rooms)mesh(room.rings,-.09,.09,floorMaterial,room.id+'_'+room.name);
  const fixtures=createFixtures(data.fixture_layout);scene.add(fixtures);
- const finishes=await createBathroomFinishes(data,clip);scene.add(finishes);
+ const bathroomWhite=await createBathroomWhite(data);fixtures.add(bathroomWhite.root);
+ renderer.domElement.dataset.bathroomProps=String(bathroomWhite.root.userData.meshCount);
+ renderer.domElement.dataset.bathroomAsset=bathroomWhite.root.userData.assetSha256;
+ const finishes=await createBathroomFinishes(data,clip);scene.add(finishes);finishes.visible=false;
  document.querySelector('#showFinishes').onchange=e=>finishes.visible=e.target.checked;
  document.querySelector('#showFixtures').onchange=e=>{fixtures.visible=e.target.checked;renderer.shadowMap.needsUpdate=true;};
  // Ceiling stays in shadow rendering even when its display surface is hidden.
  // It is a zero-thickness lighting boundary, separate from surveyed geometry/OBJ.
+ const navigation=createNavigation(camera,controls,renderer.domElement,{button:document.querySelector('#walk'),hint:document.querySelector('#navigationHint'),onEnter:()=>{
+  controls.autoRotate=false;document.querySelector('#rotate').setAttribute('aria-pressed','false');
+  controls.target.copy(position([7020,1120],1.36));camera.position.copy(position([5500,2110],1.55));controls.update();
+  document.querySelector('#cut').value='2600';clip.constant=2.601;document.querySelector('#cutValue').textContent='2600 mm · 完整';
+  overlay.hidden=true;document.querySelector('#showLabels').checked=false;
+ },onInteract:()=>{controls.autoRotate=false;document.querySelector('#rotate').setAttribute('aria-pressed','false');}});
  const lighting=data.rendering;
  renderer.toneMappingExposure=lighting.exposure;
  const ceilingRing={role:'exterior',points_mm:lighting.ceiling.polygon_mm};
@@ -87,8 +100,9 @@ try {
  data.issues.forEach(q=>{q.el=label(q.id,q.position_mm,2.75,'issue',q);const b=document.createElement('button');b.innerHTML=`<b>${q.id}</b><span>${q.title}</span>`;b.onclick=()=>select(q);q.button=b;document.querySelector('#issues').append(b);});
  function select(q){data.issues.forEach(i=>{i.button.classList.toggle('active',i===q);i.el.classList.toggle('active',i===q);});document.querySelector('#detail').textContent=q.detail;const offset=camera.position.clone().sub(controls.target);controls.target.copy(position(q.position_mm,.6));camera.position.copy(controls.target).add(offset);controls.update();}
  data.rooms.forEach(r=>{const div=document.createElement('div');div.innerHTML=`<span>${r.name}</span><span>≈ ${r.area_m2.toFixed(3)} m²</span>`;document.querySelector('#rooms').append(div);});
- function reset(){const rect=host.getBoundingClientRect();camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();controls.target.set(0,.4,0);camera.position.copy(new THREE.Vector3(11,15,17).normalize().multiplyScalar(28*Math.max(1,1/camera.aspect)));controls.update();}
+ function reset(){navigation.setWalk(false);const rect=host.getBoundingClientRect();camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();controls.target.set(0,.4,0);camera.position.copy(new THREE.Vector3(11,15,17).normalize().multiplyScalar(28*Math.max(1,1/camera.aspect)));controls.update();}
  document.querySelector('#bathroom').onclick=()=>{
+  navigation.setWalk(false);
   controls.minDistance=1.5;controls.target.copy(position([6200,1260],.85));
   camera.position.copy(controls.target).add(new THREE.Vector3(-2.8,2.5,3.4));
   const cut=document.querySelector('#cut');cut.value='1600';cut.dispatchEvent(new Event('input'));
@@ -96,11 +110,11 @@ try {
   document.querySelector('#showLights').checked=false;lampMarkers.visible=false;controls.update();
  };
  document.querySelector('#reset').onclick=reset;
- document.querySelector('#top').onclick=()=>{controls.target.set(0,0,0);camera.position.set(0,28*Math.max(1,1/camera.aspect),.001);controls.update();};
+ document.querySelector('#top').onclick=()=>{navigation.setWalk(false);controls.target.set(0,0,0);camera.position.set(0,28*Math.max(1,1/camera.aspect),.001);controls.update();};
  document.querySelector('#rotate').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(controls.autoRotate));};
  document.querySelector('#cut').oninput=e=>{clip.constant=Number(e.target.value)/1000+(e.target.value==='2600'?.001:0);renderer.shadowMap.needsUpdate=true;document.querySelector('#cutValue').textContent=e.target.value+' mm'+(e.target.value==='2600'?' · 完整':' · 剖切');};
  document.querySelector('#showLabels').onchange=e=>overlay.hidden=!e.target.checked;
- document.querySelector('#showCeiling').onchange=e=>{ceilingMaterial.colorWrite=e.target.checked;ceilingMaterial.depthWrite=e.target.checked;};
+ document.querySelector('#showCeiling').onchange=e=>{ceilingMaterial.colorWrite=e.target.checked;ceilingMaterial.depthWrite=e.target.checked;bathroomWhite.setCeilingVisible(e.target.checked);};
  document.querySelector('#export').onclick=async()=>{model.updateMatrixWorld(true);const text=`# V${data.version} provisional white model; OBJ units: metres; up: Y\n`+new OBJExporter().parse(model);await archive('white-model-metres.obj',text);const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=`v${data.version}-white-model-metres.obj`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  document.querySelector('#exportFurnished').onclick=async()=>{const complete=new THREE.Group();complete.add(model.clone(),fixtures.clone());complete.children.forEach(q=>q.visible=true);complete.updateMatrixWorld(true);const text='# Provisional complete white model, fixtures included; units metres; Y up\n'+new OBJExporter().parse(complete);await archive('white-model-furnished-metres.obj',text);const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=`v${data.version}-white-model-furnished-metres.obj`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  document.querySelector('#snapshot').onclick=async()=>{renderer.render(scene,camera);const blob=await new Promise(resolve=>renderer.domElement.toBlob(resolve,'image/png'));await archive('white-model.png',blob);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`v${data.version}-white-model.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
@@ -121,6 +135,9 @@ try {
  clip.constant=oldClip;ceilingMaterial.colorWrite=false;ceilingMaterial.depthWrite=false;
  reflectionTarget.dispose();pmrem.dispose();renderer.shadowMap.needsUpdate=true;
  reset();
- function animate(){requestAnimationFrame(animate);controls.update();for(const l of labels){const p=l.point.clone().project(camera);l.el.style.left=(p.x*.5+.5)*host.clientWidth+'px';l.el.style.top=(-p.y*.5+.5)*host.clientHeight+'px';l.el.style.display=p.z>1||p.z< -1?'none':'';}renderer.render(scene,camera);}animate();
+ function animate(){requestAnimationFrame(animate);navigation.update(performance.now());controls.update();renderer.domElement.dataset.camera=JSON.stringify({position:camera.position.toArray(),target:controls.target.toArray()});for(const l of labels){const p=l.point.clone().project(camera);l.el.style.left=(p.x*.5+.5)*host.clientWidth+'px';l.el.style.top=(-p.y*.5+.5)*host.clientHeight+'px';l.el.style.display=p.z>1||p.z< -1?'none':'';}renderer.render(scene,camera);}animate();
  window.whiteModelDebug={scene,camera,controls,model,fixtures,renderer,data,clip,ceiling,indoorLights,lampMarkers,ready:true};
 } catch(e){const box=document.querySelector('#error');box.hidden=false;box.textContent='模型未能载入：'+e.message+'。请用本地服务打开，确认浏览器支持WebGL。';console.error(e);}
+
+}
+main();

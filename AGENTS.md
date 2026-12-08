@@ -73,3 +73,5 @@
 - 精细预览加载manifest/model须no-store，GLB URL带几何签名，防止旧830mm分区缓存。绿白1:1用“墙面正视”核对实际加载的新模型；磁盘测试不能证明浏览器资产已更新。
 
 - 卫生间淋浴白模配置bathroom-shower.json，建模脚本build_bathroom_shower.py；仅精细GLB，旧全屋/EEVEE/烘焙不含新道具。窗绿白分区、马桶和面积保持。道具更新后用GLB asset_sha256作为缓存版本，不能只用结构签名。
+
+- 修改全屋白模或离线默认入口时，先读[网页实时增强记录](docs/卫生间网页实时增强.md)“全屋白模统一物件、导航及默认入口”。全屋已同步精细GLB的58个新增卫生间网格，bathroom-white.js只平移坐标、不翻转Z；共享navigation.js需兼容Three0.180控制器。网站默认viewer/，离线默认offline/index.html，精细版为进阶；build:offline同时更新两份文件。历史“全屋未同步新道具”记录已由本轮替代。

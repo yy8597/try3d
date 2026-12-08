@@ -8228,7 +8228,7 @@
         "decorative_joint_colour": "#9e988b"
       },
       "structure_or_floor_area_changed": false,
-      "scope": "bathroom_detail_web_and_offline_only_old_whole_house_EEVEE_and_bake_unchanged"
+      "scope": "detail_web_offline_and_whole_house_white_geometry_old_EEVEE_and_bake_unchanged"
     },
     "bathroom_realtime_preview": {
       "revision": "V23-bathroom-realtime-soft-daylight-2",

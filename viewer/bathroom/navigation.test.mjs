@@ -30,3 +30,9 @@ assert.ok(camera.position.equals(beforeLook),'turn head without orbiting camera'
 key('keydown','Escape');assert.equal(canvas.dataset.navigation,'orbit');assert.equal(controls.enableRotate,true);assert.equal(controls.enableZoom,true);
 key('keydown','KeyW');nav.update(400);nav.update(450);assert.ok(camera.position.equals(beforeLook),'WASD inactive outside walk');
 console.log('Navigation: Space pan/restoration, walk speed, Shift, key release, blur, visibility, look and Esc passed.');
+delete controls.pan;canvas.clientHeight=600;
+const panBefore=camera.position.clone(),targetBefore=controls.target.clone();
+key('keydown','ArrowRight');
+assert.ok(camera.position.distanceTo(panBefore)>0,'legacy full-house arrow pan moves camera');
+assert.ok(camera.position.clone().sub(panBefore).distanceTo(controls.target.clone().sub(targetBefore))<1e-9,'legacy pan translates camera and target together');
+console.log('Legacy OrbitControls arrow-pan compatibility passed.');

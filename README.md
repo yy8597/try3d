@@ -2,6 +2,14 @@
 
 当前为 **V23：卧室与卫生间隔墙已接通**。层高2600mm已确认；全屋使用统一毫米布局候选，缺失和冲突按P1、P2、P4～P6标为暂定，P3已解决。已补入用户指定的7项卫浴/厨房/冰箱白模；卫生间已按参考图增加墙砖预览；已增加可隐藏的遮光顶板，隐藏显示仍保留顶部遮光。
 
+## 默认入口：三维白模
+
+[打开在线三维白模](https://yy8597.github.io/try3d/) · [本地三维白模](http://127.0.0.1:8765/) · [离线默认入口](/Users/yy/Code/try3d/offline/index.html)
+
+默认全屋白模，包含卫生间花洒、挡水条、抬高后的收拢浴帘、吊顶分板和地砖几何；与其他房间物件一起显示/导出。空格＋左键拖动平移，点击“进入室内漫游”后WASD移动、左键转头、Q/E升降、Shift加速、Esc退出。侧栏“进阶：卫生间精细预览”提供材质与光照模式。墙砖参考默认关闭。
+
+离线文件固定放在 `offline/`：先打开 `index.html`（全屋白模，约8.6MiB），需要材质效果时点击进阶入口打开同目录 `bathroom-offline.html`（约7.3MiB）。`npm --prefix viewer/bathroom run build:offline` 同时更新两者。
+
 ## 卫生间 EEVEE 桌面实时预览
 
 新增独立 [EEVEE 场景](/Users/yy/Code/try3d/output/v23-connected-partition/eevee/bathroom-eevee.blend)，可用 [启动脚本](/Users/yy/Code/try3d/scripts/open_bathroom_eevee.command) 在独立 Blender 窗口打开。复用现有精细砖片/马桶/灯位，原网页预览保留，不执行光照烘焙；默认实时Rendered，16采样、2像素预览尺寸。中键旋转，Shift＋中键平移，滚轮缩放；室内步行用Shift＋`。本机1816×1482视口、2像素预览下连续小幅转动实测约35次重绘/秒（非全分辨率或所有视角保证）。本机为Blender4.1 EEVEE，间接光为补光近似，尚有软阴影/SSR伪影；原网页近墙穿透尚未迁移。
@@ -14,7 +22,7 @@
 
 最新增加白色铝扣板吊顶与莱姆石质感地砖，网页及离线包已同步。暂按吊顶300×600mm/完成高2590mm、暖灰米色大砖600×600mm为候选；用户确认砖面分隔为150×150mm小方格，暂按每块4×4分隔，颜色及缝宽为候选。
 
-双击 [bathroom-offline.html](/Users/yy/Code/try3d/offline/bathroom-offline.html)，或在支持WebGPU的新版Chrome/Edge中打开。约7.3MiB，包含当前模型、纹理、代码与样式，无需启动服务或联网。保留实时增强、拖动旋转、方向键平移、四个视角和近墙穿透；保存图片改为下载PNG。原HTTP网页及其渐进/烘焙功能保持。
+进阶精细预览可双击 [bathroom-offline.html](/Users/yy/Code/try3d/offline/bathroom-offline.html)，或在支持WebGPU的新版Chrome/Edge中打开。约7.3MiB，包含当前模型、纹理、代码与样式，无需启动服务或联网。保留实时增强、拖动旋转、方向键平移、四个视角和近墙穿透；保存图片改为下载PNG。原HTTP网页及其渐进/烘焙功能保持。
 
 固定交付目录为 `offline/`，每次打包更新同名文件。重新打包：`npm --prefix viewer/bathroom run build:offline`；离线包是生成时的快照，修改场景后需重建。验证：`npm --prefix viewer/bathroom run test:offline`。独立文件经HTTP验证渲染、拖动、穿透及实际PNG下载；自动化浏览器禁止file协议，因此双击file路径未在该工具中实测。[实现、验证范围及说明](/Users/yy/Code/try3d/docs/卫生间网页实时增强.md)。
 

@@ -182,20 +182,14 @@ OBJ/预览通过查看器导出后归档到本目录；重建数据后如几何�
 
 默认enhanced，独立精细光栅场景，带阴影聚光灯近似原面光源、GTAO、SSR与完整房间局部反射；不烘焙、不读取光照资产。正常拖动内部70%分辨率，停下100%；同路径性能测试固定100%尺寸。保留渐进32采样手动切换/开始及近墙穿透，其他房间地面不透明。反射仅运行时捕获六个方向，主视图裁切不影响阴影和环境捕获；间接光仍是补光近似。配置bathroom-realtime.json，效果/性能/限制见docs/卫生间网页实时增强.md。
 
-## 莱姆石大砖表面150mm方格（2026-12-08）
+## 全屋白模统一物件、导航及默认入口（2026-12-08）
 
-用户澄清“一块大砖上小块分隔”，并确认150。按大砖表面150×150mm装饰小方格处理，不是将地面全部改铺150mm独立小砖。原600×600mm整砖继续作为未确认候选，每块对应4×4格；整砖边界实体2mm缝保持。新增decorative_grid_mm=150及确认语义，decorative_joint_mm=1.5、装饰缝色#9e988b仍为外观候选。
+用户要求卫生间新增白模及移动功能同步到“三维白模”，默认显示白模，精细预览作为进阶。网站根index.html跳到viewer/；viewer默认全屋轴测、墙砖参考关闭，侧栏标注进阶材质入口。保留原精细URL及其模式，不把精细渲染作为首次进入条件。
 
-surfaces.js在莱姆石本地DataTexture上按毫米尺度叠加浅色差分隔和轻微高度变化，使用像素覆盖抗锯齿，不制造深槽、不增加150mm实体拼接。增强/渐进共用；结构、面积、原600mm网格实体、吊顶/马桶/浴帘不变。配置同步model.rendering与preview-scene.surface_preview；离线固定入口offline/bathroom-offline.html已重新打包。无渲染或烘焙。
+新增viewer/bathroom-white.js读取最新精细GLB，筛选Shower、Aluminium ceiling和Limestone floor共58个网格，统一白色粗糙材质，复用源几何与浴帘230/2330mm标高；不重复引入墙体、马桶或瓷砖墙面。GLB与全屋均Y向上、Z沿平面Y，仅平移[-1.06,0,-1.225]米，禁止额外翻转Z。新增几何并入fixtures，随物件开关和含物件OBJ导出；地面白模用polygonOffset避免与已有结构地面闪烁。吊顶显示沿用顶板开关，隐藏显示面仍保留阴影。原结构/房间/面积数据不变，新增物件为展示几何，不回写结构墙体。
 
-离线资源一致性、原五组Node通过；新增检查150mm内部线位实际写入纹理且600mm实体规格保持。独立包经HTTP实际渲染，控制台无应用错误，证据output/v23-connected-partition/bathroom-150mm-divided-floor.jpg。file协议仍未由工具实测，沿用前述限制。此前600mm地砖说明仅指整砖候选，不能将用户回复150解释为整砖尺寸。
+白模使用原Three0.180 WebGL，新增同版本GLTFLoader及BufferGeometryUtils（npm three@0.180.0，MIT），不是把WebGPU精细渲染塞进白模。共享navigation.js改为基础three数学类型，兼容旧OrbitControls无公开pan方法的情况；保留空格拖动、方向键平移、WASD/QE/Shift/Esc及动态提示，进入漫游从卫生间室内候选视角开始，退出保留当前位置，轴测返回全屋。关闭阻碍近距离移动的5米最小距离，漫游无碰撞。渐进模式仍手动开始。
 
-## 空格平移与室内漫游（2026-12-08）
+离线新增offline/index.html作为默认白模单文件（约8.6MiB），内嵌权威model、最新GLB、可选墙砖源图、WebGL及导航代码，无旁边数据文件依赖；进阶链接到同目录bathroom-offline.html。build:offline同时生成两份。白模的图片/OBJ/数据在离线和GitHub Pages直接下载，本地普通网页仍保留归档功能；离线文件在localhost测试也不调用归档POST。浏览器file协议自动化限制仍存在，独立包使用HTTP验证加资源内嵌检查。
 
-用户选择空格拖动与室内漫游，并要求操作提示。新增共享navigation.js接入HTTP app.js和离线offline.js，避免两套快捷键行为分叉。普通模式左键旋转、按空格把左键映射为OrbitControls平移，松开恢复；右键、方向键平移及滚轮缩放保持。空格不触发页面滚动，表单/按钮的普通快捷键不被劫持。
-
-点击“进入室内漫游”从室内预设开始，WASD沿水平视线方向连续移动，Q升/E降，Shift加速，左键拖动仅改变朝向、不围绕物件旋转；空格拖动仍可平移。普通速度0.4m/s、加速1.2m/s为交互候选，使用每帧时间并限制后台时间跳变，斜向归一化。漫游暂停滚轮轨道缩放以免混用，Esc或按钮退出后恢复旋转/缩放；退出保留当前位置。自由观察，不含碰撞、人体高度约束或自动导航，不代表人体净空校验。
-
-按键松开、窗口失焦或页面隐藏会清除移动/空格状态，防止持续漂移。转头使用pointer capture，垂直视角限制避免翻转；画布底部随模式显示当前操作，侧栏保留完整提示。网页移动继续触发原相机变化流程，暂停渐进采样并取消未完成对比；不启用自动采样、不改模型/照明/面积。离线包已在offline/bathroom-offline.html重建，manifest.features记录space_drag_pan、first_person_walk和navigation_hints。
-
-验证：六组Node（含navigation.test.mjs）及离线嵌入一致性测试通过。导航测试覆盖空格映射/恢复、移动速度、Shift、松键、blur/hidden清理、原地转头及Esc退出。浏览器实际确认独立包与HTTP网页W/D移动使相机/目标共同平移；转头相机位置保持、目标改变；Esc恢复普通模式，侧栏及底部提示切换，无应用错误，渐进仍显示待手动开始。自动化输入在拖动前会释放按键，故空格和拖动的组合未在浏览器端完成可靠验证，空格按下/松开提示与状态切换已观察、映射行为由测试覆盖，不将普通旋转误报为平移成功。file协议仍受既有工具策略限制。截图output/v23-connected-partition/bathroom-navigation-preview.jpg。
+验证：58项Python、六组Node、精细离线校验及新增white-model.test.mjs通过。新增测试实际加载原GLB，核对58个筛选网格、全屋卫生间边界、帘布高度、白色无贴图、无重复墙/马桶、吊顶隐藏仍castShadow和默认墙砖关闭。浏览器实测网站根入口、白模物件位置、漫游移动与Esc/轴测返回、离线默认白模及含物件下载；下载OBJ含58个新增物件对象。旧缓存的viewer.js曾导致新界面配旧逻辑，已为入口添加版本参数；截图whole-house-bathroom-white.jpg。没有运行Blender、Cycles或烘焙。源码与离线包同步到GitHub，Pages默认入口按本节更新。

@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:offline": "node build-offline.mjs",
-    "test:offline": "npm run build:offline && node offline.test.mjs",
+    "build:offline": "node build-offline.mjs && node build-white-offline.mjs",
+    "test:offline": "npm run build:offline && node offline.test.mjs && node white-model.test.mjs",
     "build": "esbuild app.js --bundle --format=esm --target=es2022 --minify --outfile=dist/app.js --legal-comments=eof",
     "test": "node cutaway.test.mjs && node floors.test.mjs && node glaze.test.mjs && node joints.test.mjs && node layout.test.mjs && node navigation.test.mjs"
   },

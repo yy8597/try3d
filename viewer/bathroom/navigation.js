@@ -1,4 +1,4 @@
-import {MOUSE,Vector3} from 'three/webgpu';
+import {MOUSE,Vector3} from 'three';
 
 // Shared by HTTP and standalone viewers. Owns key state and first-person motion;
 // OrbitControls still owns ordinary orbit/pan/zoom and camera change events.
@@ -16,6 +16,16 @@ export function createNavigation(camera,controls,canvas,{button,hint,onEnter=()=
   if(hint)hint.textContent=walk?walkHint:space?'平移中：按住空格并用左键拖动，松开空格恢复旋转':orbitHint;
   canvas.dataset.navigation=walk?'walk':'orbit';canvas.dataset.spacePan=String(space);
  }
+ function pan(dx,dy){
+  if(controls.pan){controls.pan(dx,dy);return;}
+  // Legacy full-house OrbitControls has no public pan method.
+  camera.updateMatrixWorld();
+  const distance=camera.position.distanceTo(controls.target)*Math.tan(camera.fov*Math.PI/360);
+  const scale=2*distance/Math.max(1,canvas.clientHeight);
+  const shift=new Vector3().setFromMatrixColumn(camera.matrix,0).multiplyScalar(-dx*scale)
+   .add(new Vector3().setFromMatrixColumn(camera.matrix,1).multiplyScalar(dy*scale));
+  camera.position.add(shift);controls.target.add(shift);controls.update();
+ }
  function clear(){keys.clear();space=false;look=null;lastTime=null;refresh();}
  function setWalk(value){
   if(!controls.enabled)return;
@@ -28,7 +38,7 @@ export function createNavigation(camera,controls,canvas,{button,hint,onEnter=()=
   if(editable(event.target))return;
   if(event.code==='Space'){event.preventDefault();space=true;refresh();return;}
   const delta={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[event.key];
-  if(delta){event.preventDefault();onInteract();const speed=event.shiftKey?21:7;controls.pan(delta[0]*speed,delta[1]*speed);return;}
+  if(delta){event.preventDefault();onInteract();const speed=event.shiftKey?21:7;pan(delta[0]*speed,delta[1]*speed);return;}
   if(walk&&['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','ShiftLeft','ShiftRight'].includes(event.code)){
    event.preventDefault();keys.add(event.code);onInteract();
   }
