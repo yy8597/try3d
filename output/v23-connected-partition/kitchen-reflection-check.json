@@ -1,0 +1,67 @@
+{
+  "method": "same viewport/camera/exposure browser JPEG RGB difference, regions exclude edited fixtures; JPEG noise included, not radiometric validation",
+  "regions": {
+    "counter": [
+      150,
+      565,
+      330,
+      620
+    ],
+    "cabinet": [
+      180,
+      780,
+      400,
+      900
+    ],
+    "wall": [
+      270,
+      430,
+      460,
+      510
+    ]
+  },
+  "results": {
+    "return": {
+      "counter": {
+        "mean_abs_8bit": 0.0,
+        "p95_abs_8bit": 0.0
+      },
+      "cabinet": {
+        "mean_abs_8bit": 0.0,
+        "p95_abs_8bit": 0.0
+      },
+      "wall": {
+        "mean_abs_8bit": 0.0,
+        "p95_abs_8bit": 0.0
+      }
+    },
+    "hob_steel": {
+      "counter": {
+        "mean_abs_8bit": 0.394,
+        "p95_abs_8bit": 1.0
+      },
+      "cabinet": {
+        "mean_abs_8bit": 0.719,
+        "p95_abs_8bit": 2.0
+      },
+      "wall": {
+        "mean_abs_8bit": 0.166,
+        "p95_abs_8bit": 1.0
+      }
+    },
+    "devices_black": {
+      "counter": {
+        "mean_abs_8bit": 11.198,
+        "p95_abs_8bit": 22.0
+      },
+      "cabinet": {
+        "mean_abs_8bit": 0.493,
+        "p95_abs_8bit": 3.0
+      },
+      "wall": {
+        "mean_abs_8bit": 0.142,
+        "p95_abs_8bit": 1.0
+      }
+    }
+  }
+}

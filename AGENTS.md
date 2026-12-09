@@ -75,3 +75,7 @@
 - 卫生间淋浴白模配置bathroom-shower.json，建模脚本build_bathroom_shower.py；仅精细GLB，旧全屋/EEVEE/烘焙不含新道具。窗绿白分区、马桶和面积保持。道具更新后用GLB asset_sha256作为缓存版本，不能只用结构签名。
 
 - 修改全屋白模或离线默认入口时，先读[网页实时增强记录](docs/卫生间网页实时增强.md)“全屋白模统一物件、导航及默认入口”。全屋已同步精细GLB的58个新增卫生间网格，bathroom-white.js只平移坐标、不翻转Z；共享navigation.js需兼容Three0.180控制器。网站默认viewer/，离线默认offline/index.html，精细版为进阶；build:offline同时更新两份文件。历史“全屋未同步新道具”记录已由本轮替代。
+
+- 白模吊顶/厨房调整见实时增强文档“白模厨房灶台、窗顶吊顶与灯位”：model.rendering.white_model_ceiling为白模专用，按窗顶候选生成吊顶和顶灯标高，隐藏仍castShadow；浴帘仅白模平移-80mm。精细GLB继续原2590吊顶/帘高，不要假定已同步。F08双灶、F06烟机在右侧台面内，结构面积不改。
+
+- 修改厨房精细材质、墙砖分界或离线入口时，先读[厨房精细预览](docs/厨房精细预览.md)。配置kitchen.json与rendering.kitchen_preview；按锅架到烟机净距2/3派生分界，结构与面积保持，打包更新三份离线HTML。

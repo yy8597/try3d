@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {OBJExporter} from './vendor/OBJExporter.js';
-import {createFixtures} from './fixtures.js';
+import {createSuspendedCeilings} from './ceilings.js';
+import {createFixtures} from './fixtures.js?v=kitchen-flush-wall-1';
 import {createBathroomFinishes} from './finishes.js';
-import {createBathroomWhite} from './bathroom-white.js?v=white-navigation-2';
+import {createBathroomWhite} from './bathroom-white.js?v=kitchen-ceiling-1';
 import {createNavigation} from './bathroom/navigation.js';
 
 const data=window.WHITE_MODEL,host=document.querySelector('#canvas');
@@ -60,6 +61,9 @@ try {
   overlay.hidden=true;document.querySelector('#showLabels').checked=false;
  },onInteract:()=>{controls.autoRotate=false;document.querySelector('#rotate').setAttribute('aria-pressed','false');}});
  const lighting=data.rendering;
+ const suspended=createSuspendedCeilings(data);scene.add(suspended.root);
+ renderer.domElement.dataset.ceilingHeights=JSON.stringify(lighting.white_model_ceiling.rooms);
+ const setCeilingVisible=value=>{ceilingMaterial.colorWrite=value;ceilingMaterial.depthWrite=value;suspended.setVisible(value);};
  renderer.toneMappingExposure=lighting.exposure;
  const ceilingRing={role:'exterior',points_mm:lighting.ceiling.polygon_mm};
  const ceilingGeometry=new THREE.ShapeGeometry(shapes([ceilingRing]));
@@ -77,7 +81,7 @@ try {
  for(const spec of lighting.indoor_lighting.lights){
   const directIntensity=spec.intensity_candidate*lighting.indoor_direct_scale;
   const source=new THREE.SpotLight(spec.color,directIntensity,12,THREE.MathUtils.degToRad(lighting.indoor_beam_angle_deg/2),lighting.indoor_penumbra,2);
-  source.name=spec.id;source.position.copy(position(spec.position_mm,spec.mount_height_mm/1000));
+  source.name=spec.id;source.position.copy(position(spec.position_mm,suspended.lightHeight(spec.room_id)));
   source.target.position.copy(position(spec.position_mm,0));source.castShadow=spec.cast_shadow!==false;
   source.shadow.mapSize.set(1024,1024);source.shadow.camera.near=.05;source.shadow.camera.far=12;
   source.shadow.bias=-.0005;source.shadow.normalBias=.015;
@@ -100,7 +104,7 @@ try {
  data.issues.forEach(q=>{q.el=label(q.id,q.position_mm,2.75,'issue',q);const b=document.createElement('button');b.innerHTML=`<b>${q.id}</b><span>${q.title}</span>`;b.onclick=()=>select(q);q.button=b;document.querySelector('#issues').append(b);});
  function select(q){data.issues.forEach(i=>{i.button.classList.toggle('active',i===q);i.el.classList.toggle('active',i===q);});document.querySelector('#detail').textContent=q.detail;const offset=camera.position.clone().sub(controls.target);controls.target.copy(position(q.position_mm,.6));camera.position.copy(controls.target).add(offset);controls.update();}
  data.rooms.forEach(r=>{const div=document.createElement('div');div.innerHTML=`<span>${r.name}</span><span>≈ ${r.area_m2.toFixed(3)} m²</span>`;document.querySelector('#rooms').append(div);});
- function reset(){navigation.setWalk(false);const rect=host.getBoundingClientRect();camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();controls.target.set(0,.4,0);camera.position.copy(new THREE.Vector3(11,15,17).normalize().multiplyScalar(28*Math.max(1,1/camera.aspect)));controls.update();}
+ function reset(){camera.fov=38;navigation.setWalk(false);const rect=host.getBoundingClientRect();camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();controls.target.set(0,.4,0);camera.position.copy(new THREE.Vector3(11,15,17).normalize().multiplyScalar(28*Math.max(1,1/camera.aspect)));controls.update();}
  document.querySelector('#bathroom').onclick=()=>{
   navigation.setWalk(false);
   controls.minDistance=1.5;controls.target.copy(position([6200,1260],.85));
@@ -109,21 +113,26 @@ try {
   document.querySelector('#showLabels').checked=false;overlay.hidden=true;
   document.querySelector('#showLights').checked=false;lampMarkers.visible=false;controls.update();
  };
+ document.querySelector('#kitchen').onclick=()=>{
+  navigation.setWalk(false);controls.minDistance=.12;camera.fov=60;camera.updateProjectionMatrix();camera.position.copy(position([10630,4870],1.55));controls.target.copy(position([12500,4870],1.55));
+  document.querySelector('#cut').value='2600';clip.constant=2.601;document.querySelector('#cutValue').textContent='2600 mm · 完整';
+  document.querySelector('#showLabels').checked=false;overlay.hidden=true;controls.update();
+ };
  document.querySelector('#reset').onclick=reset;
  document.querySelector('#top').onclick=()=>{navigation.setWalk(false);controls.target.set(0,0,0);camera.position.set(0,28*Math.max(1,1/camera.aspect),.001);controls.update();};
  document.querySelector('#rotate').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(controls.autoRotate));};
  document.querySelector('#cut').oninput=e=>{clip.constant=Number(e.target.value)/1000+(e.target.value==='2600'?.001:0);renderer.shadowMap.needsUpdate=true;document.querySelector('#cutValue').textContent=e.target.value+' mm'+(e.target.value==='2600'?' · 完整':' · 剖切');};
  document.querySelector('#showLabels').onchange=e=>overlay.hidden=!e.target.checked;
- document.querySelector('#showCeiling').onchange=e=>{ceilingMaterial.colorWrite=e.target.checked;ceilingMaterial.depthWrite=e.target.checked;bathroomWhite.setCeilingVisible(e.target.checked);};
+ document.querySelector('#showCeiling').onchange=e=>{setCeilingVisible(e.target.checked);};
  document.querySelector('#export').onclick=async()=>{model.updateMatrixWorld(true);const text=`# V${data.version} provisional white model; OBJ units: metres; up: Y\n`+new OBJExporter().parse(model);await archive('white-model-metres.obj',text);const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=`v${data.version}-white-model-metres.obj`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
- document.querySelector('#exportFurnished').onclick=async()=>{const complete=new THREE.Group();complete.add(model.clone(),fixtures.clone());complete.children.forEach(q=>q.visible=true);complete.updateMatrixWorld(true);const text='# Provisional complete white model, fixtures included; units metres; Y up\n'+new OBJExporter().parse(complete);await archive('white-model-furnished-metres.obj',text);const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=`v${data.version}-white-model-furnished-metres.obj`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ document.querySelector('#exportFurnished').onclick=async()=>{const complete=new THREE.Group();complete.add(model.clone(),fixtures.clone(),suspended.root.clone());const oldPanels=complete.getObjectByName('bathroom_white_suspended_ceiling');if(oldPanels)oldPanels.removeFromParent();complete.children.forEach(q=>q.visible=true);complete.updateMatrixWorld(true);const text='# Provisional complete white model, fixtures included; units metres; Y up\n'+new OBJExporter().parse(complete);await archive('white-model-furnished-metres.obj',text);const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=`v${data.version}-white-model-furnished-metres.obj`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  document.querySelector('#snapshot').onclick=async()=>{renderer.render(scene,camera);const blob=await new Promise(resolve=>renderer.domElement.toBlob(resolve,'image/png'));await archive('white-model.png',blob);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`v${data.version}-white-model.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  new ResizeObserver(()=>{const {width,height}=host.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();}).observe(host);
  // Capture this room's actual surroundings once at full wall height for glaze reflections.
  // Only finish materials use the reflection probe; it does not add global ambient light.
  const reflectionTarget=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType});
  const probe=new THREE.CubeCamera(.05,30,reflectionTarget);probe.position.copy(position([6200,1260],1.4));
- const oldClip=clip.constant;clip.constant=2.601;ceilingMaterial.colorWrite=true;ceilingMaterial.depthWrite=true;
+ const oldClip=clip.constant;clip.constant=2.601;setCeilingVisible(true);
  // Match a bright daylight aperture to N01 for the reflection probe only.
  const windowSpec=data.openings.find(q=>q.id==='N01');
  const aperture=new THREE.Mesh(new THREE.PlaneGeometry(windowSpec.width_mm/1000,windowSpec.height_mm/1000),new THREE.MeshBasicMaterial({color:new THREE.Color(4,4,4),side:THREE.DoubleSide,toneMapped:false}));
@@ -132,7 +141,7 @@ try {
  const pmrem=new THREE.PMREMGenerator(renderer),reflection=pmrem.fromCubemap(reflectionTarget.texture);
  const finishMaterials=new Set();finishes.traverse(q=>{if(q.isMesh)finishMaterials.add(q.material);});
  for(const material of finishMaterials){material.envMap=reflection.texture;material.needsUpdate=true;}
- clip.constant=oldClip;ceilingMaterial.colorWrite=false;ceilingMaterial.depthWrite=false;
+ clip.constant=oldClip;setCeilingVisible(false);
  reflectionTarget.dispose();pmrem.dispose();renderer.shadowMap.needsUpdate=true;
  reset();
  function animate(){requestAnimationFrame(animate);navigation.update(performance.now());controls.update();renderer.domElement.dataset.camera=JSON.stringify({position:camera.position.toArray(),target:controls.target.toArray()});for(const l of labels){const p=l.point.clone().project(camera);l.el.style.left=(p.x*.5+.5)*host.clientWidth+'px';l.el.style.top=(-p.y*.5+.5)*host.clientHeight+'px';l.el.style.display=p.z>1||p.z< -1?'none':'';}renderer.render(scene,camera);}animate();

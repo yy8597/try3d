@@ -8,22 +8,23 @@
 <header><div><span class="eyebrow">户型验证 / V23</span><h1>三维白模</h1></div><p>卧室与卫生间隔墙已连接</p><a id="modelDownload" href="../output/v23-connected-partition/model.json" download="model.json">下载毫米数据 ↗</a></header>
 <main>
  <section class="stage" aria-label="可旋转三维模型">
-  <div class="toolbar"><button id="reset">轴测</button><button id="top">俯视</button><button id="bathroom">卫生间</button><button id="rotate" aria-pressed="false">自动旋转</button><button id="export">导出结构</button><button id="exportFurnished">导出含物件</button><button id="snapshot">保存图片</button></div>
+  <div class="toolbar"><button id="reset">轴测</button><button id="top">俯视</button><button id="bathroom">卫生间</button><button id="kitchen">厨房</button><button id="rotate" aria-pressed="false">自动旋转</button><button id="export">导出结构</button><button id="exportFurnished">导出含物件</button><button id="snapshot">保存图片</button></div>
   <div id="canvas"></div><div id="labels"></div>
   <div id="error" role="alert" hidden></div>
   <div class="stage-foot"><span id="navigationHint" role="status">左键旋转 · 空格＋左键平移 · 方向键平移 · 滚轮缩放</span></div>
  </section>
  <aside>
   <div class="section"><h2>进阶：卫生间精细预览</h2><p><a href="bathroom/">查看材质、光照与精细预览 ↗</a></p><p class="note">默认实时增强；渐进32采样手动切换、手动开始。旧烘焙试验保留，布局未更新。</p></div>
+  <div class="section"><h2>进阶：厨房精细预览</h2><p><a href="kitchen/">查看上下分区墙砖与木纹砖 ↗</a></p><p class="note">150mm方砖＋上部竖铺大砖，分界在锅架至烟机距离的三分之二；实时增强，保留白模入口。</p></div>
   <div class="section"><h2>移动与观察</h2><button id="walk" aria-pressed="false">进入室内漫游</button><p class="note">按住空格＋左键拖动平移。漫游：WASD移动，左键转头，Q升/E降，Shift加速，Esc退出。自由观察，不含碰撞。点击轴测返回全屋。</p></div><div class="section"><h2>可选墙砖参考</h2><label class="check"><input id="showFinishes" type="checkbox"> 显示亮面墙砖</label><p class="note">同侧靠窗淋浴段：浅绿小方砖；马桶背后和其余墙：400×800mm白砖竖铺。同侧绿白各980mm（1:1），马桶在白砖段居中暂定。真实瓷砖表面纹理＋釉面反射。点击“卫生间”查看局部。</p></div>
-  <div class="section"><h2>白模物件 <small>含卫生间新增细节 · 尺寸暂定</small></h2><label class="check"><input id="showFixtures" type="checkbox" checked> 显示卫浴、厨房与冰箱</label><p class="note">卫生间含花洒、挡水条、收拢浴帘、吊顶分板和地砖白模；厨房三扇玻璃门靠冰箱侧收拢；具体五金、物件尺寸与台面高度暂定，不扣地面面积。</p></div><div class="height"><span>已确认层高</span><strong>2600<small> mm</small></strong></div>
-  <div class="section"><h2>室内光源 <small>按红色标记 · 12处</small></h2><label class="check"><input id="indoorOn" type="checkbox" checked> 开启室内灯光</label><label for="brightness">总亮度 <output id="brightnessValue">100%</output></label><input id="brightness" type="range" min="0" max="200" step="10" value="100"><label for="softFill">柔和补光 <output id="softFillValue">45%</output></label><input id="softFill" type="range" min="0" max="100" step="5" value="45"><label class="check"><input id="showLights" type="checkbox" checked> 显示灯位</label><p class="note">灯位按截图估算；安装高度暂按2500mm，光色与亮度可调整。</p></div>
-  <div class="section"><label for="cut">查看墙高 <output id="cutValue">2600 mm · 完整</output></label><input id="cut" type="range" min="600" max="2600" step="100" value="2600"><p class="note">降低仅用于剖切查看，模型与导出始终保留2600。</p><label class="check"><input id="showCeiling" type="checkbox"> 显示遮光顶板与卫生间吊顶</label><p class="note">隐藏顶板后仍遮挡顶部光线，方便查看室内。顶板为采光示意面，未指定构造厚度。</p><label class="check"><input id="showLabels" type="checkbox" checked> 房间与暂定标记</label></div>
+  <div class="section"><h2>白模物件 <small>含卫生间新增细节 · 尺寸暂定</small></h2><label class="check"><input id="showFixtures" type="checkbox" checked> 显示卫浴、厨房与冰箱</label><p class="note">卫生间含花洒、挡水条、收拢浴帘、吊顶分板和地砖白模；厨房双灶与油烟机在右侧台面，窗右侧墙面新增热水器；三扇玻璃门靠冰箱侧收拢；具体五金、物件尺寸与台面高度暂定，不扣地面面积。</p></div><div class="height"><span>已确认层高</span><strong>2600<small> mm</small></strong></div>
+  <div class="section"><h2>室内光源 <small>按红色标记 · 12处</small></h2><label class="check"><input id="indoorOn" type="checkbox" checked> 开启室内灯光</label><label for="brightness">总亮度 <output id="brightnessValue">100%</output></label><input id="brightness" type="range" min="0" max="200" step="10" value="100"><label for="softFill">柔和补光 <output id="softFillValue">45%</output></label><input id="softFill" type="range" min="0" max="100" step="5" value="45"><label class="check"><input id="showLights" type="checkbox" checked> 显示灯位</label><p class="note">灯位按截图估算；安装高度暂按各区吊顶下40mm，光色与亮度可调整。</p></div>
+  <div class="section"><label for="cut">查看墙高 <output id="cutValue">2600 mm · 完整</output></label><input id="cut" type="range" min="600" max="2600" step="100" value="2600"><p class="note">降低仅用于剖切查看，模型与导出始终保留2600。</p><label class="check"><input id="showCeiling" type="checkbox"> 显示吊顶与遮光顶板</label><p class="note">隐藏顶板后仍遮挡顶部光线，方便查看室内。吊顶按窗框上沿：卧室2310、卫生间/干区2340、餐厅/厨房2330mm，窗台900仍暂定；顶灯在吊顶下40mm。浴帘整体降低80mm，帘杆2300mm，距吊顶40mm。</p><label class="check"><input id="showLabels" type="checkbox" checked> 房间与暂定标记</label></div>
   <div class="section"><h2>尺寸依据</h2><dl><dt>总外廓</dt><dd>12800 × 6930</dd><dt>卫生间净尺寸</dt><dd>1720 × 1960</dd><dt>W05 厚 / W11右段长</dt><dd>130 / 2140</dd></dl><p class="note">数字确认与墙边关联分别记录。其余墙位插值为暂定。</p><h2 style="margin-top:18px">已确认窗高</h2><dl id="windowHeights"></dl><p class="note">窗台仍暂按900mm，窗顶由窗台＋已确认窗高推导。</p></div>
   <div class="section"><h2><span class="dot"></span> 暂定与冲突 <span class="count"></span></h2><div id="issues"></div><div id="detail" aria-live="polite">卧室与卫生间隔墙已连接。点击暂定项查看其余待核对内容。</div></div>
   <div class="section"><h2>本版地面面积 <small>候选</small></h2><div id="rooms"></div><p class="note">按本版统一毫米闭环重算；历史面积保留在V21。层高暂按地面至墙顶，无楼板厚度。</p></div>
  </aside>
 </main>
-<script src="../output/v23-connected-partition/model-data.js"></script>
-<script type="module" src="viewer.js?v=white-navigation-2"></script>
+<script src="../output/v23-connected-partition/model-data.js?v=kitchen-flush-wall-1"></script>
+<script type="module" src="viewer.js?v=kitchen-flush-wall-1"></script>
 </body></html>

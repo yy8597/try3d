@@ -30,8 +30,12 @@ class BathroomPreviewTests(unittest.TestCase):
   m=json.loads((OUT.parent/'model.json').read_text());old=json.loads((OUT.parent/'history/before-bathroom-progressive/model.json').read_text())
   for key in ['walls','solids','rooms','openings']:self.assertEqual(m[key],old[key],key)
   for item in old['fixture_layout']['items']:
-   if item['id']!='F01':self.assertEqual(next(q for q in m['fixture_layout']['items'] if q['id']==item['id']),item)
-  signature=hashlib.sha256(json.dumps({k:m[k] for k in ['walls','solids','rooms','openings','fixture_layout']},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+   if item['id'] not in {'F01','F06'}:self.assertEqual(next(q for q in m['fixture_layout']['items'] if q['id']==item['id']),item)
+  # Kitchen-only props changed; bathroom GLB still corresponds to this archived full-house input.
+  source=json.loads((OUT.parent/'history/before-kitchen-ceiling/model.json').read_text())
+  for key in ['walls','solids','rooms','openings']:self.assertEqual(m[key],source[key])
+  self.assertEqual(next(q for q in m['fixture_layout']['items'] if q['id']=='F01'),next(q for q in source['fixture_layout']['items'] if q['id']=='F01'))
+  signature=hashlib.sha256(json.dumps({k:source[k] for k in ['walls','solids','rooms','openings','fixture_layout']},sort_keys=True,separators=(',',':')).encode()).hexdigest()
   self.assertEqual(signature,self.scene['geometry_signature_sha256'])
   config=m['rendering']['bathroom_progressive_preview'];self.assertEqual(config['geometry_invariants']['white_tile_mm'],[400,800])
   self.assertTrue(config['geometry_invariants']['ceiling_opaque']);self.assertFalse(config['geometry_invariants']['floor_area_changed'])

@@ -1,5 +1,5 @@
 {
-  "revision": "V23-white-fixtures-3",
+  "revision": "V23-white-fixtures-8",
   "unit": "mm",
   "style": "untextured_white_massing",
   "placement_basis": "existing original drawing symbols registered to current dimension-driven plan; item dimensions, door state and clearances not measured",
@@ -86,7 +86,7 @@
       "box_mm": [
         10620,
         3630,
-        12500,
+        12520,
         5400
       ],
       "height_mm": 850,
@@ -97,11 +97,11 @@
           3630
         ],
         [
-          12500,
+          12520,
           3630
         ],
         [
-          12500,
+          12520,
           5400
         ],
         [
@@ -126,7 +126,14 @@
       "status": "provisional_dimensions_and_placement",
       "source": "user requested objects; placement follows original floorplan symbols",
       "counts_as_wall": false,
-      "subtract_from_floor_area": false
+      "subtract_from_floor_area": false,
+      "right_edge_connection": {
+        "wall": "ROOM-06_east",
+        "wall_face_x_mm": 12520,
+        "gap_mm": 0,
+        "status": "user_confirmed_flush_to_wall",
+        "finish_overlap": "fine_preview_tiles_and_enamel_cover_wall_join"
+      }
     },
     {
       "id": "F05",
@@ -154,17 +161,45 @@
       "name": "厨房油烟机",
       "room_id": "ROOM-06",
       "box_mm": [
-        11920,
-        4490,
+        12050,
+        4210,
         12500,
-        5290
+        5010
       ],
-      "bottom_mm": 1770,
-      "height_mm": 2500,
+      "bottom_mm": 1593,
+      "height_mm": 2300,
       "status": "provisional_dimensions_and_placement",
-      "source": "user requested objects; placement follows original floorplan symbols",
+      "source": "用户：灶台和油烟机一起向窗台平移，与窗下橱柜外侧基本对齐；靠窗边Y4210，精确产品安装仍暂定",
       "counts_as_wall": false,
-      "subtract_from_floor_area": false
+      "subtract_from_floor_area": false,
+      "placement_basis": {
+        "direction": "towards_N03_window_negative_plan_y",
+        "translation_mm": [
+          0,
+          -280
+        ],
+        "aligned_counter_id": "F04",
+        "aligned_counter_front_y_mm": 4210,
+        "alignment": "window_side_edge_aligned_with_window_counter_outer_front",
+        "status": "user_requested_alignment_exact_product_placement_provisional"
+      },
+      "installation_height_basis": {
+        "hood_type": "top_extraction_massing_candidate",
+        "hob_fixture_id": "F08",
+        "hob_support_surface_mm": 890,
+        "lowest_hood_point_mm": 1590,
+        "clearance_mm": 700,
+        "reference_range_mm": [
+          650,
+          750
+        ],
+        "previous_clearance_mm": 877,
+        "collector_translation_mm": -177,
+        "chimney_top_mm": 2300,
+        "source_url": "https://igw.robam.com/service/category/1.html",
+        "status": "provisional_pending_selected_product_installation_manual",
+        "note": "bottom_mm is collector housing bottom; underside grille projects 3mm below it. Upper chimney extends to unchanged top."
+      }
     },
     {
       "id": "F07",
@@ -180,6 +215,78 @@
       "height_mm": 1850,
       "status": "provisional_dimensions_and_placement",
       "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F08",
+      "kind": "hob",
+      "name": "厨房双灶白模",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        11950,
+        4210,
+        12520,
+        5010
+      ],
+      "height_mm": 870,
+      "bottom_mm": 850,
+      "parent_fixture_id": "F04",
+      "aligned_fixture_id": "F06",
+      "status": "provisional_dimensions_and_placement",
+      "source": "用户：灶台和油烟机一起向窗台平移，与窗下橱柜外侧基本对齐；靠窗边Y4210，精确产品安装仍暂定",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false,
+      "placement_basis": {
+        "direction": "towards_N03_window_negative_plan_y",
+        "translation_mm": [
+          0,
+          -280
+        ],
+        "aligned_counter_id": "F04",
+        "aligned_counter_front_y_mm": 4210,
+        "alignment": "window_side_edge_aligned_with_window_counter_outer_front",
+        "status": "user_requested_alignment_exact_product_placement_provisional"
+      },
+      "burner_center_x_mm": 12210.0,
+      "right_edge_connection": {
+        "wall": "ROOM-06_east",
+        "wall_face_x_mm": 12520,
+        "gap_mm": 0,
+        "status": "user_confirmed_flush_to_wall",
+        "finish_overlap": "fine_preview_tiles_and_enamel_cover_wall_join"
+      }
+    },
+    {
+      "id": "F09",
+      "kind": "water_heater",
+      "name": "厨房窗墙热水器",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        11600,
+        3620,
+        12000,
+        3840
+      ],
+      "bottom_mm": 1500,
+      "height_mm": 2150,
+      "orientation": "back_against_N03_window_wall_front_positive_plan_y",
+      "status": "provisional_dimensions_and_placement",
+      "source": "用户要求窗墙增加热水器，白模与精细预览共用；先放窗右侧实体墙，不遮窗",
+      "placement_basis": {
+        "wall": "N03_window_wall",
+        "side": "right_of_window",
+        "body_size_mm": [
+          400,
+          220,
+          650
+        ],
+        "window_right_mm": 11420,
+        "horizontal_clearance_to_window_mm": 180,
+        "type": "rectangular_wall_mounted_appearance_candidate",
+        "connections": "short_visual_water_stubs_only_no_installation_routing",
+        "status": "product_type_dimensions_mounting_and_pipe_route_unconfirmed"
+      },
       "counts_as_wall": false,
       "subtract_from_floor_area": false
     }

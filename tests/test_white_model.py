@@ -96,8 +96,8 @@ class WhiteModelTests(unittest.TestCase):
 
     def test_fixture_footprints_do_not_become_walls_or_change_floor_area(self):
         model=build(self.source,connect_partition=True)
-        fixtures=model['fixture_layout']['items'];self.assertEqual(len(fixtures),7)
-        self.assertEqual({q['kind'] for q in fixtures},{'toilet','counter','sliding_door','kitchen_counter','sink','hood','fridge'})
+        fixtures=model['fixture_layout']['items'];self.assertEqual(len(fixtures),9)
+        self.assertEqual({q['kind'] for q in fixtures},{'toilet','counter','sliding_door','kitchen_counter','sink','hood','fridge','hob','water_heater'})
         for q in fixtures:
             self.assertFalse(q['counts_as_wall']);self.assertFalse(q['subtract_from_floor_area'])
             a,b,c,d=q['box_mm']

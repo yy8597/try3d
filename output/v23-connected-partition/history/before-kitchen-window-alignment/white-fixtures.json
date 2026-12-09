@@ -1,0 +1,209 @@
+{
+  "revision": "V23-white-fixtures-4",
+  "unit": "mm",
+  "style": "untextured_white_massing",
+  "placement_basis": "existing original drawing symbols registered to current dimension-driven plan; item dimensions, door state and clearances not measured",
+  "items": [
+    {
+      "id": "F01",
+      "kind": "toilet",
+      "name": "卫生间马桶",
+      "room_id": "ROOM-02",
+      "box_mm": [
+        6360,
+        1550,
+        7040,
+        1950
+      ],
+      "height_mm": 800,
+      "orientation": "cistern_against_right_wall_facing_left",
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested adjustment to equal-width green/white wall sections; centred in white segment as placement candidate",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false,
+      "placement_status": "white_segment_centre_candidate_not_measured_installation",
+      "placement_basis": {
+        "white_segment_y_mm": [
+          1260,
+          2240
+        ],
+        "centre_y_mm": 1750,
+        "shift_y_mm": 50,
+        "white_segment_side_clearance_mm": 290,
+        "size_and_orientation_unchanged": true
+      }
+    },
+    {
+      "id": "F02",
+      "kind": "counter",
+      "name": "干区台面",
+      "room_id": "ROOM-03",
+      "box_mm": [
+        6460,
+        2390,
+        7040,
+        3570
+      ],
+      "height_mm": 850,
+      "thickness_mm": 40,
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F03",
+      "kind": "sliding_door",
+      "name": "厨房三扇玻璃移门",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        10490,
+        3630,
+        10580,
+        5400
+      ],
+      "height_mm": 2100,
+      "display_state": "stacked_open_near_fridge_candidate",
+      "status": "provisional_dimensions_and_placement",
+      "source": "用户：厨房三折移门是玻璃的，靠冰箱放置；按三扇叠放预览，具体折叠或联动五金待定",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false,
+      "panel_count": 3,
+      "material": "clear_glass_with_white_frame",
+      "material_status": "user_confirmed",
+      "panel_count_status": "user_confirmed",
+      "stack_side": "plan_y_min_near_fridge",
+      "stack_side_status": "user_confirmed",
+      "adjacent_fixture_id": "F07",
+      "mechanism": "three_panel_sliding_stack_candidate",
+      "mechanism_status": "provisional"
+    },
+    {
+      "id": "F04",
+      "kind": "kitchen_counter",
+      "name": "厨房L形台面",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        10620,
+        3630,
+        12500,
+        5400
+      ],
+      "height_mm": 850,
+      "thickness_mm": 40,
+      "polygon_mm": [
+        [
+          10620,
+          3630
+        ],
+        [
+          12500,
+          3630
+        ],
+        [
+          12500,
+          5400
+        ],
+        [
+          11920,
+          5400
+        ],
+        [
+          11920,
+          4210
+        ],
+        [
+          10620,
+          4210
+        ]
+      ],
+      "sink_cutout_mm": [
+        10870,
+        3730,
+        11570,
+        4100
+      ],
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F05",
+      "kind": "sink",
+      "name": "厨房水槽",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        10870,
+        3730,
+        11570,
+        4100
+      ],
+      "height_mm": 850,
+      "basin_depth_mm": 200,
+      "tap_height_mm": 1100,
+      "parent_fixture_id": "F04",
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F06",
+      "kind": "hood",
+      "name": "厨房油烟机",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        12050,
+        4490,
+        12500,
+        5290
+      ],
+      "bottom_mm": 1770,
+      "height_mm": 2300,
+      "status": "provisional_dimensions_and_placement",
+      "source": "用户红线：灶台与油烟机放在右侧台面上；红线对应台面内侧X11920，准确产品尺寸和摆位暂定",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F07",
+      "kind": "fridge",
+      "name": "餐厅冰箱",
+      "room_id": "ROOM-05",
+      "box_mm": [
+        9810,
+        3630,
+        10450,
+        4280
+      ],
+      "height_mm": 1850,
+      "status": "provisional_dimensions_and_placement",
+      "source": "user requested objects; placement follows original floorplan symbols",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    },
+    {
+      "id": "F08",
+      "kind": "hob",
+      "name": "厨房双灶白模",
+      "room_id": "ROOM-06",
+      "box_mm": [
+        11950,
+        4490,
+        12470,
+        5290
+      ],
+      "height_mm": 870,
+      "bottom_mm": 850,
+      "parent_fixture_id": "F04",
+      "aligned_fixture_id": "F06",
+      "status": "provisional_dimensions_and_placement",
+      "source": "用户红线：灶台与油烟机放在右侧台面上；红线对应台面内侧X11920，准确产品尺寸和摆位暂定",
+      "counts_as_wall": false,
+      "subtract_from_floor_area": false
+    }
+  ],
+  "excluded_from_structural_obj": true,
+  "complete_model_export_includes_fixtures": true
+}

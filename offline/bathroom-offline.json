@@ -1,8 +1,8 @@
 {
   "revision": "V23-bathroom-offline-1",
   "file": "bathroom-offline.html",
-  "bytes": 7625950,
-  "built_at": "2026-12-08T06:59:47.142Z",
+  "bytes": 7633352,
+  "built_at": "2026-12-09T08:06:45.142Z",
   "asset_sha256": "7149d145e360fe4811fb64fc7cfa356a59a0519d02ac7da92c9425353b6ec38d",
   "geometry_signature_sha256": "043ddf2183db1cf8f33c564fba49b239f55debb047fa0013d3d9f1f9a0437138",
   "mode": "enhanced",

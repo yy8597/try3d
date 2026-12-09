@@ -17,9 +17,10 @@ let html=await readFile(resolve(root,'viewer/index.html'),'utf8');
 html=html.replace(/<script type="importmap">[\s\S]*?<\/script>/,'')
  .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+readStyle+'</style>');
 // Inline the same viewer and data; the advanced preview remains a sibling file.
-html=html.replace(/<script src="[^\"]*model-data.js"><\/script>/,()=>`<script>window.WHITE_MODEL=${json(data)};window.WHITE_BATHROOM_CONFIG=${json(config)};window.WHITE_BATHROOM_ASSET=${json(model)};window.WHITE_ASSETS=${json(assets)};</script>`)
+html=html.replace(/<script src="[^\"]*model-data.js(?:\?[^"]*)?"><\/script>/,()=>`<script>window.WHITE_MODEL=${json(data)};window.WHITE_BATHROOM_CONFIG=${json(config)};window.WHITE_BATHROOM_ASSET=${json(model)};window.WHITE_ASSETS=${json(assets)};</script>`)
  .replace(/<script type="module" src="viewer.js[^"]*"><\/script>/,()=>'<script>'+bundle.outputFiles[0].text.replace(/<\//g,'<\\/')+'</script>')
  .replace('href="bathroom/"','href="bathroom-offline.html"')
+ .replace('href="kitchen/"','href="kitchen-offline.html"')
  .replace('默认实时增强；渐进32采样手动切换、手动开始。旧烘焙试验保留，布局未更新。','进阶离线版提供实时增强材质预览；渐进与旧烘焙入口保留在原网页。');
 await writeFile(resolve(root,'offline/index.html'),html);
 console.log('offline/index.html: default whole-house white model, advanced bathroom is a sibling link.');

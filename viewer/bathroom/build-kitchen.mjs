@@ -1,0 +1,17 @@
+import {build} from 'esbuild';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {dirname,resolve} from 'node:path';
+const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'../..');
+const result=await build({entryPoints:[resolve(root,'viewer/kitchen/app.js')],nodePaths:[resolve(here,'node_modules')],bundle:true,format:'iife',target:'es2022',minify:true,legalComments:'inline',write:false});
+await mkdir(resolve(root,'viewer/kitchen/dist'),{recursive:true});
+await writeFile(resolve(root,'viewer/kitchen/dist/app.js'),result.outputFiles[0].text);
+const model=await readFile(resolve(root,'output/v23-connected-partition/model.json'),'utf8');
+const data=JSON.parse(model),woodImage=await readFile(resolve(root,data.rendering.kitchen_preview.floor.albedo));
+const woodURI='data:image/png;base64,'+woodImage.toString('base64');
+const readFileStyle=await readFile(resolve(root,'viewer/bathroom/style.css'),'utf8');
+let html=await readFile(resolve(root,'viewer/kitchen/index.html'),'utf8');
+html=html.replace('<link rel="stylesheet" href="../bathroom/style.css">',()=>'<style>'+readFileStyle+'</style>');
+html=html.replace('href="../"','href="index.html"').replace(/<script type="module" src="dist\/app.js[^"]*"><\/script>/,()=>'<script>window.KITCHEN_MODEL='+JSON.stringify(JSON.parse(model)).replace(/</g,'\\u003c')+';window.KITCHEN_WOOD_TEXTURE='+JSON.stringify(woodURI)+';</script><script>'+result.outputFiles[0].text.replace(/<\//g,'<\\/')+'</script>');
+await writeFile(resolve(root,'offline/kitchen-offline.html'),html);
+console.log('Kitchen web and standalone preview built.');

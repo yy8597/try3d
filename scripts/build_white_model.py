@@ -194,9 +194,19 @@ def build(baseline, connect_partition=False):
             bounce_fill_intensity=.45,indoor_direct_scale=.7,indoor_beam_angle_deg=140,indoor_penumbra=1,
             exposure=1.05,fill_basis='soft ambient approximation of diffuse wall/ceiling interreflection; not extra roof transmission')
         model['rendering']['indoor_lighting']=json.loads((ROOT/'references/lighting/indoor-lights.json').read_text())
+        # White preview only: derived window heads are candidates while sills remain provisional.
+        window_for_room={'ROOM-01':'N04','ROOM-02':'N01','ROOM-03':'N01','ROOM-04':'N05','ROOM-05':'N02','ROOM-06':'N03'}
+        window_by_id={q['id']:q for q in openings}
+        model['rendering']['white_model_ceiling']=dict(revision='V23-window-head-ceiling-1',
+            scope='whole_house_white_only',show_surface_by_default=False,cast_shadow_when_hidden=True,
+            thickness_mm=20,light_offset_below_mm=40,status='derived_from_provisional_900mm_sill_not_confirmed_installation',
+            rooms=[dict(room_id=room,window_id=win,underside_mm=window_by_id[win]['head_mm']) for room,win in window_for_room.items()],
+            curtain_adjustment_mm=-80,curtain_adjustment_status='user_confirmed_white_model',conflicts=[])
+
         model['rendering']['bathroom_baked_preview']=json.loads((ROOT/'references/finishes/bathroom-baked.json').read_text())
         model['rendering']['bathroom_progressive_preview']=json.loads((ROOT/'references/finishes/bathroom-progressive.json').read_text())
         model['rendering']['bathroom_shower_preview']=json.loads((ROOT/'references/fixtures/bathroom-shower.json').read_text())
+        model['rendering']['kitchen_preview']=json.loads((ROOT/'references/finishes/kitchen.json').read_text())
         model['rendering']['bathroom_surface_preview']=json.loads((ROOT/'references/finishes/bathroom-surfaces.json').read_text())
         model['rendering']['bathroom_realtime_preview']=json.loads((ROOT/'references/finishes/bathroom-realtime.json').read_text())
         model['rendering']['bathroom_eevee_preview']=json.loads((ROOT/'references/finishes/bathroom-eevee.json').read_text())

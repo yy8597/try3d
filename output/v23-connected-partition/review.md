@@ -193,3 +193,168 @@ OBJ/预览通过查看器导出后归档到本目录；重建数据后如几何�
 离线新增offline/index.html作为默认白模单文件（约8.6MiB），内嵌权威model、最新GLB、可选墙砖源图、WebGL及导航代码，无旁边数据文件依赖；进阶链接到同目录bathroom-offline.html。build:offline同时生成两份。白模的图片/OBJ/数据在离线和GitHub Pages直接下载，本地普通网页仍保留归档功能；离线文件在localhost测试也不调用归档POST。浏览器file协议自动化限制仍存在，独立包使用HTTP验证加资源内嵌检查。
 
 验证：58项Python、六组Node、精细离线校验及新增white-model.test.mjs通过。新增测试实际加载原GLB，核对58个筛选网格、全屋卫生间边界、帘布高度、白色无贴图、无重复墙/马桶、吊顶隐藏仍castShadow和默认墙砖关闭。浏览器实测网站根入口、白模物件位置、漫游移动与Esc/轴测返回、离线默认白模及含物件下载；下载OBJ含58个新增物件对象。旧缓存的viewer.js曾导致新界面配旧逻辑，已为入口添加版本参数；截图whole-house-bathroom-white.jpg。没有运行Blender、Cycles或烘焙。源码与离线包同步到GitHub，Pages默认入口按本节更新。
+
+## 白模厨房灶台、窗顶吊顶与灯位（2026-12-09）
+
+按用户红线将F06油烟机缩回厨房右侧台面内，范围X12050～12500/Y4490～5290mm，底1770、顶2300；新增F08双灶，台面范围X11950～12470/Y4490～5290，底850、面870mm。红线按右侧台面内沿X11920理解，油烟机与双灶均不越过该线；产品规格/准确安装位置仍候选。F06与F08沿Y共用4890中心，油烟机顶部距厨房吊顶30mm。增加“厨房”观察按钮，60度视角查看灶台与油烟机。
+
+白模新增各房间吊顶，完成面按窗框上沿：ROOM-01/04=2310、ROOM-02/03=2340、ROOM-05/06=2330mm；无窗干区继承卫生间。窗高已确认、窗台900仍候选，因此这些安装标高是派生候选。吊顶厚20mm暂定，不改变2600墙高、墙体和地面面积。新字段model.rendering.white_model_ceiling由build_white_model.py重建，含房间/窗ID、完成面、灯下移40mm及浴帘修正。12处顶光平面位置保持，在白模中由该字段计算为吊顶下40mm；源indoor-lights.json的2500mm保留作旧精细场景输入。
+
+viewer/ceilings.js集中构建6个房间吊顶，默认关闭colorWrite/depthWrite但保留castShadow和双面深度阴影；显示开关不改变遮光。原2600遮光顶板仍在；白模不再显示旧2590卫生间分板，显示新2340完成面。吊顶是展示/光照候选，不计结构OBJ；含物件OBJ加入本轮6区吊顶，并移除旧2590卫生间分板，避免混入旧标高。
+
+用户确认浴帘杆及帘布整体降低80mm，杆高2300，距新吊顶40mm，帘布150～2250mm。白模bathroom-white.js只对Shower_curtain网格矩阵Y平移-0.08m，不动花洒/挡水条/马桶。作用于全屋网页、白模离线及含物件OBJ；本轮按“白模”范围实施，精细GLB/原2590吊顶和旧帘高保留，没有运行Blender/渲染/烘焙。其完整户型签名仍对应history/before-kitchen-ceiling/model.json，厨房独立调整不意味着卫生间GLB失效；测试核对墙、房间、开口和F01与该快照一致。
+
+修改前model及物件配置保存在history/before-kitchen-ceiling/，用户截图references/fixtures/kitchen-hob-ceiling-marks.png。复现：`.venv312/bin/python scripts/connect_bathroom_partition.py`，`npm --prefix viewer/bathroom run test:offline`。58项Python和离线校验通过，新增实际网格检查灶台/烟机在红线右侧且低于吊顶、六区完成面、灯低于吊顶、隐藏保留阴影和浴帘降低80mm。重建两份offline文件；精细资产不改。
+
+浏览器检查：厨房局部可同时看到双灶和烟机，吊顶开关可显示/隐藏；默认隐藏状态和6区高度DOM记录已核对，无应用错误。含物件OBJ实际重导包含F08及6区新吊顶，不含旧Aluminium分板。单文件白模经HTTP载入成功；file协议仍受自动化工具限制。预览图：output/v23-connected-partition/kitchen-hob-ceiling.jpg。六组Node检查全部通过。
+
+## 厨房灶台与烟机向窗台对齐（2026-12-09）
+
+用户要求两者一起向窗台平移，与窗下橱柜外侧基本对齐。以F04窗下台面外沿Y4210mm作为对齐基准（柜体外沿约4192mm，18mm台面挑出），F06/F08同时沿平面Y负方向移动280mm：Y4490～5290改为4210～5010，中心Y4890改为4610；X、宽深、高度保持，靠窗端同齐。不是与窗边墙Y3630对齐，也没有把灶具推入窗下柜体。准确产品及安全安装净距仍候选。
+
+配置revision=V23-white-fixtures-5，placement_basis记录方向、位移、F04和对齐基准。修改前配置/model/review位于history/before-kitchen-window-alignment/。重建model/model-data，重打两份离线包，浏览器检查厨房并实际重导含物件OBJ；截图kitchen-window-alignment.jpg。58项Python及离线检查通过，实际网格新增检查F06/F08靠窗边为Y4210；墙体、窗、吊顶、灯及面积保持。复现仍使用connect_bathroom_partition.py与npm run test:offline，不渲染或烘焙。
+
+缓存核验：首次导出发现旧model-data缓存，入口数据脚本新增?v=kitchen-window-2，离线构建匹配带参数脚本后重新内嵌。刷新后实际OBJ顶点已核对两者Y4210～5010mm，截图已换为新位置。
+
+
+## 顶吸油烟机安装净距调整（2026-12-09）
+
+用户反馈油烟机过高，参考[老板官方服务说明](https://igw.robam.com/service/category/1.html)中欧式顶吸650～750mm（至灶具锅架）的范围，本白模暂取700mm；不是所有型号通用的施工标准，具体机型、燃气灶说明书及安装要求确定后复核。F08锅架最高890mm，原F06最低1767mm，净距877mm；现最低1590mm，净距700mm，集烟罩下移177mm。F06 bottom_mm=1593为罩体底，原格栅低3mm；顶部2300保持，烟管相应延长，不将整个烟机等比例缩放。平面Y4210～5010和窗台对齐关系、灶台、吊顶、墙体与地面面积保持。
+
+配置revision=V23-white-fixtures-6，installation_height_basis分别记录锅架面、最低点、净距、参考范围/来源及型号待定状态。修改前数据见history/before-hood-height/。重建model/model-data，入口缓存版本hood-height-1，更新两份离线HTML及含物件OBJ。复现：connect_bathroom_partition.py、Python unittest与npm run test:offline；实际网格检查最低烟机面到最高锅架700mm。未执行渲染或烘焙。
+
+本轮验证：58项Python及离线/实际网格检查通过；浏览器查看厨房并重导含物件OBJ，顶点净距实测700mm，烟管顶2300mm。截图output/v23-connected-partition/kitchen-hood-height.jpg。
+
+
+## 厨房精细预览（2026-12-09）
+
+新增viewer/kitchen/与offline/kitchen-offline.html，全屋白模保持默认、侧栏加入厨房进阶入口。下部150mm白方砖，上部400×800mm竖铺候选至2330mm吊顶；分隔按锅架890至烟机1590mm的2/3，派生1356.6667mm。地面为疏淡、粗细变化、少量小木结木纹砖，200×1200mm/浅自然橡木色/1/3错缝暂定。近齐平浅缝，实体砖裁开N03窗孔；F06/F08位置和700mm净距保持。
+
+配置references/finishes/kitchen.json同步至rendering.kitchen_preview，精细几何/材质与原结构分开，不改地面面积或结构OBJ。采用与卫生间一致的Three0.187/GTAO/SSR及完整房间反射方式，默认实时增强、拖动70%、停止100%，支持近墙穿透保留光照、共享平移和漫游、下载PNG；本轮厨房仅增强/基础模式，卫生间渐进保留。不做烘焙，木纹本地程序生成而非实物扫描。新增实际网格及独立HTML测试，复现与候选口径详见[厨房精细预览](../../../docs/厨房精细预览.md)。
+
+验证结果：58项Python、原离线/白模及新增厨房实际网格检查通过。浏览器实际验证网页与HTTP载入的独立HTML、方向键平移、WASD漫游与Esc退出、增强/基础切换、穿墙开关及PNG下载（kitchen-detail.png）。静止状态曾观测RAF间隔约8.4ms，只是前台刷新间隔，不作为GPU耗时或固定帧率保证。未以工具实测file协议。
+
+
+## 木纹砖灰块与映射修正（2026-12-09）
+
+用户截图references/fixtures/kitchen-floor-depth-conflict.png出现大片灰色遮挡。实际地砖顶面和floor_grout顶面原均为Y=0，存在共面深度冲突；不是用户指定的砖色拼花。先新增实际几何回归检查（砖面必须高于底板至少0.15mm），原实现稳定失败；再将填缝底板降低0.2mm，砖面仍0，浏览器近景灰块消失。该间隔由kitchen.json的floor.grout_recess_mm驱动，保持浅缝。
+
+补充按实际200×1200mm进行平面UV映射，裁砖只截取原砖纹理、不把整幅纹理拉伸至裁后尺寸；木纹沿长边，适度增加细纹对比并缩小不同砖的底色差异。新增“地面近景”按钮，保留原视角/导航。配置revision=V23-kitchen-detail-2，入口bundle版本kitchen-wood-3；重建model与三份离线HTML。墙体、分界1357、烟机700净距与地面面积不变。纹理仍为程序材质候选，未替换为实物扫描。
+
+验证：厨房实际网格检查增加非共面与米制UV断言，原有离线/白模检查通过；浏览器地面近景截图output/v23-connected-partition/kitchen-wood-fixed.jpg，已看到灰色拼块消失。不运行Blender或烘焙。复现仍为connect_bathroom_partition.py与npm run test:offline。
+
+
+## 仿木地板混宽与铺向纠正（2026-12-09）
+
+用户明确“宽度大小不一”指木地板外观的板宽变化。将原等宽200mm/沿平面Y方向铺设替换为沿平面X，旋转90°、平行窗下台面。宽窄板按120/200/160/240/160/200/120/240mm序列混铺，长1200mm、1/3错缝；方向改变和混宽为用户要求，具体宽长数值仍暂定。木纹顺板长，裁砖米制UV仍保留；补充少量小木结和柔和板间色差。
+
+配置V23-kitchen-detail-3，floor.plank_widths_mm/plank_length_mm/long_axis分别记录板宽序列、长度及方向；旧floor.tile_mm已由新字段替代。测试验证至少三种实际板宽和纹理沿X轴长边，保留无共面冲突、窗孔、墙砖分界及700mm净距检查。重建model、网页及三份离线HTML，原结构/面积保持。截图kitchen-mixed-width.jpg；浏览器地面近景核对横向板缝及木纹。
+
+
+## 按样砖重做木纹贴图（2026-12-09）
+
+用户参考references/fixtures/kitchen-wood-sample.jpg为暖棕色、细密不规则纤维/木孔与少量木结。此前正弦程序纹理过于规整，现完全移除woodTexture算法，使用imagegen内置工具生成平直、无黑边/砖边/拍摄阴影的参考色彩贴图assets/materials/kitchen-wood/reference-oak-v1.png（约2.56MiB）。生成是样砖拟合，不是厂家扫描或实物色差认证，提示词和来源记录在同目录README.md。
+
+scene.js接受woodMap，app.js先读取kitchen.json的floor.albedo，sRGB加载后为8组板材偏移采样，保持当前平行窗台长边、混宽及错缝，不把木纹改回竖向。floor.color更新为warm_medium_honey_brown_reference，roughness暂取0.65。配置revision=V23-kitchen-detail-4。木孔由色彩表达，本轮未使用法线/置换或增加深槽。
+
+离线构建内嵌KITCHEN_WOOD_TEXTURE的data URI，不依赖旁边PNG；网页与离线共用同一张纹理。测试验证每块板实际绑定map、独立HTML内嵌参考纹理、原有UV/浅缝/边界关系。网页地面近景观察到不规则纹理替换原规则条纹；输出kitchen-reference-wood.jpg。结构、面积、物件和墙砖分区不变；不渲染Cycles、不做光照烘焙。
+
+本轮离线/白模/厨房实际网格检查通过，独立文件内嵌PNG与当前资产逐字节匹配；浏览器已验证网页及HTTP载入的离线版地面近景。file协议自动化限制沿用。
+
+
+## 厨房窗光竖向硬影柔化（2026-12-09）
+
+用户截图中烟机左下至灶台的竖向暗带在“灶台正视”复现。原窗光为窗外4个集中点，经过窗框/窗边遮挡，投影被放大成明显硬带。现改为窗面内侧35mm的2×3分布式采样，覆盖85%窗宽高，避免窗框对每个点光形成过强条状投影；总光强从36降至24，半球近似补光从0.85升至1.05，降低直射/阴影反差。此为漫射日光展示近似，不表示真实窗框完全没有投影。
+
+顶光由4点改为2点，合计仍为8盏投影灯，避免增加实时阴影纹理绑定预算；窗光阴影图降至512，顶光保持1024。试验12点窗光＋4点顶光曾导致本机画面空白，已撤回，未交付该配置。配置V23-kitchen-detail-5，参数保存于rendering.window_light/hemisphere_intensity，随模型和离线包同步。结构、烟机/灶台位置、地面材质与面积不变；不做烘焙。
+
+浏览器WebGPU同一“灶台正视”观察，原竖向暗带已明显淡化，保留烟机下方柔和遮蔽。阴影仍是离散光源近似；不以RAF间隔宣称GPU性能。离线、白模和厨房网格/数据一致性检查通过。
+
+
+## 厨房窗墙热水器（2026-12-09）
+
+用户要求窗这面墙补上热水器，全屋白模与精细预览均显示。新增F09/water_heater，配置references/fixtures/white-fixtures.json更新为V23-white-fixtures-7。暂放N03窗右侧实体墙，机身平面X11600～12000、Y3620～3840mm，宽400、深220、高650mm，机身底1500/顶2150mm，距窗右边180mm；前面板、两个旋钮及向下120mm的两根短水管为外观白模。机型、产品尺寸、安装高度、接管与排烟走向均未确认，本轮不表达实际安装管路。
+
+viewer/fixtures.js的createFixtures统一生成F09，全屋与厨房精细预览复用同一份数据/几何；全屋白色素面，精细入口跟随柜体白色材质及现有实时阴影/反射。机身不挡窗洞、不穿吊顶，物件不计墙体、不扣地面面积。更新model.json/model-data.js、网页缓存版本和三份离线包，重新导出white-model-furnished-metres.obj；结构OBJ保持。
+
+58项Python检查及离线/全屋白模/厨房检查通过。浏览器验证精细入口窗下台面视角可见窗右热水器，全屋剖切轴测可见同一物件，已实际导出含物件OBJ。精细截图output/v23-connected-partition/kitchen-water-heater.jpg。未运行Blender、Cycles或烘焙。
+
+
+## 厨房设备材质与独立切换（2026-12-09）
+
+用户确认灶面为白色玻璃、橱柜台面为不锈钢；油烟机F06与热水器F09分别提供不锈钢/白玻/黑玻切换，默认均不锈钢。kitchen.json更新为V23-kitchen-detail-6，fixture_finishes保存三套材质参数、默认选项及分配。玻璃为带不透明底色的亮面外壳，非透明机身；不锈钢为metalness=1、roughness=0.28的柔和金属候选，玻璃roughness=0.07/clearcoat=1，实际色泽/拉丝参数未按产品实测。
+
+共享fixtures.js仅给F04台面网格增加surface=countertop语义，白模外观保留。厨房scene.js提供setFixtureFinish(id,key)，两台设备可独立切换；白玻灶面与深色锅架分开，柜门保留原色，热水器显示屏保持深色、旋钮及短管为不锈钢。不锈钢台面沿用水槽实际开孔。材质不改变结构、尺寸和面积。
+
+app.js绑定两个带独立标签的下拉选择框，选项变更后在下一帧重捕获完整房间反射；捕获时临时移除相机裁切及材质自身环境贴图，完成后恢复，避免旧材质残留反射和递归采样。切换不触发烘焙，刷新页面回到配置默认，不写入永久选型。网页与offline/kitchen-offline.html共享代码及配置。
+
+验证：厨房实际场景测试覆盖两设备独立三材质切换、白玻灶面与金属台面/非金属柜体分离，离线/白模/厨房检查通过。浏览器验证黑玻烟机+白玻热水器、白玻烟机+黑玻热水器及默认不锈钢组合；HTTP加载单文件离线包实际切换通过，file协议未工具实测。截图output/v23-connected-partition/kitchen-fixture-finishes.jpg。白模不改装修材质，原含物件OBJ几何无需重导。
+
+
+## 灶后白色珐琅板（2026-12-09）
+
+按用户要求在灶台后方小砖面前叠加白色珐琅板，原砖网格保留。范围暂按F08沿平面Y4210～5010mm的800mm宽，底部读F04台面850mm，顶部读大小砖分界1356.667mm，高约506.7mm。板厚4mm、距原砖面1mm、边缘0.6mm倒角均为候选，不延伸覆盖上部长砖。材质为不透明白色釉面，roughness=0.16/clearcoat=1，不另加砖缝。
+
+配置references/finishes/kitchen.json的hob_backsplash记录材质、尺寸来源和原砖保留，版本V23-kitchen-detail-7。scene.js新增white_enamel_hob_backsplash，参与实时阴影/反射，原设备独立材质切换保持。仅厨房精细装修层，不改全屋素白结构、OBJ或面积。数据、网页及三份离线包同步，不烘焙。实际网格检查板边界与灶台宽度、台面/分界及砖前非共面间隔；原离线/白模/厨房检查通过。浏览器灶台正视核对覆盖区为连续白板，左右仍有小砖。截图kitchen-enamel-panel.jpg。
+
+
+## 灶面三材质切换（2026-12-09）
+
+按用户要求，将F08灶面也加入fixture_finishes.switchable，默认white_glass；油烟机和热水器默认不锈钢保持。配置V23-kitchen-detail-8。scene.js仅将F08第一块底板加入可切换表面，所有灶头/锅架继续使用原深色金属，不随灶面改变。app.js为hobFinish复用同一独立切换及完整反射更新流程；网页设备材质区新增“灶面”下拉框，不锈钢、白玻、黑玻三项。刷新回配置默认，切换不写永久选型。
+
+更新model/model-data、厨房网页和三份离线包；原墙、物件尺寸、珐琅板、面积和素白模式保持。实际场景检查覆盖三档灶面、锅架材质不变和烟机不受影响，原离线/白模/厨房检查通过。浏览器灶台正视实际验证黑玻、不锈钢及白玻，最后恢复白玻，截图kitchen-hob-finishes.jpg。不烘焙。
+
+
+## 材质切换反射基准一致性修正（2026-12-09）
+
+用户报告切换灶面或设备材质后，台面/柜门的反光变化过大。根因之一已复现：首次房间探针捕获含窗外亮面card，首次捕获后却删除并释放了card，后续材质切换重捕获不再含相同窗环境；即使切回原材质，也不能完全恢复原画面。不是用户选择材质时修改了灯光或曝光。
+
+V23-kitchen-detail-9保留card，仅反射捕获时显示，主画面始终隐藏。新增viewer/kitchen/reflection.js的captureRoomReflection，初次与后续捕获共用同一路径：完整墙/顶、同一窗亮面、临时移除旧envMap避免递归反馈、临时取消相机裁切，finally恢复材质环境、裁切和card状态。灯光、曝光、设备位置及SSR强度保持，不以关闭所有反射掩盖问题。rendering.reflection_capture记录约定；先前设备切换记录中“更新反射”的原则保留，但缺失窗亮面的旧实现已被本节替代。
+
+新增回归检查通过同一捕获接口验证连续两次捕获均含card/完整几何、均排除旧环境，并在异常时恢复状态。离线/白模/厨房检查通过，数据和三份离线包已同步，不烘焙。浏览器固定相机/视口/曝光对照：白玻→不锈钢→白玻后，所选台面/柜门/墙面RGB差异均为0；白玻→不锈钢时三处平均绝对差约0.394/0.719/0.166（8bit值）。烟机与热水器同时切黑玻时，柜门/墙面约0.493/0.142，台面约11.198，保留附近金属反射黑色设备的合理变化，不宣称完全物理准确。指标包含JPEG误差，仅用于本机同视角回归，不是光度测量或所有视角保证。
+
+截图和测量：kitchen-reflection-after-initial.jpg、kitchen-reflection-after-steel.jpg、kitchen-reflection-after-return.jpg、kitchen-reflection-after-black-devices.jpg、kitchen-reflection-stable.jpg及kitchen-reflection-check.json，均在output/v23-connected-partition。旧复现截图kitchen-reflection-before-initial/return.jpg保留。单房间探针和屏幕空间反射仍为近似，远处物件与遮挡反射不等同路径追踪。
+
+
+## 不锈钢台面拉丝与反光增强（2026-12-09）
+
+用户反馈台面像平灰块、缺金属质感。V23-kitchen-detail-10给F04台面独立countertop_brushed材质，不再与烟机等共用均匀不锈钢。metalness=1、roughness=0.22（粗糙度纹理再轻微调制）、anisotropy=0.7，环境反射强度由0.65提升为1.0，基色为银灰#dce1e4。生成512²非颜色法线/粗糙度数据纹理，细纹顺平面X、平行窗下台面，以250mm物理跨度重复；normalScale=0.18，纹理为微表面变化，不是灰色条纹底色或几何深槽。L形台面按连续板同向拉丝候选，实际加工纹路尚待确认。
+
+台面顶面/侧边分别按位置与法向映射UV，避免侧边退化；共享白模仅保留原几何，水槽开孔保持。app.js允许台面单独环境强度，其他材质仍0.65；同一captureRoomReflection捕获流程保留，不改灯光、曝光或主视图穿透。未改油烟机、热水器或灶面的三种选择，未增加烘焙。基色/拉丝强度等是视觉拟合，不是厂家扫描。
+
+数据、网页与三份离线包更新；检查台面绑定法线和粗糙度图、方向性参数、与设备材质分离及切换不影响台面贴图，原离线/白模/厨房检查通过。浏览器观察到银白宽高光和随视角变化的反射层次，灶面黑玻/白玻切回后仍正常。细丝在当前屏幕尺度下较细，不夸大为实拍准确度；截图output/v23-connected-partition/kitchen-brushed-countertop.jpg。结构、面积、OBJ保持。
+
+
+## 不锈钢高光收敛（2026-12-09）
+
+用户反馈V23-detail-10台面与烟机高光发白。当前V23-kitchen-detail-11将台面roughness由0.22调至0.36，独立环境强度1.0降至0.6，方向性0.7降至0.5、微法线0.18降至0.14，银灰色调整为#c9cfd2；保留拉丝数据纹理及metalness=1。设备/水槽共用不锈钢roughness=0.5、基色#9ca4a8、环境强度0.4，独立于白玻/黑玻。
+
+厨房SSR叠加强度由0.3降至0.14，以抑制已有环境反射上再次叠亮，增强/基础模式光照与曝光不变。该项也会减弱其他光滑表面的屏幕空间反射，并非仅改变不锈钢。反射捕获一致性流程保持，仍为实时近似。参数是预览候选，未作实物光度拟合。数据、网页与三份离线包更新；离线/白模/厨房检查通过，截图kitchen-satin-steel.jpg。无几何/面积变化，无烘焙。
+
+
+## 珐琅板横向覆盖95%（2026-12-09）
+
+按用户要求，V23-kitchen-detail-12将灶后珐琅板从随灶台800mm宽改为该面东墙净跨度1810mm的95%，宽1719.5mm，居中放置，两端各留45.25mm；平面Y范围3655.25～5374.75mm。高度仍从台面850mm至砖分界1356.667mm，板厚4mm、距砖面1mm及白色釉面参数保持。原800mm覆盖范围仅为历史。
+
+hob_backsplash以width_from=east_wall_net_span、wall_span_fraction=0.95、horizontal_alignment=center记录范围，实际网格读取房间净跨度。仅更新厨房精细装修层，不修改墙体、物件、地面面积或全屋白模。同步model/model-data、网页说明及三份离线HTML；实际场景检查95%覆盖及两端等距，并运行离线构建与检查；未烘焙。
+
+
+## 大面积低亮度光源（2026-12-09）
+
+用户指出墙面集中亮点过强，要求增大光源、降低亮度。V23-kitchen-detail-13新增RectAreaLight面光源，窗光覆盖窗净宽/高95%、强度3；顶光由500×280mm扩大为900×650mm、强度2.2，灯面显示RGB由3/2.9/2.65降为1.5/1.45/1.325，窗反射亮面由2.6/2.8/3降为1.3/1.4/1.5。窗边六个投影聚光点总强度24降为0.24，顶端两点8.8降为0.08，避免点光主导镜面高光。面光源与点光强度单位不同，不将其相加比较总光通量；本轮参数为视觉候选。
+
+app.js通过Three自带RectAreaLightTexturesLib初始化LTC，新增窗/顶大面光照；同一配置用于初次和切换材质后的完整反射捕获，曝光1.25、环境补光和材质参数保持。当前实时RectAreaLight不投射阴影，弱聚光点仅保留近似阴影，遮挡/间接光仍有近似限制，不能视为路径追踪面光阴影。保留近墙穿透、实时增强/基础切换，不烘焙。同步model/model-data、网页与三份离线包，原墙体、面积、珐琅板95%覆盖不变。
+
+运行test:offline核对资源内嵌、白模/厨房几何与材质切换；浏览器WebGPU实际检查大面光渲染。
+
+
+## 顶灯尺寸恢复（2026-12-09）
+
+用户明确顶部光源为灯具，不扩大面积。V23-kitchen-detail-14将area_lights.ceiling_size_mm恢复500×280mm，灯具显示几何及对应面光照尺寸共用该字段；上一轮900×650mm已撤回。降低后的顶灯亮度保持，扩大窗光及弱化集中点光保持。仅影响厨房精细预览，不改全屋白模灯具、结构或面积。同步模型、网页、离线包及文档，运行test:offline。
+
+
+## 灶台右侧贴墙（2026-12-09）
+
+按用户要求，V23-white-fixtures-8将F04不锈钢台面及F08灶面右侧延伸至厨房东墙净边X12520mm：原台面X12500处20mm空隙、原灶面X12470处50mm空隙取消。F08新增burner_center_x_mm=12210，扩大底板不移动原灶头/锅架及烟机。right_edge_connection记录零间隙及用户确认，精细预览墙砖/珐琅板覆盖墙侧接头。原产品规格及安装仍属候选，不改墙体和地面面积。
+
+共享fixtures.js同步全屋白模与厨房精细预览；更新model/model-data、三份离线HTML，浏览器重新导出含物件OBJ并检查F08右边为全屋坐标X6.12m。test:offline通过，包括实际场景台面/灶面右边与墙同坐标检查。截图kitchen-flush-wall.jpg。

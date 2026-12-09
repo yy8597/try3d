@@ -19,7 +19,9 @@ export async function createBathroomWhite(data){
  });
  for(const ob of wanted){
   const mesh=new THREE.Mesh(ob.geometry,/^Limestone_floor/.test(ob.name)?floor:white);mesh.name=ob.name;
-  mesh.matrix.copy(ob.matrixWorld);mesh.matrixAutoUpdate=false;
+  mesh.matrix.copy(ob.matrixWorld);
+  if(/^Shower_curtain/.test(ob.name))mesh.matrix.elements[13]+=(data.rendering?.white_model_ceiling?.curtain_adjustment_mm||0)/1000;
+  mesh.matrixAutoUpdate=false;
   mesh.castShadow=true;mesh.receiveShadow=true;
   (/^Aluminium_ceiling/.test(ob.name)?ceiling:root).add(mesh);
  }

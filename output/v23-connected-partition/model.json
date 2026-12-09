@@ -7910,6 +7910,50 @@
       "notes": "Red circles and rounded rectangles only; original thin pink/red walls and furniture are not lights. Circles/rectangles identify display markers, not confirmed fixture types; spotlight approximation.",
       "shadow_budget_note": "10 indoor shadow maps plus directional; L06/L07 remain lit without individual shadow maps to fit 16-sampler WebGL hardware with PBR materials"
     },
+    "white_model_ceiling": {
+      "revision": "V23-window-head-ceiling-1",
+      "scope": "whole_house_white_only",
+      "show_surface_by_default": false,
+      "cast_shadow_when_hidden": true,
+      "thickness_mm": 20,
+      "light_offset_below_mm": 40,
+      "status": "derived_from_provisional_900mm_sill_not_confirmed_installation",
+      "rooms": [
+        {
+          "room_id": "ROOM-01",
+          "window_id": "N04",
+          "underside_mm": 2310
+        },
+        {
+          "room_id": "ROOM-02",
+          "window_id": "N01",
+          "underside_mm": 2340
+        },
+        {
+          "room_id": "ROOM-03",
+          "window_id": "N01",
+          "underside_mm": 2340
+        },
+        {
+          "room_id": "ROOM-04",
+          "window_id": "N05",
+          "underside_mm": 2310
+        },
+        {
+          "room_id": "ROOM-05",
+          "window_id": "N02",
+          "underside_mm": 2330
+        },
+        {
+          "room_id": "ROOM-06",
+          "window_id": "N03",
+          "underside_mm": 2330
+        }
+      ],
+      "curtain_adjustment_mm": -80,
+      "curtain_adjustment_status": "user_confirmed_white_model",
+      "conflicts": []
+    },
     "bathroom_baked_preview": {
       "revision": "V23-bathroom-baked-1",
       "viewer_url": "/viewer/bathroom/",
@@ -8185,6 +8229,191 @@
       "structure_or_floor_area_changed": false,
       "curtain_height_adjustment_m": 0.15
     },
+    "kitchen_preview": {
+      "revision": "V23-kitchen-detail-14",
+      "room_id": "ROOM-06",
+      "unit": "mm",
+      "split": {
+        "from": "F08_pan_support_top",
+        "to": "F06_lowest_grille",
+        "fraction_from_hob": 0.6666666666666666,
+        "status": "user_requested_fraction_endpoint_interpretation_candidate"
+      },
+      "lower_wall": {
+        "tile_mm": [
+          150,
+          150
+        ],
+        "color": "warm_white",
+        "finish": "gloss_glaze",
+        "status": "user_requested_size"
+      },
+      "upper_wall": {
+        "tile_mm": [
+          400,
+          800
+        ],
+        "orientation": "vertical",
+        "finish": "gloss_glaze",
+        "status": "size_candidate_matching_bathroom"
+      },
+      "grout": {
+        "width_mm": 1.5,
+        "recess_mm": 0.2,
+        "status": "near_flush_candidate"
+      },
+      "floor": {
+        "pattern": "third_offset",
+        "grain": "sparse_variable_width_with_few_small_knots",
+        "color": "warm_medium_honey_brown_reference",
+        "roughness": 0.65,
+        "status": "mixed_width_user_requested_exact_sizes_color_candidate",
+        "texture_mapping": "physical_plank_uv_grain_along_plan_x_cut_tiles_crop",
+        "grout_recess_mm": 0.2,
+        "plank_length_mm": 1200,
+        "plank_widths_mm": [
+          120,
+          200,
+          160,
+          240,
+          160,
+          200,
+          120,
+          240
+        ],
+        "long_axis": "plan_x_parallel_window_wall",
+        "appearance": "mixed_width_wood_floor_imitation",
+        "direction_status": "rotated_90_degrees_per_user_correction",
+        "albedo": "assets/materials/kitchen-wood/reference-oak-v1.png",
+        "texture_source": "generated_from_user_reference_de_lit_surface_scan_candidate",
+        "reference_image": "references/fixtures/kitchen-wood-sample.jpg"
+      },
+      "rendering": {
+        "default": "enhanced",
+        "moving_scale": 0.7,
+        "baked": false,
+        "ceiling": "window_head",
+        "lighting": "soft_window_and_ceiling_candidate",
+        "window_light": {
+          "samples": [
+            2,
+            3
+          ],
+          "aperture_fraction": [
+            0.95,
+            0.95
+          ],
+          "total_power": 0.24,
+          "shadow_map_size": 512,
+          "status": "low_energy_shadow_samples_with_large_area_light"
+        },
+        "hemisphere_intensity": 1.05,
+        "reflection_capture": {
+          "daylight_card": "retained_probe_only_same_on_initial_and_refresh",
+          "camera_cutaway": "disabled_during_capture_restored_after",
+          "previous_environment": "excluded_to_prevent_recursive_feedback",
+          "lighting_exposure": "unchanged_by_finish_switch",
+          "status": "consistent_capture_bug_fix"
+        },
+        "ssr_intensity": 0.14,
+        "area_lights": {
+          "window_intensity": 3,
+          "window_size_fraction": [
+            0.95,
+            0.95
+          ],
+          "ceiling_size_mm": [
+            500,
+            280
+          ],
+          "ceiling_intensity": 2.2,
+          "ceiling_shadow_sample_total": 0.08,
+          "reflection_card_rgb": [
+            1.3,
+            1.4,
+            1.5
+          ],
+          "ceiling_emitter_rgb": [
+            1.5,
+            1.45,
+            1.325
+          ],
+          "status": "large_dim_area_sources_with_weak_shadow_spots_candidate",
+          "shadow_limitation": "rect_area_lights_have_no_shadow_map_spot_shadows_are_approximate"
+        }
+      },
+      "counts_as_structure": false,
+      "changes_floor_area": false,
+      "fixture_finishes": {
+        "status": "materials_user_confirmed_shader_parameters_candidate",
+        "stainless": {
+          "color": "#9ca4a8",
+          "metalness": 1,
+          "roughness": 0.5,
+          "envMapIntensity": 0.4
+        },
+        "white_glass": {
+          "color": "#f4f5f3",
+          "metalness": 0,
+          "roughness": 0.07,
+          "clearcoat": 1,
+          "clearcoatRoughness": 0.04,
+          "ior": 1.5
+        },
+        "black_glass": {
+          "color": "#111518",
+          "metalness": 0,
+          "roughness": 0.07,
+          "clearcoat": 1,
+          "clearcoatRoughness": 0.04,
+          "ior": 1.5
+        },
+        "defaults": {
+          "F06": "stainless",
+          "F09": "stainless",
+          "F08": "white_glass"
+        },
+        "switchable": [
+          "F06",
+          "F09",
+          "F08"
+        ],
+        "hob_plate": "switchable_default_white_glass",
+        "countertop": "stainless",
+        "glass_backing": "opaque",
+        "cabinet_fronts": "unchanged",
+        "countertop_brushed": {
+          "color": "#c9cfd2",
+          "metalness": 1,
+          "roughness": 0.36,
+          "anisotropy": 0.5,
+          "anisotropyRotation": 0,
+          "normal_scale": 0.14,
+          "texture_span_mm": 250,
+          "env_map_intensity": 0.6,
+          "grain_direction": "plan_x_parallel_window_counter_continuous_sheet_candidate",
+          "status": "brushed_stainless_shader_candidate"
+        }
+      },
+      "hob_backsplash": {
+        "material": "white_enamel_panel",
+        "wall": "east",
+        "width_from": "east_wall_net_span",
+        "bottom_from": "F04_countertop",
+        "top_from": "lower_upper_tile_split",
+        "thickness_mm": 4,
+        "gap_from_tile_face_mm": 1,
+        "color": "#f4f3ef",
+        "roughness": 0.16,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.08,
+        "status": "white_enamel_user_confirmed_95_percent_wall_span_thickness_candidate",
+        "original_tiles_retained": true,
+        "counts_as_structure": false,
+        "wall_span_fraction": 0.95,
+        "horizontal_alignment": "center"
+      }
+    },
     "bathroom_surface_preview": {
       "revision": "V23-bathroom-150mm-divided-floor-2",
       "room_id": "ROOM-02",
@@ -8444,7 +8673,7 @@
     }
   },
   "fixture_layout": {
-    "revision": "V23-white-fixtures-3",
+    "revision": "V23-white-fixtures-8",
     "unit": "mm",
     "style": "untextured_white_massing",
     "placement_basis": "existing original drawing symbols registered to current dimension-driven plan; item dimensions, door state and clearances not measured",
@@ -8531,7 +8760,7 @@
         "box_mm": [
           10620,
           3630,
-          12500,
+          12520,
           5400
         ],
         "height_mm": 850,
@@ -8542,11 +8771,11 @@
             3630
           ],
           [
-            12500,
+            12520,
             3630
           ],
           [
-            12500,
+            12520,
             5400
           ],
           [
@@ -8571,7 +8800,14 @@
         "status": "provisional_dimensions_and_placement",
         "source": "user requested objects; placement follows original floorplan symbols",
         "counts_as_wall": false,
-        "subtract_from_floor_area": false
+        "subtract_from_floor_area": false,
+        "right_edge_connection": {
+          "wall": "ROOM-06_east",
+          "wall_face_x_mm": 12520,
+          "gap_mm": 0,
+          "status": "user_confirmed_flush_to_wall",
+          "finish_overlap": "fine_preview_tiles_and_enamel_cover_wall_join"
+        }
       },
       {
         "id": "F05",
@@ -8599,17 +8835,45 @@
         "name": "厨房油烟机",
         "room_id": "ROOM-06",
         "box_mm": [
-          11920,
-          4490,
+          12050,
+          4210,
           12500,
-          5290
+          5010
         ],
-        "bottom_mm": 1770,
-        "height_mm": 2500,
+        "bottom_mm": 1593,
+        "height_mm": 2300,
         "status": "provisional_dimensions_and_placement",
-        "source": "user requested objects; placement follows original floorplan symbols",
+        "source": "用户：灶台和油烟机一起向窗台平移，与窗下橱柜外侧基本对齐；靠窗边Y4210，精确产品安装仍暂定",
         "counts_as_wall": false,
-        "subtract_from_floor_area": false
+        "subtract_from_floor_area": false,
+        "placement_basis": {
+          "direction": "towards_N03_window_negative_plan_y",
+          "translation_mm": [
+            0,
+            -280
+          ],
+          "aligned_counter_id": "F04",
+          "aligned_counter_front_y_mm": 4210,
+          "alignment": "window_side_edge_aligned_with_window_counter_outer_front",
+          "status": "user_requested_alignment_exact_product_placement_provisional"
+        },
+        "installation_height_basis": {
+          "hood_type": "top_extraction_massing_candidate",
+          "hob_fixture_id": "F08",
+          "hob_support_surface_mm": 890,
+          "lowest_hood_point_mm": 1590,
+          "clearance_mm": 700,
+          "reference_range_mm": [
+            650,
+            750
+          ],
+          "previous_clearance_mm": 877,
+          "collector_translation_mm": -177,
+          "chimney_top_mm": 2300,
+          "source_url": "https://igw.robam.com/service/category/1.html",
+          "status": "provisional_pending_selected_product_installation_manual",
+          "note": "bottom_mm is collector housing bottom; underside grille projects 3mm below it. Upper chimney extends to unchanged top."
+        }
       },
       {
         "id": "F07",
@@ -8625,6 +8889,78 @@
         "height_mm": 1850,
         "status": "provisional_dimensions_and_placement",
         "source": "user requested objects; placement follows original floorplan symbols",
+        "counts_as_wall": false,
+        "subtract_from_floor_area": false
+      },
+      {
+        "id": "F08",
+        "kind": "hob",
+        "name": "厨房双灶白模",
+        "room_id": "ROOM-06",
+        "box_mm": [
+          11950,
+          4210,
+          12520,
+          5010
+        ],
+        "height_mm": 870,
+        "bottom_mm": 850,
+        "parent_fixture_id": "F04",
+        "aligned_fixture_id": "F06",
+        "status": "provisional_dimensions_and_placement",
+        "source": "用户：灶台和油烟机一起向窗台平移，与窗下橱柜外侧基本对齐；靠窗边Y4210，精确产品安装仍暂定",
+        "counts_as_wall": false,
+        "subtract_from_floor_area": false,
+        "placement_basis": {
+          "direction": "towards_N03_window_negative_plan_y",
+          "translation_mm": [
+            0,
+            -280
+          ],
+          "aligned_counter_id": "F04",
+          "aligned_counter_front_y_mm": 4210,
+          "alignment": "window_side_edge_aligned_with_window_counter_outer_front",
+          "status": "user_requested_alignment_exact_product_placement_provisional"
+        },
+        "burner_center_x_mm": 12210.0,
+        "right_edge_connection": {
+          "wall": "ROOM-06_east",
+          "wall_face_x_mm": 12520,
+          "gap_mm": 0,
+          "status": "user_confirmed_flush_to_wall",
+          "finish_overlap": "fine_preview_tiles_and_enamel_cover_wall_join"
+        }
+      },
+      {
+        "id": "F09",
+        "kind": "water_heater",
+        "name": "厨房窗墙热水器",
+        "room_id": "ROOM-06",
+        "box_mm": [
+          11600,
+          3620,
+          12000,
+          3840
+        ],
+        "bottom_mm": 1500,
+        "height_mm": 2150,
+        "orientation": "back_against_N03_window_wall_front_positive_plan_y",
+        "status": "provisional_dimensions_and_placement",
+        "source": "用户要求窗墙增加热水器，白模与精细预览共用；先放窗右侧实体墙，不遮窗",
+        "placement_basis": {
+          "wall": "N03_window_wall",
+          "side": "right_of_window",
+          "body_size_mm": [
+            400,
+            220,
+            650
+          ],
+          "window_right_mm": 11420,
+          "horizontal_clearance_to_window_mm": 180,
+          "type": "rectangular_wall_mounted_appearance_candidate",
+          "connections": "short_visual_water_stubs_only_no_installation_routing",
+          "status": "product_type_dimensions_mounting_and_pipe_route_unconfirmed"
+        },
         "counts_as_wall": false,
         "subtract_from_floor_area": false
       }

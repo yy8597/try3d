@@ -1,0 +1,185 @@
+{
+  "revision": "V23-kitchen-detail-14",
+  "room_id": "ROOM-06",
+  "unit": "mm",
+  "split": {
+    "from": "F08_pan_support_top",
+    "to": "F06_lowest_grille",
+    "fraction_from_hob": 0.6666666666666666,
+    "status": "user_requested_fraction_endpoint_interpretation_candidate"
+  },
+  "lower_wall": {
+    "tile_mm": [
+      150,
+      150
+    ],
+    "color": "warm_white",
+    "finish": "gloss_glaze",
+    "status": "user_requested_size"
+  },
+  "upper_wall": {
+    "tile_mm": [
+      400,
+      800
+    ],
+    "orientation": "vertical",
+    "finish": "gloss_glaze",
+    "status": "size_candidate_matching_bathroom"
+  },
+  "grout": {
+    "width_mm": 1.5,
+    "recess_mm": 0.2,
+    "status": "near_flush_candidate"
+  },
+  "floor": {
+    "pattern": "third_offset",
+    "grain": "sparse_variable_width_with_few_small_knots",
+    "color": "warm_medium_honey_brown_reference",
+    "roughness": 0.65,
+    "status": "mixed_width_user_requested_exact_sizes_color_candidate",
+    "texture_mapping": "physical_plank_uv_grain_along_plan_x_cut_tiles_crop",
+    "grout_recess_mm": 0.2,
+    "plank_length_mm": 1200,
+    "plank_widths_mm": [
+      120,
+      200,
+      160,
+      240,
+      160,
+      200,
+      120,
+      240
+    ],
+    "long_axis": "plan_x_parallel_window_wall",
+    "appearance": "mixed_width_wood_floor_imitation",
+    "direction_status": "rotated_90_degrees_per_user_correction",
+    "albedo": "assets/materials/kitchen-wood/reference-oak-v1.png",
+    "texture_source": "generated_from_user_reference_de_lit_surface_scan_candidate",
+    "reference_image": "references/fixtures/kitchen-wood-sample.jpg"
+  },
+  "rendering": {
+    "default": "enhanced",
+    "moving_scale": 0.7,
+    "baked": false,
+    "ceiling": "window_head",
+    "lighting": "soft_window_and_ceiling_candidate",
+    "window_light": {
+      "samples": [
+        2,
+        3
+      ],
+      "aperture_fraction": [
+        0.95,
+        0.95
+      ],
+      "total_power": 0.24,
+      "shadow_map_size": 512,
+      "status": "low_energy_shadow_samples_with_large_area_light"
+    },
+    "hemisphere_intensity": 1.05,
+    "reflection_capture": {
+      "daylight_card": "retained_probe_only_same_on_initial_and_refresh",
+      "camera_cutaway": "disabled_during_capture_restored_after",
+      "previous_environment": "excluded_to_prevent_recursive_feedback",
+      "lighting_exposure": "unchanged_by_finish_switch",
+      "status": "consistent_capture_bug_fix"
+    },
+    "ssr_intensity": 0.14,
+    "area_lights": {
+      "window_intensity": 3,
+      "window_size_fraction": [
+        0.95,
+        0.95
+      ],
+      "ceiling_size_mm": [
+        500,
+        280
+      ],
+      "ceiling_intensity": 2.2,
+      "ceiling_shadow_sample_total": 0.08,
+      "reflection_card_rgb": [
+        1.3,
+        1.4,
+        1.5
+      ],
+      "ceiling_emitter_rgb": [
+        1.5,
+        1.45,
+        1.325
+      ],
+      "status": "large_dim_area_sources_with_weak_shadow_spots_candidate",
+      "shadow_limitation": "rect_area_lights_have_no_shadow_map_spot_shadows_are_approximate"
+    }
+  },
+  "counts_as_structure": false,
+  "changes_floor_area": false,
+  "fixture_finishes": {
+    "status": "materials_user_confirmed_shader_parameters_candidate",
+    "stainless": {
+      "color": "#9ca4a8",
+      "metalness": 1,
+      "roughness": 0.5,
+      "envMapIntensity": 0.4
+    },
+    "white_glass": {
+      "color": "#f4f5f3",
+      "metalness": 0,
+      "roughness": 0.07,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.04,
+      "ior": 1.5
+    },
+    "black_glass": {
+      "color": "#111518",
+      "metalness": 0,
+      "roughness": 0.07,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.04,
+      "ior": 1.5
+    },
+    "defaults": {
+      "F06": "stainless",
+      "F09": "stainless",
+      "F08": "white_glass"
+    },
+    "switchable": [
+      "F06",
+      "F09",
+      "F08"
+    ],
+    "hob_plate": "switchable_default_white_glass",
+    "countertop": "stainless",
+    "glass_backing": "opaque",
+    "cabinet_fronts": "unchanged",
+    "countertop_brushed": {
+      "color": "#c9cfd2",
+      "metalness": 1,
+      "roughness": 0.36,
+      "anisotropy": 0.5,
+      "anisotropyRotation": 0,
+      "normal_scale": 0.14,
+      "texture_span_mm": 250,
+      "env_map_intensity": 0.6,
+      "grain_direction": "plan_x_parallel_window_counter_continuous_sheet_candidate",
+      "status": "brushed_stainless_shader_candidate"
+    }
+  },
+  "hob_backsplash": {
+    "material": "white_enamel_panel",
+    "wall": "east",
+    "width_from": "east_wall_net_span",
+    "bottom_from": "F04_countertop",
+    "top_from": "lower_upper_tile_split",
+    "thickness_mm": 4,
+    "gap_from_tile_face_mm": 1,
+    "color": "#f4f3ef",
+    "roughness": 0.16,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.08,
+    "status": "white_enamel_user_confirmed_95_percent_wall_span_thickness_candidate",
+    "original_tiles_retained": true,
+    "counts_as_structure": false,
+    "wall_span_fraction": 0.95,
+    "horizontal_alignment": "center"
+  }
+}
